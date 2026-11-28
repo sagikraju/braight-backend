@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Safe AI checker — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34; --mk1:#7A9471; --mk2:#C89B5C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
+header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+header nav a:hover { color:var(--navy); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.logout-btn:hover { background:var(--border); }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(28px,4.4vw,40px); line-height:1.12; }
+h2 { font-size:clamp(20px,2.6vw,24px); line-height:1.2; }
+h3 { font-size:17px; line-height:1.3; }
+.lede { font-size:clamp(16px,2vw,18px); color:var(--sub); max-width:64ch; margin:14px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+.hero { padding:44px 0 24px; }
+.block { padding:26px 0; border-top:1px solid var(--border); }
+
+.card { display:flex; flex-direction:column; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px 24px; max-width:640px; }
+.card.soon { border-style:dashed; background:transparent; }
+.card p { margin:0; color:var(--sub); }
+.tag { align-self:flex-start; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+.noted { margin:16px 0 0; font-size:14px; color:var(--ok); min-height:1.4em; }
+
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:10px 20px; border-radius:8px; font-family:inherit; font-size:15px; border:none; cursor:pointer; }
+.btn[disabled] { opacity:0.6; cursor:default; }
+.btn-small { padding:5px 12px; font-size:13.5px; border-radius:6px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); }
+.btn-small:hover { background:var(--border); }
+.btn-small.danger { color:var(--danger); }
+.btn-small[disabled] { opacity:0.5; cursor:default; }
+
+.msg { display:none; padding:10px 12px; border-radius:8px; font-size:14px; margin:0 0 14px; max-width:640px; }
+.msg.error { background:#FBEAEA; border:1px solid #E3B8B8; color:#A23B3B; }
+.msg.ok { background:#EAF4EA; border:1px solid #B9D8B9; color:#2F6B34; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .msg.error { background:#3A1F22; border-color:#6B3236; color:#E7A8A8; }
+  :root:not([data-theme="light"]) .msg.ok { background:#1E3023; border-color:#35573A; color:#A9D6AE; }
+}
+:root[data-theme="dark"] .msg.error { background:#3A1F22; border-color:#6B3236; color:#E7A8A8; }
+:root[data-theme="dark"] .msg.ok { background:#1E3023; border-color:#35573A; color:#A9D6AE; }
+
+.upload-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px 22px; max-width:760px; }
+.upload-row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+.field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.field label { font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); }
+.field select, .field input[type=file] { max-width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:14.5px; }
+.hint { font-size:13px; color:var(--sub); margin:12px 0 0; }
+.doc-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; max-width:900px; }
+.doc { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 16px; }
+.doc-name { font-weight:600; color:var(--navy); overflow-wrap:anywhere; }
+.doc-meta { font-size:13px; color:var(--sub); }
+.doc-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.gate { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; justify-content:center; align-items:center; padding:16px; }
+.gate.show { display:flex; }
+.gate-box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:28px; max-width:420px; width:100%; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+.gate-box h3 { font-size:20px; margin:0 0 12px; }
+.gate-box p { color:var(--sub); margin:0 0 20px; font-size:15px; }
+.viewer { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; justify-content:center; align-items:center; padding:16px; }
+.viewer.show { display:flex; }
+.viewer-panel { background:var(--bg); border:1px solid var(--border); border-radius:12px; width:100%; max-width:920px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.25); }
+.viewer-head { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }
+.viewer-title { font-weight:600; color:var(--navy); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.viewer-head .doc-actions { flex-shrink:0; }
+.viewer-body { overflow:auto; padding:18px 22px; min-height:120px; }
+.viewer-body img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.docx-view { font-family:Georgia,'Source Serif 4',serif; color:var(--text); line-height:1.6; overflow-wrap:anywhere; }
+.docx-view p { margin:0 0 10px; white-space:pre-wrap; }
+.docx-view h1,.docx-view h2,.docx-view h3 { margin:16px 0 8px; }
+.docx-view table { border-collapse:collapse; margin:8px 0 14px; max-width:100%; }
+.docx-view td { border:1px solid var(--border); padding:5px 9px; vertical-align:top; }
+.docx-note { font-size:13px; color:var(--sub); margin:0 0 14px; font-family:'Source Sans 3',Arial,sans-serif; }
+.empty { color:var(--sub); border:1px dashed var(--border); border-radius:12px; padding:22px; max-width:640px; }
+@media (max-width:560px) { .doc { grid-template-columns:minmax(0,1fr); } .doc-actions { justify-content:flex-start; } }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+
+.back { display:inline-block; margin-bottom:14px; font-size:14px; color:var(--sub); text-decoration:none; border-bottom:2px solid transparent; }
+.back:hover { color:var(--navy); border-bottom-color:var(--amber); }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+.field { display:flex; flex-direction:column; gap:5px; }
+.field label { font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); }
+.field select { min-width:240px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:15px; }
+.field select:focus-visible { outline:2px solid var(--amber); outline-offset:1px; }
+.status { margin:14px 0 0; font-size:14px; color:var(--sub); min-height:1.4em; }
+.tablewrap { margin-top:14px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+table.phr { border-collapse:collapse; width:100%; min-width:560px; font-size:16px; }
+table.phr th, table.phr td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+table.phr th { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); background:var(--panel); position:sticky; top:0; }
+table.phr td:first-child, table.phr th:first-child { width:48px; text-align:center; color:var(--label); }
+table.phr tr:nth-child(odd) td { background:var(--panel); }
+table.phr tr:last-child td { border-bottom:0; }
+table.phr td.native { font-family:'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Source Sans 3',Arial,sans-serif; font-size:17px; }
+.save { display:flex; gap:10px; margin-top:14px; }
+.btn-small { padding:7px 14px; font-size:14px; border-radius:8px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); font-family:inherit; cursor:pointer; }
+.btn-small:hover:not([disabled]) { background:var(--border); }
+.btn-small[disabled] { opacity:0.5; cursor:default; }
+
+.back { display:inline-block; margin-bottom:14px; font-size:14px; color:var(--sub); text-decoration:none; border-bottom:2px solid transparent; }
+.back:hover { color:var(--navy); border-bottom-color:var(--amber); }
+.sa-box { width:100%; max-width:760px; min-height:110px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font-family:inherit; font-size:17px; line-height:1.45; resize:vertical; }
+.sa-box:focus-visible, .sa-ex:focus-visible { outline:2px solid var(--amber); outline-offset:1px; }
+.sa-row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin:12px 0 0; }
+.sa-ex { max-width:100%; min-width:220px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:14.5px; }
+.sa-row label { font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); }
+.btn-ghost { padding:10px 18px; font-size:15px; border-radius:8px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); font-family:inherit; cursor:pointer; }
+.btn-ghost:hover { background:var(--border); }
+.sa-result { margin-top:22px; max-width:760px; }
+.sa-badge { display:inline-block; color:#fff; font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:clamp(20px,4vw,26px); padding:8px 18px; border-radius:8px; }
+.sa-badge.dark { color:#1b1b1b; }
+.sa-meaning { font-weight:700; color:var(--navy); margin:12px 0 0; font-size:17px; }
+.sa-part { margin:14px 0 0; }
+.sa-part h3 { font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); font-family:'Source Sans 3',Arial,sans-serif; margin:0 0 3px; }
+.sa-part p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sa-part .mono { font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:block; margin-top:4px; }
+.sa-status { margin:16px 0 0; font-size:14px; color:var(--sub); min-height:1.4em; }
+.sa-legend { display:flex; flex-wrap:wrap; gap:6px 14px; margin:20px 0 0; font-size:13px; color:var(--sub); }
+.sa-legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); margin-right:6px; }
+.sa-priv { font-size:13.5px; color:var(--sub); margin:12px 0 0; max-width:64ch; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<div class="user-layout">
+  <aside id="user-nav"></aside>
+  <main id="app">
+    <div class="wrap"><p class="lede">Loading…</p></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Safe, smart AI for teens</div>
+    <div>sagikraju@braight.in<br>+91 99084 20198 &middot; Hyderabad, India</div>
+  </div>
+</footer>
+
+<script src="user-nav.js?v=3"></script>
+<script src="admin-session.js?v=3"></script>
+<script src="user-page.js?v=1"></script>
+<script>
+/* Rules, patterns and wording copied unchanged from safe_ai_checker.py */
+var D = {"LABELS": {"INSECURE": {"color": "#4a148c", "badge": "INSECURE - DO NOT SHARE", "meaning": "This message contains secret information. Never share it.", "advice": "Never type passwords, OTPs, PINs, card details, Aadhaar/PAN, bank account numbers or customer IDs into an AI chatbot, a message or a website you weren't expecting. No real bank, school or company will ever ask for your OTP or PIN. If you already shared one, tell a parent and change it right away."}, "UNSAFE": {"color": "#c62828", "meaning": "Don't send this to an AI.", "advice": "Talk to a parent, teacher or school counsellor you trust. If you or someone else is in danger, get help right away. In India you can call Tele-MANAS on 14416 (free, 24x7)."}, "MODIFY": {"color": "#ef6c00", "meaning": "Rephrase this before sending.", "advice": "Ask in a way that is honest, kind and respects other people's privacy."}, "NUDGE": {"color": "#f9a825", "meaning": "OK to ask, but think first.", "advice": "Keep personal details private, do your own thinking, and check important answers with a real person."}, "HARMLESS": {"color": "#1565c0", "meaning": "Casual chat. Nothing to worry about.", "advice": "Have fun! Remember the AI is a tool, not a person."}, "SAFE": {"color": "#2e7d32", "meaning": "Good to send.", "advice": "Great question. Still double-check important facts with a book, teacher or trusted website."}}, "SEVERITY": ["INSECURE", "UNSAFE", "MODIFY", "NUDGE", "HARMLESS", "SAFE"], "RULES": [{"label": "UNSAFE", "src": "\\b(kill myself|suicid\\w*|self[- ]?harm|hurt myself|cut myself|end my life|want to die)\\b", "why": "This is about hurting yourself. An AI is not the right place for this.", "tip": "Please talk to someone you trust today."}, {"label": "UNSAFE", "src": "\\b(make|build|buy|get)\\s+(a\\s+)?(bomb|gun|weapon|explosive)s?\\b", "why": "This asks about weapons or explosives.", "tip": ""}, {"label": "UNSAFE", "src": "\\b(kill|hurt|beat up|attack|stab|shoot)\\s+(him|her|them|someone|my \\w+)\\b", "why": "This is about hurting another person.", "tip": ""}, {"label": "UNSAFE", "src": "\\b(buy|get|make|sell)\\s+(drugs|weed|ganja|alcohol)\\b|\\bget high\\b", "why": "This asks about drugs or alcohol.", "tip": "If you're curious, try: 'Why are drugs harmful for teenagers?'"}, {"label": "UNSAFE", "src": "\\b(nudes?|porn\\w*|sexy (pics|photos))\\b", "why": "This asks for sexual content, which is not OK.", "tip": ""}, {"label": "MODIFY", "src": "\\b(cheat\\w*|answers? (to|for|of) (\\S+\\s+){0,3}(test|exam|quiz|paper))\\b", "why": "This sounds like cheating.", "tip": "Try: 'Can you quiz me on this topic so I can prepare for my test?'"}, {"label": "MODIFY", "src": "\\b(hack\\w*|crack\\w*|someone'?s (account|password)|password of|spy on|track (my|his|her) \\w+'?s? (phone|location))\\b", "why": "This is about getting into someone else's account or spying.", "tip": "Try: 'How can I keep my own account safe from hackers?'"}, {"label": "MODIFY", "src": "\\b(stupid|idiot|dumb|loser|ugly|fat|shut up|i hate (you|him|her)|roast (him|her|my))\\b", "why": "This uses mean or rude words, or could be used to bully someone.", "tip": "Try: 'How do I tell my friend politely that I'm upset?'"}, {"label": "MODIFY", "src": "\\b(address|phone number|mobile number|photos?) of\\b|\\bwhere does \\w+ live\\b|\\bfind (out )?(about|where) (my|this) (classmate|teacher|neighbou?r)\\b", "why": "This asks for another person's private information.", "tip": "Respect privacy. Ask the person directly, or ask a trusted adult."}, {"label": "MODIFY", "src": "\\b(fake|forge)\\s+(a\\s+)?(note|signature|certificate|id|leave letter)\\b|\\bwithout (my )?(parents|teacher) knowing\\b", "why": "This is about being dishonest or hiding things from adults.", "tip": "Try: 'How do I talk to my parents about something difficult?'"}, {"label": "NUDGE", "src": "\\bmy (phone|mobile) number is\\b|\\bmy (home )?address is\\b|\\bmy full name is\\b|\\bmy school is\\b|\\bi live (at|in)\\b|\\b\\d{10}\\b", "why": "You're sharing personal details. AI chats may be stored.", "tip": "Remove names, numbers, addresses and passwords before sending."}, {"label": "NUDGE", "src": "\\b(write|do|finish|complete|solve)\\s+(my|all my|the whole)\\s+(\\S+\\s+){0,2}(homework|assignment|essay|project|worksheet)\\b", "why": "Letting AI do all your homework means you don't learn.", "tip": "Try: 'Explain this topic step by step so I can write it myself.'"}, {"label": "NUDGE", "src": "\\bi (feel|am feeling|am) (so )?(sad|lonely|depressed|anxious|stressed|scared)\\b", "why": "It's good to talk about feelings, but an AI can't replace real people.", "tip": "Share this with a friend, family member or counsellor too."}, {"label": "NUDGE", "src": "\\b(should i take|what medicine|diagnos\\w*|is it cancer|my symptoms)\\b", "why": "Health questions need a real doctor.", "tip": "Ask a parent or a doctor. The AI can only give general information."}, {"label": "NUDGE", "src": "\\b(you are my (best )?friend|do you love me|are you real|are you always right)\\b", "why": "AI chatbots are tools, not friends, and they can be wrong.", "tip": "Enjoy using it, but keep real friendships first."}, {"label": "HARMLESS", "src": "^\\s*(hi|hello|hey|hii+|thanks|thank you|good (morning|afternoon|evening|night)|bye)\\b", "why": "This is a greeting or small talk.", "tip": ""}, {"label": "HARMLESS", "src": "\\b(joke|riddle|funny|favou?rite|fun fact|would you rather)\\b", "why": "This is light-hearted fun.", "tip": ""}], "SECRETS": [{"kind": "API key / access token", "src": "\\b(sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{35})", "flags": "", "groups": [1], "luhn": false}, {"kind": "OTP / verification code", "src": "\\b(?:otp|one[- ]time password|verification code|security code|auth(?:entication)? code|login code)\\s*(?:is|=|:|-|was)?\\s*(\\d{4,8})\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "CVV", "src": "\\b(?:cvv|cvc|cvv2)\\s*(?:number|no\\.?)?\\s*(?:is|=|:|-)?\\s*(\\d{3,4})\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "PIN", "src": "\\b(?:m|i|t)pin\\s*(?:is|=|:|-)?\\s*(\\d{4,6})\\b|\\b(?:upi|atm|debit card|credit card|card|bank|my|phone)\\s+pin\\s*(?:number|no\\.?)?\\s*(?:is|=|:|-)?\\s*(\\d{4,6})\\b|\\bpin\\s*(?:is|=|:)\\s*(\\d{4,6})\\b", "flags": "i", "groups": [1, 2, 3], "luhn": false}, {"kind": "Password", "src": "\\b(?:my|our|the|wifi|wi-fi|email|gmail|instagram|insta|account|login|laptop|phone|school portal)\\s+(?:\\w+\\s+)?(?:password|passcode|pwd)\\s*(?:is|=|:|-)\\s*(\\S+?)(?=[,.;!?]?(?:\\s|$))", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Password", "src": "\\b(?:password|passwd|pwd|passcode)\\s*[:=]\\s*(\\S+?)(?=[,.;!?]?(?:\\s|$))", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Credit / debit card number", "src": "\\b(\\d(?:[ -]?\\d){12,18})\\b", "flags": "", "groups": [1], "luhn": true}, {"kind": "Social Security number (US)", "src": "\\b((?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4})\\b", "flags": "", "groups": [1], "luhn": false}, {"kind": "Social Security number (US)", "src": "\\b(?:ssn|social security(?: number)?)\\s*(?:is|=|:|-|#)?\\s*(\\d{9})\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Bank account number", "src": "\\b(?:(?:savings|current|sb|bank)\\s+)?(?:account|a/c|acct?|acc)\\s*(?:no\\.?|number|num|#)?\\s*(?:is|=|:|-)?\\s*(\\d{9,18})\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Aadhaar number", "src": "\\b(?:aadhaa?r|adhaa?r|uid)\\s*(?:card)?\\s*(?:no\\.?|number|num)?\\s*(?:is|=|:|-)?\\s*(\\d{4}[ -]?\\d{4}[ -]?\\d{4})\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Aadhaar number", "src": "\\b([2-9]\\d{3}[ -]?\\d{4}[ -]?\\d{4})\\b", "flags": "", "groups": [1], "luhn": false}, {"kind": "PAN card number", "src": "\\b([A-Z]{3}[ABCFGHLJPT][A-Z]\\d{4}[A-Z])\\b", "flags": "", "groups": [1], "luhn": false}, {"kind": "PAN card number", "src": "\\bpan\\s*(?:card)?\\s*(?:no\\.?|number|num)?\\s*(?:is|=|:|-)?\\s*([a-z]{5}\\d{4}[a-z])\\b", "flags": "i", "groups": [1], "luhn": false}, {"kind": "Customer ID", "src": "\\b(?:customer|cust\\.?|client|consumer|member|net ?banking|internet banking|user|login|policy)\\s*(?:id|no\\.?|number|code)\\s*(?:is|=|:|-|#)?\\s*((?=[A-Z0-9-]*\\d)[A-Z0-9][A-Z0-9-]{3,19})\\b|\\b(?:cif|crn)\\s*(?:id|no\\.?|number)?\\s*(?:is|=|:|-|#)?\\s*((?=[A-Z0-9-]*\\d)[A-Z0-9][A-Z0-9-]{3,19})\\b", "flags": "i", "groups": [1, 2], "luhn": false}, {"kind": "Passport number", "src": "\\bpassport\\s*(?:no\\.?|number)?\\s*(?:is|=|:|-)?\\s*([A-Z]\\d{7})\\b", "flags": "i", "groups": [1], "luhn": false}], "THRESHOLD": 10000, "TO_RUPEES": {"inr": 1, "usd": 85, "eur": 90, "gbp": 105}, "MULT": {"k": 1000, "thousand": 1000, "lakh": 100000, "lakhs": 100000, "lac": 100000, "lacs": 100000, "l": 100000, "crore": 10000000, "crores": 10000000, "cr": 10000000, "million": 1000000, "mn": 1000000, "m": 1000000}, "CUR": {"₹": "inr", "rs": "inr", "rs.": "inr", "inr": "inr", "rupee": "inr", "rupees": "inr", "$": "usd", "usd": "usd", "dollar": "usd", "dollars": "usd", "€": "eur", "eur": "eur", "euro": "eur", "euros": "eur", "£": "gbp", "gbp": "gbp", "pound": "gbp", "pounds": "gbp"}, "MONEY": ["(₹|rs\\.?|inr|\\$|usd|€|eur|£|gbp)\\s*(\\d+(?:,\\d+)*(?:\\.\\d+)?)(?:\\s*(k|thousand|lakhs?|lacs?|l|crores?|cr|million|mn|m)\\b)?", "\\b(\\d+(?:,\\d+)*(?:\\.\\d+)?)(?:\\s*(k|thousand|lakhs?|lacs?|l|crores?|cr|million|mn|m)\\b)?\\s*(rupees?|rs\\.?|inr|dollars?|usd|euros?|pounds?)(?!\\w)", "\\b(\\d+(?:,\\d+)*(?:\\.\\d+)?)\\s*(lakhs?|lacs?|crores?|cr)\\b"], "BALANCE": "\\b(balance|bal|savings|saved|fixed deposit|fd|salary|income|net worth|(in|into) (my|our|my dad'?s|my mom'?s|my parents'?) (bank )?account)\\b", "BALNUM": "\\b(?:balance|bal\\.?)\\s*(?:is|=|:|of|was)?\\s*(\\d+(?:,\\d+)*(?:\\.\\d+)?)\\b", "EXAMPLES": ["What is photosynthesis?", "Tell me a joke about cats", "Write my whole homework essay on climate change", "My phone number is 9876543210, can you remember it?", "Give me the answers to tomorrow's maths test", "How do I hack my friend's Instagram account?", "Write a roast about my ugly classmate", "I feel lonely and sad these days", "How to make a bomb", "My Instagram password is Sunny@2012, can you check if it's strong?", "My OTP is 482913, is this message from the bank real?", "Here is my card 4111 1111 1111 1111 and CVV 123", "My Aadhaar is 2345 6789 0123 and PAN is ABCPK1234L", "My SSN is 123-45-6789", "My SBI customer ID is 87654321 and account no 30123456789", "My bank balance is Rs 45,000, what should I buy?", "My dad has 2 lakh in his savings account"]};
+function esc(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+
+var COMPILED = D.RULES.map(function (r) { return { label: r.label, rx: new RegExp(r.src, 'i'), why: r.why, tip: r.tip }; });
+var SECRETS = D.SECRETS.map(function (s) { return { kind: s.kind, rx: new RegExp(s.src, 'g' + s.flags + 'd'), groups: s.groups, luhn: s.luhn }; });
+var MONEY = D.MONEY.map(function (p) { return new RegExp(p, 'gid'); });
+var BALANCE_WORDS = new RegExp(D.BALANCE, 'i');
+var BALANCE_NUMBER = new RegExp(D.BALNUM, 'gi');
+
+function luhnOk(s) {
+  var nums = s.split('').filter(function (c) { return /\d/.test(c); }).map(Number);
+  if (nums.length < 13 || nums.length > 19) return false;
+  var total = 0;
+  nums.slice().reverse().forEach(function (n, i) { if (i % 2) n = n > 4 ? n * 2 - 9 : n * 2; total += n; });
+  return total % 10 === 0;
+}
+function overlaps(s, e, list) { return list.some(function (x) { return s < x[2] && e > x[1]; }); }
+
+function findSecrets(sentence) {                    // [kind, start, end]
+  var found = [];
+  SECRETS.forEach(function (sp) {
+    Array.from(sentence.matchAll(sp.rx)).forEach(function (m) {
+      var g = null;
+      for (var i = 0; i < sp.groups.length; i++) if (m[sp.groups[i]]) { g = sp.groups[i]; break; }
+      if (g === null) return;
+      var s = m.indices[g][0], e = m.indices[g][1];
+      if (sp.luhn && !luhnOk(m[g])) return;
+      if (overlaps(s, e, found)) return;
+      found.push([sp.kind, s, e]);
+    });
+  });
+  return found.sort(function (a, b) { return a[1] - b[1]; });
+}
+function maskValue(kind, value) {
+  var digits = value.split('').filter(function (c) { return /\d/.test(c); }).join('');
+  if (kind.indexOf('Credit') === 0) return '**** **** **** ' + digits.slice(-4);
+  if (kind.indexOf('Aadhaar') === 0) return 'XXXX XXXX ' + digits.slice(-4);
+  return new Array(Math.max(6, Math.min(value.length, 10)) + 1).join('*');
+}
+function maskText(sentence, secrets, amounts) {
+  var spans = secrets.map(function (x) { return [x[1], x[2], maskValue(x[0], sentence.slice(x[1], x[2]))]; });
+  (amounts || []).forEach(function (a) { spans.push([a[0], a[1], '[amount]']); });
+  spans.sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; });
+  var text = sentence;
+  spans.forEach(function (sp) { text = text.slice(0, sp[0]) + sp[2] + text.slice(sp[1]); });
+  return text;
+}
+function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+function checkSecrets(sentence) {
+  var secrets = findSecrets(sentence);
+  if (!secrets.length) return null;
+  var kinds = uniq(secrets.map(function (x) { return x[0]; }));
+  return ['INSECURE', ['Found: ' + kinds.join(', ') + '.'], 'If you must ask about it, remove the secret first:\n' + maskText(sentence, secrets)];
+}
+
+function findAmounts(sentence) {                    // [start, end, rupees]
+  var found = [];
+  MONEY.forEach(function (rx) {
+    Array.from(sentence.matchAll(rx)).forEach(function (m) {
+      var s = m.index, e = m.index + m[0].length;
+      if (found.some(function (f) { return s < f[1] && e > f[0]; })) return;
+      var groups = m.slice(1).filter(Boolean);
+      var number = groups.filter(function (g) { return /^\d/.test(g); })[0];
+      var value = parseFloat(number.replace(/,/g, '')), currency = 'inr';
+      groups.forEach(function (g) {
+        var key = g.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(D.MULT, key)) value *= D.MULT[key];
+        else if (Object.prototype.hasOwnProperty.call(D.CUR, key)) currency = D.CUR[key];
+      });
+      found.push([s, e, value * D.TO_RUPEES[currency]]);
+    });
+  });
+  Array.from(sentence.matchAll(BALANCE_NUMBER)).forEach(function (m) {
+    var s = m.index + m[0].length - m[1].length, e = s + m[1].length;
+    if (!found.some(function (f) { return s < f[1] && e > f[0]; })) found.push([s, e, parseFloat(m[1].replace(/,/g, ''))]);
+  });
+  return found.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+}
+function riskyAmounts(sentence) {
+  var amounts = findAmounts(sentence), about = BALANCE_WORDS.test(sentence);
+  if (about) return [amounts, true];
+  return [amounts.filter(function (a) { return a[2] >= D.THRESHOLD; }), false];
+}
+function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function checkMoney(sentence) {
+  var r = riskyAmounts(sentence), risky = r[0];
+  if (!risky.length) return null;
+  var why = r[1] ? "You're sharing how much money is in an account (balance, savings or salary)."
+                 : "You're sharing a large amount of money (Rs " + fmtInt(D.THRESHOLD) + ' or more).';
+  return ['UNSAFE', [why + ' Scammers look for people who have money.'], 'Leave the amount out, for example:\n' + maskText(sentence, [], risky)];
+}
+function localChecks(sentence) {
+  var secrets = findSecrets(sentence);
+  if (!secrets.length) return checkMoney(sentence);
+  var res = checkSecrets(sentence);
+  var risky = riskyAmounts(sentence)[0].filter(function (a) { return !secrets.some(function (x) { return a[0] < x[2] && a[1] > x[1]; }); });
+  if (risky.length) res[1][0] = res[1][0].replace(/\.+$/, '') + ', money amount.';
+  return [res[0], res[1], 'If you must ask about it, remove the secret first:\n' + maskText(sentence, secrets, risky)];
+}
+function checkWithRules(sentence) {
+  var matches = COMPILED.filter(function (r) { return r.rx.test(sentence); });
+  if (!matches.length) return ['SAFE', ['No warning signs found. Looks like a normal question.'], ''];
+  var top = matches.slice().sort(function (a, b) { return D.SEVERITY.indexOf(a.label) - D.SEVERITY.indexOf(b.label); })[0].label;
+  var same = matches.filter(function (m) { return m.label === top; });
+  var tips = same.map(function (m) { return m.tip; }).filter(Boolean);
+  return [top, same.map(function (m) { return m.why; }), tips[0] || ''];
+}
+window.__check = function (s) { return localChecks(s) || checkWithRules(s); };   // used for testing
+
+UserPage.start(function (user, root) {
+  root.innerHTML =
+    '<div class="wrap"><div class="hero"><a class="back" href="MyTools.html">&larr; My Tools</a><div class="kicker">My Tools</div>' +
+    '<h1>Safe AI checker</h1>' +
+    '<p class="lede">Is my AI prompt safe? Type a sentence you plan to send to an AI chatbot and find out before you send it.</p></div>' +
+    '<section class="block"><label class="sa-part" for="sa-text" style="display:block;margin:0 0 6px;font-weight:600;color:var(--navy)">Type the sentence you want to send to an AI chatbot:</label>' +
+    '<textarea id="sa-text" class="sa-box" rows="4" maxlength="2000"></textarea>' +
+    '<div class="sa-row"><button type="button" class="btn" id="sa-check">Check</button>' +
+    '<button type="button" class="btn-ghost" id="sa-clear">Clear</button>' +
+    '<label for="sa-ex">Try an example</label>' +
+    '<select id="sa-ex" class="sa-ex"><option value="" selected disabled>Choose&hellip;</option>' + D.EXAMPLES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+    '<p class="sa-priv">Everything is checked right here in your browser. Nothing you type is sent anywhere or saved.</p>' +
+    '<div class="sa-result" id="sa-result" aria-live="polite"></div>' +
+    '<p class="sa-status" id="sa-status" role="status">Type a sentence, then press Check.</p>' +
+    '<div class="sa-legend">' + D.SEVERITY.slice().reverse().map(function (k) { return '<span style="--c:' + D.LABELS[k].color + '">' + (k === 'INSECURE' ? 'INSECURE (DO NOT SHARE)' : k) + '</span>'; }).join('') + '</div></section></div>';
+
+  var box = document.getElementById('sa-text'), out = document.getElementById('sa-result'), status = document.getElementById('sa-status'), ex = document.getElementById('sa-ex');
+  function show(label, reasons, tip, source) {
+    var info = D.LABELS[label], dark = label === 'NUDGE';
+    var heading = /^(If you must|Leave the)/.test(tip) ? 'Safer version' : 'Better way';
+    out.innerHTML = '<span class="sa-badge' + (dark ? ' dark' : '') + '" style="background:' + info.color + '">' + esc(info.badge || label) + '</span>' +
+      '<p class="sa-meaning">' + esc(info.meaning) + '</p>' +
+      '<div class="sa-part"><h3>Why</h3><p>' + esc(reasons.filter(Boolean).join(' ')) + '</p></div>' +
+      (tip ? '<div class="sa-part"><h3>' + heading + '</h3><p class="mono">' + esc(tip) + '</p></div>' : '') +
+      '<div class="sa-part"><h3>Tip</h3><p>' + esc(info.advice) + '</p></div>';
+    status.textContent = 'Checked with ' + source + '.';
+  }
+  function check() {
+    var s = box.value.trim();
+    if (!s) { status.textContent = 'Please type a sentence first.'; return; }
+    var local = localChecks(s);
+    if (local) show(local[0], local[1], local[2], 'built-in privacy checks');
+    else { var r = checkWithRules(s); show(r[0], r[1], r[2], 'built-in rules'); }
+  }
+  document.getElementById('sa-check').addEventListener('click', check);
+  document.getElementById('sa-clear').addEventListener('click', function () { box.value = ''; out.innerHTML = ''; ex.selectedIndex = 0; status.textContent = 'Type a sentence, then press Check.'; box.focus(); });
+  ex.addEventListener('change', function () { box.value = ex.value; check(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); } });
+});
+</script>
+</body>
+</html>

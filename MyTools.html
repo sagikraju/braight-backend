@@ -191,7 +191,7 @@ a.tool p { margin:0; color:var(--sub); font-size:14.5px; }
   </div>
 </footer>
 
-<script src="user-nav.js?v=2"></script>
+<script src="user-nav.js?v=3"></script>
 <script src="admin-session.js?v=3"></script>
 <script src="user-page.js?v=1"></script>
 <script>
@@ -239,6 +239,8 @@ UserPage.start(function (user, root) {
       '<section class="block"><ul class="tools">' +
       '<li><a class="tool" href="DailyPhraseTranslator.html"><span class="tag">Language</span><h3>Daily phrase translator</h3>' +
       '<p>Pick a language and see 25 everyday English sentences next to their translation.</p><span class="go">Open the translator</span></a></li>' +
+      '<li><a class="tool" href="SafeAIChecker.html"><span class="tag">Safety</span><h3>Safe AI checker</h3>' +
+      '<p>Type a sentence you plan to send to an AI chatbot and see if it is safe to send.</p><span class="go">Open the checker</span></a></li>' +
       tools.map(toolCard).join('') + '</ul></section>';
   }
 
