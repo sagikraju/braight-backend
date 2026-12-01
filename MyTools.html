@@ -114,9 +114,29 @@ footer b { color:var(--navy); }
 
 
 .tools { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); max-width:900px; }
-a.tool { display:flex; flex-direction:column; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px 22px; text-decoration:none; color:inherit; }
-a.tool:hover { border-color:var(--amber); }
-a.tool:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+li.tcard { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:12px; }
+li.tcard:hover { border-color:var(--amber); }
+a.tool { display:flex; flex-direction:column; gap:8px; flex:1; padding:20px 22px 12px; text-decoration:none; color:inherit; border-radius:12px 12px 0 0; }
+a.tool:focus-visible { outline:2px solid var(--amber); outline-offset:-2px; }
+.tfoot { padding:0 22px 16px; }
+.viewcode { background:transparent; border:1px solid var(--border); color:var(--navy); border-radius:8px; padding:5px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.viewcode:hover { background:var(--border); }
+.viewcode:focus-visible, .cw-x:focus-visible, .cw-btn:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+dialog.cw { width:min(920px,calc(100% - 24px)); max-height:calc(100% - 24px); padding:0; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+dialog.cw[open] { display:flex; flex-direction:column; }
+dialog.cw::backdrop { background:rgba(0,0,0,0.65); }
+.cw-head { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 16px; border-bottom:1px solid var(--border); }
+.cw-title { min-width:0; }
+.cw-title b { display:block; color:var(--navy); font-family:'Source Serif 4',Georgia,serif; font-size:18px; }
+.cw-title span { font-size:13px; color:var(--sub); font-family:ui-monospace,Menlo,Consolas,monospace; }
+.cw-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.cw-btn { background:var(--amber); color:#17324F; border:0; border-radius:8px; padding:8px 14px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.cw-btn.alt { background:transparent; color:var(--navy); border:1px solid var(--border); font-weight:600; }
+.cw-btn.alt:hover { background:var(--border); }
+.cw-x { background:transparent; border:0; color:var(--sub); font-size:24px; line-height:1; cursor:pointer; padding:2px 8px; border-radius:6px; }
+.cw-note { margin:0; padding:10px 16px; font-size:13.5px; color:var(--sub); border-bottom:1px solid var(--border); }
+.cw-code { margin:0; padding:14px 16px; overflow:auto; flex:1; min-height:160px; background:var(--panel); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.5; tab-size:4; white-space:pre; color:var(--text); }
+.cw-status { padding:8px 16px; font-size:13px; color:var(--sub); border-top:1px solid var(--border); min-height:1.2em; }
 a.tool p { margin:0; color:var(--sub); font-size:14.5px; }
 .go { align-self:flex-start; font-weight:600; color:var(--navy); border-bottom:2px solid var(--amber); font-size:14px; margin-top:4px; }
 .tag { display:inline-block; align-self:flex-start; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
@@ -205,6 +225,54 @@ UserPage.start(function (user, root) {
 
   root.innerHTML = '<div class="wrap"><div id="tl-body"></div></div>';
   var body = document.getElementById('tl-body');
+  /* ---------- code window (Python version of each built-in tool) ---------- */
+  var CODE = {
+    daily_phrases: { name: 'Daily phrase translator', file: 'daily_phrases.py' },
+    safe_ai_checker: { name: 'Safe AI checker', file: 'safe_ai_checker.py' },
+    password_safety: { name: 'Safe passwords', file: 'password_safety.py' }
+  };
+  var cw = document.createElement('dialog');
+  cw.className = 'cw'; cw.setAttribute('aria-labelledby', 'cw-name');
+  cw.innerHTML = '<div class="cw-head"><div class="cw-title"><b id="cw-name"></b><span id="cw-file"></span></div>' +
+    '<div class="cw-actions"><button type="button" class="cw-btn alt" id="cw-copy">Copy</button><button type="button" class="cw-btn" id="cw-dl">Download</button>' +
+    '<button type="button" class="cw-x" id="cw-close" aria-label="Close">&times;</button></div></div>' +
+    '<p class="cw-note">This is the Python program version of the tool. Save it, then run it on your computer with <code>python <span id="cw-run"></span></code> (Python 3 needed).</p>' +
+    '<pre class="cw-code" id="cw-pre" tabindex="0"></pre><div class="cw-status" id="cw-status" role="status"></div>';
+  document.body.appendChild(cw);
+  var cwText = '', cwFile = '';
+  function cwSay(m) { document.getElementById('cw-status').textContent = m; }
+  async function openCode(key) {
+    var c = CODE[key]; if (!c) return;
+    cwFile = c.file; cwText = '';
+    document.getElementById('cw-name').textContent = c.name; document.getElementById('cw-file').textContent = c.file;
+    document.getElementById('cw-run').textContent = c.file;
+    document.getElementById('cw-pre').textContent = 'Loading\u2026'; cwSay('');
+    if (!cw.open) cw.showModal();
+    try {
+      var res = await fetch('code/' + c.file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('x');
+      cwText = await res.text();
+      document.getElementById('cw-pre').textContent = cwText;
+      document.getElementById('cw-pre').scrollTop = 0;
+    } catch (e) { document.getElementById('cw-pre').textContent = 'The code could not be loaded. Please try again in a moment.'; }
+  }
+  function cwDownload() {
+    if (!cwText) { cwSay('The code is not loaded yet.'); return; }
+    var blob = new Blob([cwText], { type: 'text/x-python;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = cwFile; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    cwSay('Saved ' + cwFile);
+  }
+  function cwCopy() {
+    if (!cwText) { cwSay('The code is not loaded yet.'); return; }
+    var ok = function () { cwSay('Code copied.'); }, fail = function () { cwSay('Could not copy automatically. Use Download instead.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cwText).then(ok, fail);
+    else fail();
+  }
+  document.getElementById('cw-dl').addEventListener('click', cwDownload);
+  document.getElementById('cw-copy').addEventListener('click', cwCopy);
+  document.getElementById('cw-close').addEventListener('click', function () { cw.close(); });
+  cw.addEventListener('click', function (e) { if (e.target === cw) cw.close(); });   // click on the dark backdrop
   var flashTimer = null;
   function flash(msg) {
     var f = document.getElementById('tl-flash'); if (!f) return;
@@ -237,12 +305,15 @@ UserPage.start(function (user, root) {
     return '<div class="hero"><div class="kicker">My Tools</div><h1>Your tools</h1>' +
       '<p class="lede">Handy tools to use alongside your program.</p></div>' +
       '<section class="block"><ul class="tools">' +
-      '<li><a class="tool" href="DailyPhraseTranslator.html"><span class="tag">Language</span><h3>Daily phrase translator</h3>' +
-      '<p>Pick a language and see 25 everyday English sentences next to their translation.</p><span class="go">Open the translator</span></a></li>' +
-      '<li><a class="tool" href="SafeAIChecker.html"><span class="tag">Safety</span><h3>Safe AI checker</h3>' +
-      '<p>Type a sentence you plan to send to an AI chatbot and see if it is safe to send.</p><span class="go">Open the checker</span></a></li>' +
-      '<li><a class="tool" href="SafePasswords.html"><span class="tag">Safety</span><h3>Safe passwords</h3>' +
-      '<p>Build a strong password from random pieces and learn the do&rsquo;s and don&rsquo;ts.</p><span class="go">Open safe passwords</span></a></li>' +
+      '<li class="tcard"><a class="tool" href="DailyPhraseTranslator.html"><span class="tag">Language</span><h3>Daily phrase translator</h3>' +
+      '<p>Pick a language and see 25 everyday English sentences next to their translation.</p><span class="go">Open the translator</span></a>' +
+      '<div class="tfoot"><button type="button" class="viewcode" data-code="daily_phrases" aria-label="View code for Daily phrase translator">View code</button></div></li>' +
+      '<li class="tcard"><a class="tool" href="SafeAIChecker.html"><span class="tag">Safety</span><h3>Safe AI checker</h3>' +
+      '<p>Type a sentence you plan to send to an AI chatbot and see if it is safe to send.</p><span class="go">Open the checker</span></a>' +
+      '<div class="tfoot"><button type="button" class="viewcode" data-code="safe_ai_checker" aria-label="View code for Safe AI checker">View code</button></div></li>' +
+      '<li class="tcard"><a class="tool" href="SafePasswords.html"><span class="tag">Safety</span><h3>Safe passwords</h3>' +
+      '<p>Build a strong password from random pieces and learn the do&rsquo;s and don&rsquo;ts.</p><span class="go">Open safe passwords</span></a>' +
+      '<div class="tfoot"><button type="button" class="viewcode" data-code="password_safety" aria-label="View code for Safe passwords">View code</button></div></li>' +
       tools.map(toolCard).join('') + '</ul></section>';
   }
 
@@ -392,6 +463,7 @@ UserPage.start(function (user, root) {
   window.addEventListener('hashchange', function () { if (!AppSession.isEnded()) { currentLessonId = null; draw(); window.scrollTo(0, 0); } });
   body.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.code) { openCode(t.dataset.code); return; }
     if (t.dataset.pick) { currentLessonId = Number(t.dataset.pick); draw(); return; }
     if (t.id === 'lesson-done') {
       var ls = lessonsByTool[route()] || [];
