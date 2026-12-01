@@ -21,6 +21,9 @@ Required one-time database migration for "My Tools" (run BEFORE deploying this f
     ADD COLUMN IF NOT EXISTS item_type TEXT NOT NULL DEFAULT 'course'
     CHECK (item_type IN ('course', 'tool'));
 
+Required one-time database migration for the learning cart and payments (migration_payments.sql,
+run BEFORE deploying this file): creates user_cart and user_purchases.
+
 Note: the admin_session_* columns now hold the single live session of EVERY
 user (admins and regular users), despite the column names.
 
@@ -29,6 +32,7 @@ Render start command: gunicorn app:app
 """
 
 import datetime
+import decimal
 import hashlib
 import hmac
 import io
@@ -1632,17 +1636,21 @@ LEARNING_LIST_SQL = """
            (SELECT COUNT(*) FROM learning_lessons l
               JOIN user_lesson_done d ON d.lesson_id = l.id AND d.user_id = %s
              WHERE l.item_id = i.id AND l.active) AS done_count,
-           COALESCE(ul.saved, FALSE) AS saved, COALESCE(ul.subscribed, FALSE) AS subscribed,
+           COALESCE(ul.saved, FALSE) AS saved,
+           (up.user_id IS NOT NULL) AS subscribed,      -- "subscribed" now means: paid for
+           (uc.user_id IS NOT NULL) AS in_cart,
            COALESCE(ul.status, 'none') AS status,
-           ul.saved_at, ul.subscribed_at, ul.started_at, ul.completed_at
+           ul.saved_at, up.paid_at AS subscribed_at, ul.started_at, ul.completed_at
     FROM learning_items i
     LEFT JOIN user_learning ul ON ul.item_id = i.id AND ul.user_id = %s
+    LEFT JOIN user_purchases up ON up.item_id = i.id AND up.user_id = %s
+    LEFT JOIN user_cart uc ON uc.item_id = i.id AND uc.user_id = %s
     WHERE i.active AND (i.audience = 'both' OR i.audience = %s) AND i.item_type = %s
     ORDER BY (i.kind = 'braight') DESC, i.featured DESC, i.sort_order, i.id
 """
 
 LEARNING_VISIBLE_ITEM_SQL = """
-    SELECT id, kind FROM learning_items
+    SELECT id, kind, item_type FROM learning_items
     WHERE id = %s AND active AND (audience = 'both' OR audience = %s)
 """
 
@@ -1678,10 +1686,28 @@ def _learning_who():
     return row["id"], (row["user_type"] or "").strip().lower().replace(" ", "")
 
 
+MAX_PRICE = decimal.Decimal("10000000")
+
+
+def _price_amount(text):
+    """The rupee amount in an admin's free-text price ("Rs 499", "1,499", "499.50"); 0 for "Free" or nothing."""
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", text or "")
+    if not m:
+        return decimal.Decimal("0.00")
+    try:
+        value = decimal.Decimal(m.group(0).replace(",", ""))
+    except decimal.InvalidOperation:
+        return decimal.Decimal("0.00")
+    return min(value, MAX_PRICE).quantize(decimal.Decimal("0.01"))
+
+
 def _learning_item_view(r):
+    # The link to an outside course is only sent once the course has been paid for (tools are free).
+    has_access = bool(r["subscribed"]) or r["item_type"] == "tool"
     return {
         "id": r["id"], "kind": r["kind"], "itemType": r["item_type"], "title": r["title"], "provider": r["provider"],
-        "url": r["url"], "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
+        "url": (r["url"] if has_access else ""), "amount": float(_price_amount(r["price"])),
+        "inCart": bool(r["in_cart"]), "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
         "price": r["price"], "description": r["description"], "audience": r["audience"],
         "featured": r["featured"],
         "lessonCount": int(r["lesson_count"]), "doneCount": int(r["done_count"]),
@@ -1739,7 +1765,7 @@ def learning_list():
         if user_id is None:
             return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, program, "course"))
+            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, program, "course"))
             rows = cur.fetchall()
         return jsonify({"items": [_learning_item_view(r) for r in rows]}), 200
     except Exception:
@@ -1757,7 +1783,7 @@ def tools_list():
         if user_id is None:
             return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, program, "tool"))
+            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, program, "tool"))
             rows = cur.fetchall()
         return jsonify({"items": [_learning_item_view(r) for r in rows]}), 200
     except Exception:
@@ -1765,12 +1791,220 @@ def tools_list():
         return jsonify({"error": "Could not load your tools."}), 500
 
 
+# --------------------------------------------------------------------------
+# Cart and payments for courses
+# --------------------------------------------------------------------------
+#
+# user_cart       courses a user added to their cart
+# user_purchases  courses a user has paid for ("subscribed"); one row per user and course
+#
+# A course's price is the admin's free-text Price (see _price_amount); "Free" costs 0.
+# PAYMENT GATEWAY: /api/payments/pay currently accepts the payment when the user types the exact
+# total. Replace the marked block in payments_pay() with the real gateway check later.
+
+def _has_paid(cur, user_id, item_id):
+    cur.execute("SELECT 1 FROM user_purchases WHERE user_id = %s AND item_id = %s", (user_id, item_id))
+    return cur.fetchone() is not None
+
+
+def _payable_courses(cur, user_id, program, ids):
+    """Courses this user may buy (visible, active, not paid yet), in a stable order."""
+    ids = [int(i) for i in ids][:100]
+    if not ids:
+        return []
+    cur.execute(
+        """
+        SELECT i.id, i.kind, i.title, i.provider, i.price, i.duration_text
+        FROM learning_items i
+        WHERE i.id = ANY(%s) AND i.active AND i.item_type = 'course'
+          AND (i.audience = 'both' OR i.audience = %s)
+          AND NOT EXISTS (SELECT 1 FROM user_purchases p WHERE p.user_id = %s AND p.item_id = i.id)
+        ORDER BY i.id
+        """,
+        (ids, program, user_id))
+    return cur.fetchall()
+
+
+def _order_view(rows):
+    total = decimal.Decimal("0.00")
+    items = []
+    for r in rows:
+        amount = _price_amount(r["price"])
+        total += amount
+        items.append({"id": r["id"], "title": r["title"], "provider": r["provider"], "kind": r["kind"],
+                      "duration": r["duration_text"], "price": r["price"], "amount": float(amount)})
+    return {"items": items, "total": float(total), "currency": "INR"}, total
+
+
+def _cart_ids(cur, user_id):
+    cur.execute("SELECT item_id FROM user_cart WHERE user_id = %s ORDER BY added_at, item_id", (user_id,))
+    return [r["item_id"] for r in cur.fetchall()]
+
+
+def _ids_from(value):
+    """A list of positive whole numbers from JSON, or None if the input is not that."""
+    if not isinstance(value, list) or len(value) > 100:
+        return None
+    out = []
+    for v in value:
+        if not isinstance(v, int) or isinstance(v, bool) or v <= 0:
+            return None
+        out.append(v)
+    return out
+
+
+@app.route("/api/cart", methods=["GET"])
+@require_session
+def cart_list():
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            view, _ = _order_view(_payable_courses(cur, user_id, program, _cart_ids(cur, user_id)))
+        return jsonify(view), 200
+    except Exception:
+        logger.exception("cart_list failed")
+        return jsonify({"error": "Could not load your cart."}), 500
+
+
+@app.route("/api/cart/<int:item_id>", methods=["PUT"])
+@require_session
+def cart_add(item_id):
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            if not _payable_courses(cur, user_id, program, [item_id]):
+                return jsonify({"error": "This course is not available to add."}), 404
+            cur.execute("INSERT INTO user_cart (user_id, item_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                        (user_id, item_id))
+        return jsonify({"inCart": True}), 200
+    except Exception:
+        logger.exception("cart_add failed")
+        return jsonify({"error": "Could not add it to your cart."}), 500
+
+
+@app.route("/api/cart/<int:item_id>", methods=["DELETE"])
+@require_session
+def cart_remove_one(item_id):
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM user_cart WHERE user_id = %s AND item_id = %s", (user_id, item_id))
+        return jsonify({"inCart": False}), 200
+    except Exception:
+        logger.exception("cart_remove_one failed")
+        return jsonify({"error": "Could not remove it from your cart."}), 500
+
+
+@app.route("/api/cart/remove", methods=["POST"])
+@require_session
+def cart_remove_many():
+    """Remove several selected courses from the cart in one go."""
+    ids = _ids_from((request.get_json(silent=True) or {}).get("ids"))
+    if not ids:
+        return jsonify({"error": "Choose at least one course to remove."}), 400
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM user_cart WHERE user_id = %s AND item_id = ANY(%s)", (user_id, ids))
+        return jsonify({"removed": ids}), 200
+    except Exception:
+        logger.exception("cart_remove_many failed")
+        return jsonify({"error": "Could not remove them from your cart."}), 500
+
+
+def _payment_courses(cur, user_id, program, source):
+    """What a payment is for: the whole cart ({"source": "cart"}) or one course ({"item": 12})."""
+    if source.get("source") == "cart":
+        return _payable_courses(cur, user_id, program, _cart_ids(cur, user_id))
+    item = source.get("item")
+    if isinstance(item, int) and not isinstance(item, bool) and item > 0:
+        return _payable_courses(cur, user_id, program, [item])
+    return None
+
+
+@app.route("/api/payments/summary", methods=["GET"])
+@require_session
+def payments_summary():
+    """The courses and total for the My Payments page: ?source=cart or ?item=<id>."""
+    source = {"source": request.args.get("source")}
+    if request.args.get("item", "").isdigit():
+        source["item"] = int(request.args["item"])
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            rows = _payment_courses(cur, user_id, program, source)
+        if rows is None:
+            return jsonify({"error": "Nothing to pay for."}), 400
+        view, _ = _order_view(rows)
+        return jsonify(view), 200
+    except Exception:
+        logger.exception("payments_summary failed")
+        return jsonify({"error": "Could not load your payment."}), 500
+
+
+@app.route("/api/payments/pay", methods=["POST"])
+@require_session
+def payments_pay():
+    data = request.get_json(silent=True) or {}
+    try:
+        typed = decimal.Decimal(str(data.get("amount", "")).replace(",", "").strip())
+        if not typed.is_finite():
+            raise decimal.InvalidOperation
+    except decimal.InvalidOperation:
+        return jsonify({"error": "Please enter the amount as a number."}), 400
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            rows = _payment_courses(cur, user_id, program, data)
+            if rows is None:
+                return jsonify({"error": "Nothing to pay for."}), 400
+            if not rows:
+                return jsonify({"error": "There is nothing left to pay for. You may have paid already."}), 409
+            view, total = _order_view(rows)       # the total always comes from the server's prices
+            # ---- PAYMENT GATEWAY (placeholder) ----------------------------------------
+            # For now a payment counts as made when the typed amount equals the total.
+            # Replace this check with the real gateway's confirmation.
+            if typed.quantize(decimal.Decimal("0.01")) != total:
+                return jsonify({"error": "Please enter the exact total: Rs %s." % format(total, ",.2f")}), 400
+            # ----------------------------------------------------------------------------
+            order_ref = secrets.token_hex(8)
+            for r in rows:
+                cur.execute(
+                    """
+                    INSERT INTO user_purchases (user_id, item_id, item_title, amount, order_ref)
+                    VALUES (%s, %s, %s, %s, %s) ON CONFLICT (user_id, item_id) DO NOTHING
+                    """,
+                    (user_id, r["id"], r["title"], _price_amount(r["price"]), order_ref))
+            cur.execute("DELETE FROM user_cart WHERE user_id = %s AND item_id = ANY(%s)",
+                        (user_id, [r["id"] for r in rows]))
+        view["orderRef"] = order_ref
+        return jsonify(view), 200
+    except Exception:
+        logger.exception("payments_pay failed")
+        return jsonify({"error": "Could not complete the payment."}), 500
+
+
+
 @app.route("/api/learning/<int:item_id>/state", methods=["PUT"])
 @require_session
 def learning_set_state(item_id):
     data = request.get_json(silent=True) or {}
     changes = {}
-    for key in ("saved", "subscribed"):
+    if "subscribed" in data:
+        return jsonify({"error": "Courses are paid for on the My Payments page."}), 400
+    for key in ("saved",):
         if key in data:
             if not isinstance(data[key], bool):
                 return jsonify({"error": f"{key} must be true or false."}), 400
@@ -1788,10 +2022,13 @@ def learning_set_state(item_id):
         now = datetime.datetime.now(datetime.timezone.utc)
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
             cur.execute(LEARNING_VISIBLE_ITEM_SQL, (item_id, program))
-            if cur.fetchone() is None:
+            item = cur.fetchone()
+            if item is None:
                 return jsonify({"error": "Course not found."}), 404
+            if "status" in changes and item["item_type"] == "course" and not _has_paid(cur, user_id, item_id):
+                return jsonify({"error": "Pay for this course first."}), 403
             st = _learning_load_state(cur, user_id, item_id)
-            for key in ("saved", "subscribed"):
+            for key in ("saved",):
                 if key in changes and changes[key] != st[key]:
                     st[key] = changes[key]
                     st[key + "_at"] = now if changes[key] else None
@@ -1816,6 +2053,8 @@ def learning_lessons(item_id):
             item = cur.fetchone()
             if item is None or item["kind"] != "braight":
                 return jsonify({"error": "Course not found."}), 404
+            if item["item_type"] == "course" and not _has_paid(cur, user_id, item_id):
+                return jsonify({"error": "Pay for this course to open it.", "code": "PAYMENT_REQUIRED"}), 403
             cur.execute(LEARNING_LESSONS_SQL, (user_id, item_id))
             rows = cur.fetchall()
         return jsonify({"lessons": [{
@@ -1846,8 +2085,9 @@ def learning_lesson_done(lesson_id):
                 SELECT l.item_id FROM learning_lessons l JOIN learning_items i ON i.id = l.item_id
                 WHERE l.id = %s AND l.active AND i.active AND i.kind = 'braight'
                   AND (i.audience = 'both' OR i.audience = %s)
+                  AND (i.item_type = 'tool' OR EXISTS (SELECT 1 FROM user_purchases p WHERE p.user_id = %s AND p.item_id = i.id))
                 """,
-                (lesson_id, program),
+                (lesson_id, program, user_id),
             )
             row = cur.fetchone()
             if row is None:
@@ -2062,7 +2302,7 @@ def admin_learning_list():
             cur.execute(
                 """
                 SELECT i.*,
-                       (SELECT COUNT(*) FROM user_learning u WHERE u.item_id = i.id AND u.subscribed) AS subscribers,
+                       (SELECT COUNT(*) FROM user_purchases p WHERE p.item_id = i.id) AS subscribers,
                        (SELECT COUNT(*) FROM user_learning u WHERE u.item_id = i.id AND u.saved) AS savers,
                        (SELECT COUNT(*) FROM user_learning u WHERE u.item_id = i.id AND u.status = 'completed') AS completers
                 FROM learning_items i
@@ -2426,7 +2666,8 @@ def learning_lesson_media(lesson_id):
                 SELECT l.media_url FROM learning_lessons l JOIN learning_items i ON i.id = l.item_id
                 WHERE l.id = %s AND l.active AND i.active AND i.kind = 'braight'
                   AND (i.audience = 'both' OR i.audience = %s)
-                """, (lesson_id, program))
+                  AND (i.item_type = 'tool' OR EXISTS (SELECT 1 FROM user_purchases p WHERE p.user_id = %s AND p.item_id = i.id))
+                """, (lesson_id, program, user_id))
             row = cur.fetchone()
         mid = _upload_id(row[0]) if row else None
         if mid is None:

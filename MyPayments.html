@@ -10,17 +10,17 @@
 :root {
   --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
   --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
-  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34;
+  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34; --mk1:#7A9471; --mk2:#C89B5C;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
-    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
   }
 }
 :root[data-theme="dark"] {
   --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
-  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
 }
 * { box-sizing:border-box; }
 html { scroll-padding-top:env(safe-area-inset-top,0px); }
@@ -35,6 +35,7 @@ header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; backgroun
 header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
 .brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
 .brand .ai { color:var(--moss); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
 header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
 header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
 header nav a:hover { color:var(--navy); }
@@ -110,17 +111,40 @@ footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--su
 footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
 footer b { color:var(--navy); }
 
+.pay-wrap { max-width:760px; }
+.pay-table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.pay-table th { text-align:left; font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); padding:10px 14px; border-bottom:1px solid var(--border); }
+.pay-table td { padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+.pay-table td.r, .pay-table th.r { text-align:right; white-space:nowrap; }
+.pay-table tfoot td { font-weight:700; color:var(--navy); border-bottom:0; font-size:17px; }
+.pay-table .sub { display:block; font-size:13px; color:var(--sub); font-weight:400; }
+.pay-form { margin-top:20px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+.pay-form label { display:block; font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); margin-bottom:6px; }
+.pay-form input { width:100%; max-width:280px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; font-size:18px; }
+.pay-form input:focus-visible { outline:2px solid var(--amber); outline-offset:1px; }
+.pay-form .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+.pay-note { font-size:13.5px; color:var(--sub); margin:10px 0 0; }
+.btn-ghost { display:inline-block; padding:10px 18px; font-size:15px; border-radius:8px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); font-family:inherit; cursor:pointer; text-decoration:none; }
+.btn-ghost:hover { background:var(--border); }
+.pay-err { color:var(--danger); font-size:14px; margin:12px 0 0; min-height:1.3em; }
+.pay-ok { border:1px solid var(--ok); border-radius:12px; padding:18px 20px; background:var(--panel); }
+.pay-ok h2 { color:var(--ok); margin:0 0 6px; }
+.pay-ok ul { margin:8px 0 14px; padding-left:20px; }
+
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html">br<span class="ai">AI</span>ght</a>
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
     <nav>
       <a href="index.html#/schools">Schools &amp; Students</a>
       <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
-      <a href="SDG.html">SDG Goals</a>
-      <a href="sdg-dashboard.html">SDG Dashboard</a>
       <a href="insights.html">Data Insights</a>
       <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
     </nav>
@@ -136,12 +160,12 @@ footer b { color:var(--navy); }
 
 <footer>
   <div class="wrap">
-    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Harnessing AI for Sustainable Development</div>
+    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Safe, smart AI for teens</div>
     <div>sagikraju@braight.in<br>+91 99084 20198 &middot; Hyderabad, India</div>
   </div>
 </footer>
 
-<script src="user-nav.js?v=1"></script>
+<script src="user-nav.js?v=4"></script>
 <script src="admin-session.js?v=3"></script>
 <script src="user-page.js?v=1"></script>
 <script>
@@ -150,20 +174,87 @@ function esc(v) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
+function money(n) { return 'Rs ' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
 UserPage.start(function (user, root) {
-  root.innerHTML =
-    '<div class="wrap"><div class="hero"><div class="kicker">My Payments</div>' +
-    '<h1>Payments are coming soon</h1>' +
-    '<p class="lede">Soon you will be able to pay for brAIght programs and products right here.</p></div>' +
-    '<section class="block"><div class="card soon"><span class="tag">Coming soon</span>' +
-    '<h3>Online payments</h3><p>We are putting the finishing touches on this page. Nothing is needed from you for now.</p></div>' +
-    '<p class="noted" id="noted" role="status"></p></section></div>';
+  var hash = (location.hash || '').replace(/^#/, '');
+  var m = /^pay-(\d+)$/.exec(hash);
+  var query = hash === 'cart' ? 'source=cart' : m ? 'item=' + m[1] : null;
+  var payload = hash === 'cart' ? { source: 'cart' } : m ? { item: Number(m[1]) } : null;
 
-  // Opening this page marks the account as subscribed.
-  AppSession.apiFetch('/api/subscribe', { method: 'POST' }).then(function (res) {
+  function shell(inner) {
+    root.innerHTML = '<div class="wrap pay-wrap"><div class="hero"><div class="kicker">My Payments</div>' + inner + '</div></div>';
+  }
+
+  /* No courses chosen: the original "coming soon" page. */
+  if (!query) {
+    root.innerHTML =
+      '<div class="wrap"><div class="hero"><div class="kicker">My Payments</div>' +
+      '<h1>My Payments</h1>' +
+      '<p class="lede">Choose a course on My Learning and press <b>Pay now</b>, or add courses to your cart and press <b>Checkout</b>. You will land here to pay.</p>' +
+      '<p style="margin-top:18px"><a class="btn" href="MyLearning.html#courses">Go to My Learning</a></p></div>' +
+      '<section class="block"><div class="card soon"><span class="tag">Coming soon</span>' +
+      '<h3>Online payments</h3><p>We are putting the finishing touches on online payments. Nothing is needed from you for now.</p></div>' +
+      '<p class="noted" id="noted" role="status"></p></section></div>';
+    // Opening this page marks the account as subscribed.
+    AppSession.apiFetch('/api/subscribe', { method: 'POST' }).then(function (res) {
+      if (AppSession.isEnded()) return;
+      if (res.ok) document.getElementById('noted').textContent = 'We have noted your interest.';
+    }).catch(function () { /* the page works without it */ });
+    return;
+  }
+
+  shell('<h1>Complete your payment</h1><p class="lede">Loading…</p>');
+  var backHref = hash === 'cart' ? 'MyLearning.html#cart' : 'MyLearning.html#courses';
+  var backText = hash === 'cart' ? 'Back to cart' : 'Back to courses';
+
+  AppSession.apiFetch('/api/payments/summary?' + query).then(function (res) {
+    if (AppSession.isEnded()) return null;
+    return res.ok ? res.json() : Promise.reject();
+  }).then(function (d) {
+    if (!d) return;
+    if (!d.items.length) {
+      shell('<h1>Nothing to pay</h1><p class="lede">There are no unpaid courses here. You may have paid already, or your cart is empty.</p>' +
+        '<p style="margin-top:18px"><a class="btn" href="MyLearning.html#subscribed">Go to Subscribed courses</a> <a class="btn-ghost" href="' + backHref + '">' + backText + '</a></p>');
+      return;
+    }
+    shell('<h1>Complete your payment</h1><p class="lede">Check the courses below and enter the total to pay.</p>' +
+      '<table class="pay-table" style="margin-top:18px"><thead><tr><th>Course</th><th class="r">Fee</th></tr></thead><tbody>' +
+      d.items.map(function (i) {
+        return '<tr><td>' + esc(i.title) + '<span class="sub">' + [i.provider, i.duration].filter(Boolean).map(esc).join(' · ') + '</span></td><td class="r">' + (i.amount > 0 ? money(i.amount) : 'Free') + '</td></tr>';
+      }).join('') + '</tbody><tfoot><tr><td>Total fee</td><td class="r">' + money(d.total) + '</td></tr></tfoot></table>' +
+      '<form class="pay-form" id="pay-form" novalidate><label for="pay-amt">Amount to pay (Rs)</label>' +
+      '<input type="text" id="pay-amt" inputmode="decimal" autocomplete="off" placeholder="' + (d.total % 1 ? d.total.toFixed(2) : d.total) + '" aria-describedby="pay-note pay-err">' +
+      '<p class="pay-note" id="pay-note">Enter the total fee shown above. Online payment is coming soon, so for now typing the exact total confirms your payment.</p>' +
+      '<div class="row"><button type="submit" class="btn" id="pay-btn">Confirm payment</button><a class="btn-ghost" href="' + backHref + '">' + backText + '</a></div>' +
+      '<p class="pay-err" id="pay-err" role="alert"></p></form>');
+    var form = document.getElementById('pay-form'), amt = document.getElementById('pay-amt'), err = document.getElementById('pay-err'), btn = document.getElementById('pay-btn');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = amt.value.replace(/[,\sRs₹]/gi, '');
+      if (raw === '' || !/^\d+(\.\d{1,2})?$/.test(raw)) { err.textContent = 'Please enter the amount as a number, for example ' + d.total + '.'; amt.focus(); return; }
+      if (Math.abs(Number(raw) - d.total) > 0.004) { err.textContent = 'The amount must match the total fee of ' + money(d.total) + '.'; amt.focus(); return; }
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Confirming…';
+      var body = Object.assign({ amount: raw }, payload);
+      AppSession.apiFetch('/api/payments/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+        .then(function (r) {
+          if (AppSession.isEnded()) return;
+          if (!r.ok) { err.textContent = (r.j && r.j.error) || 'We could not complete the payment. Please try again.'; btn.disabled = false; btn.textContent = 'Confirm payment'; return; }
+          shell('<div class="pay-ok"><h2>Payment received</h2><p style="margin:0">Thank you! These courses are now in your Subscribed tab:</p><ul>' +
+            r.j.items.map(function (i) { return '<li>' + esc(i.title) + '</li>'; }).join('') + '</ul>' +
+            '<p style="margin:0 0 14px">Total paid: <b>' + money(r.j.total) + '</b> &middot; Reference: ' + esc(r.j.orderRef) + '</p>' +
+            '<a class="btn" href="MyLearning.html#subscribed">Open my courses</a></div>');
+        })
+        .catch(function () {
+          if (AppSession.isEnded()) return;
+          err.textContent = 'We could not reach the server. Please check your connection and try again.'; btn.disabled = false; btn.textContent = 'Confirm payment';
+        });
+    });
+    amt.focus();
+  }).catch(function () {
     if (AppSession.isEnded()) return;
-    if (res.ok) document.getElementById('noted').textContent = 'We have noted your interest.';
-  }).catch(function () { /* the page works without it */ });
+    shell('<h1>Complete your payment</h1><p class="lede">We could not load your payment. Please go back and try again.</p><p style="margin-top:18px"><a class="btn-ghost" href="' + backHref + '">' + backText + '</a></p>');
+  });
 });
 </script>
 </body>
