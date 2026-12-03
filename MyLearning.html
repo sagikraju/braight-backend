@@ -468,7 +468,8 @@ UserPage.start(function (user, root) {
     return null;
   }
   function isUpload(u) { return /^upload:[0-9]{1,12}$/.test(u); }
-  function playableSrc(u) { return safeHttps(u) || isUpload(u) || /^media\/[A-Za-z0-9][A-Za-z0-9._ \-\/]*$/.test(u) && u.indexOf('..') === -1; }
+  function isGuide(u) { return /^guide:[a-z0-9][a-z0-9-]{0,60}$/.test(u); }
+  function playableSrc(u) { return safeHttps(u) || isGuide(u) || isUpload(u) || /^media\/[A-Za-z0-9][A-Za-z0-9._ \-\/]*$/.test(u) && u.indexOf('..') === -1; }
 
   function renderPlayer(lesson, onEnded) {
     var box = document.getElementById('player');
@@ -476,6 +477,12 @@ UserPage.start(function (user, root) {
     var u = lesson.mediaUrl, el;
     if (!playableSrc(u)) { box.textContent = 'This lesson cannot be shown.'; return; }
     var embed = lesson.mediaType !== 'article' ? embedFor(u) : null;
+    if (isGuide(u)) {
+      box.classList.add('article');
+      el = document.createElement('a'); el.className = 'btn'; el.textContent = 'Read the guide →';
+      el.href = 'Guide.html?g=' + encodeURIComponent(u.slice(6));
+      box.appendChild(el); return;
+    }
     if (embed) {
       el = document.createElement('iframe');
       el.src = embed; el.title = lesson.title; el.loading = 'lazy';

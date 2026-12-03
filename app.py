@@ -1792,6 +1792,79 @@ def tools_list():
 
 
 # --------------------------------------------------------------------------
+# Guides: reading pages that only paying users can open
+# --------------------------------------------------------------------------
+#
+# The text of each guide lives in guides/<slug>.json next to this file and is only ever sent
+# by /api/guides/<slug>, never published on the website. An admin adds a guide to a Braight
+# course as a lesson of type "Article" whose link is  guide:<slug>  (for example
+# guide:python-for-starters). A user can read it when they have paid for a course that has such
+# a lesson. Admin accounts can always read it, to preview it.
+
+GUIDE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides")
+_GUIDE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
+
+
+def _load_guides():
+    found = {}
+    try:
+        names = sorted(os.listdir(GUIDE_DIR))
+    except OSError:
+        return found
+    for name in names:
+        slug = name[:-5]
+        if not name.endswith(".json") or not _GUIDE_SLUG_RE.match(slug):
+            continue
+        try:
+            with open(os.path.join(GUIDE_DIR, name), encoding="utf-8") as fh:
+                data = json.load(fh)
+            if data.get("slug") == slug and isinstance(data.get("sections"), list):
+                found[slug] = data
+        except (OSError, ValueError):
+            logger.exception("could not load guide %s", name)
+    return found
+
+
+GUIDES = _load_guides()
+
+
+@app.route("/api/guides/<slug>", methods=["GET"])
+@require_session
+def guide_get(slug):
+    guide = GUIDES.get(slug)
+    if guide is None:
+        return jsonify({"error": "Guide not found."}), 404
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        allowed = program == "admin"
+        if not allowed:
+            with get_connection() as conn, conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT 1
+                    FROM learning_lessons l
+                    JOIN learning_items i ON i.id = l.item_id
+                    JOIN user_purchases p ON p.item_id = i.id AND p.user_id = %s
+                    WHERE l.media_url = %s AND l.active AND i.active AND i.item_type = 'course'
+                      AND (i.audience = 'both' OR i.audience = %s)
+                    LIMIT 1
+                    """,
+                    (user_id, "guide:" + slug, program))
+                allowed = cur.fetchone() is not None
+        if not allowed:
+            return jsonify({"error": "This guide is part of a course. Pay for the course to read it.",
+                            "code": "PAYMENT_REQUIRED"}), 403
+        resp = jsonify(guide)
+        resp.headers["Cache-Control"] = "private, no-store"
+        return resp, 200
+    except Exception:
+        logger.exception("guide_get failed")
+        return jsonify({"error": "Could not load the guide."}), 500
+
+
+# --------------------------------------------------------------------------
 # Cart and payments for courses
 # --------------------------------------------------------------------------
 #
@@ -2247,6 +2320,10 @@ _UPLOAD_RE = re.compile(r"^upload:[0-9]{1,12}$")
 
 def _media_url(data, media_type):
     value = _text(data, "media_url", 500, required=True, label="Media link")
+    if media_type == "article" and value.startswith("guide:"):
+        if value[6:] not in GUIDES:
+            raise InputError("Unknown guide. Available guides: " + ", ".join("guide:" + k for k in sorted(GUIDES)))
+        return value
     if value.startswith("https://"):
         return _https_url(data, "media_url", "Media link", required=True)
     if _UPLOAD_RE.match(value):
