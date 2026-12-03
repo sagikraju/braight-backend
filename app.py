@@ -1847,11 +1847,12 @@ def guide_get(slug):
                     FROM learning_lessons l
                     JOIN learning_items i ON i.id = l.item_id
                     JOIN user_purchases p ON p.item_id = i.id AND p.user_id = %s
-                    WHERE l.media_url = %s AND l.active AND i.active AND i.item_type = 'course'
+                    WHERE (l.media_url = %s OR l.media_url LIKE %s)   -- guide:<slug>, or a saved link to Guide.html
+                      AND l.active AND i.active AND i.item_type = 'course'
                       AND (i.audience = 'both' OR i.audience = %s)
                     LIMIT 1
                     """,
-                    (user_id, "guide:" + slug, program))
+                    (user_id, "guide:" + slug, "https://%/Guide.html?g=" + slug, program))
                 allowed = cur.fetchone() is not None
         if not allowed:
             return jsonify({"error": "This guide is part of a course. Pay for the course to read it.",
@@ -2316,10 +2317,16 @@ _MEDIA_PATH_RE = re.compile(r"^media/[A-Za-z0-9][A-Za-z0-9._ \-/]{0,300}$")
 
 
 _UPLOAD_RE = re.compile(r"^upload:[0-9]{1,12}$")
+_GUIDE_LINK_RE = re.compile(r"^https://(?:www\.)?braight\.in/Guide\.html\?g=([a-z0-9][a-z0-9-]{0,60})$", re.I)
 
 
 def _media_url(data, media_type):
     value = _text(data, "media_url", 500, required=True, label="Media link")
+    if media_type == "article":
+        # a pasted link to the website's own Guide.html page is stored as guide:<slug>
+        m = _GUIDE_LINK_RE.match(value)
+        if m:
+            value = "guide:" + m.group(1)
     if media_type == "article" and value.startswith("guide:"):
         if value[6:] not in GUIDES:
             raise InputError("Unknown guide. Available guides: " + ", ".join("guide:" + k for k in sorted(GUIDES)))
