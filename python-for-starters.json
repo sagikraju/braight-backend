@@ -1,0 +1,749 @@
+{
+ "slug": "python-for-starters",
+ "title": "Python for Starters",
+ "subtitle": "A friendly first guide: why Python, what you can build with it, why it is in demand, and how to write your first programs.",
+ "level": "Beginner",
+ "readMinutes": 20,
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "Welcome",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This guide is for you if you have never written a program, or have only tried a little. You do not need any maths beyond school level and you do not need an expensive computer."
+    },
+    {
+     "type": "p",
+     "text": "By the end you will know **why** so many people start with Python, **what** you can build with it, **why** employers look for it, and you will have written and understood a few small programs of your own."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Who it is for:** school and college students, freshers and anyone curious about coding.",
+      "**How to use it:** read a section, then type the code yourself instead of copying it. Typing is how it sticks.",
+      "**How long:** about 20 minutes to read, a few weekends to practise."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "A tip before you start",
+     "text": "Do not try to memorise everything. Programmers look things up all day. Understanding the idea matters more than remembering the exact words."
+    }
+   ]
+  },
+  {
+   "id": "why-python",
+   "title": "Why Python?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Python is a general-purpose programming language created in the early 1990s. It is free, it runs on Windows, macOS and Linux, and it is one of the most widely taught first languages in the world. Here is why starters like it:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**It reads almost like English.** Less punctuation and fewer symbols than many languages, so you spend your energy on ideas, not on syntax.",
+      "**One language, many uses.** Websites, data analysis, automation, games, AI and more. You learn once and use it in many places.",
+      "**Fast to see results.** A working program can be three lines long, which keeps you motivated.",
+      "**A huge community.** Whatever error you hit, someone has hit it before and written about it.",
+      "**Thousands of ready-made libraries.** You rarely build everything from scratch. You combine good building blocks.",
+      "**Free to start.** All you need is a laptop or even just a browser."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Is Python the best language?",
+     "text": "There is no single best language. Python is a great first one, and the thinking skills you build (breaking problems into steps, finding bugs, testing ideas) carry over to every other language."
+    }
+   ]
+  },
+  {
+   "id": "what-is-python",
+   "title": "What is Python, in plain words?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A computer follows instructions exactly. A programming language is a way of writing those instructions so that both you and the computer understand them. A file with Python instructions is called a **program** or a **script**, and the tool that reads and runs it is the **Python interpreter**."
+    },
+    {
+     "type": "p",
+     "text": "Here is a complete Python program:"
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "print(\"Hello, brAIght!\")",
+     "run": true
+    },
+    {
+     "type": "p",
+     "text": "Run it and the computer shows `Hello, brAIght!` on the screen. `print` is a built-in **function** that displays whatever you give it, and the text inside the quotes is called a **string**."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Word",
+      "What it means"
+     ],
+     "rows": [
+      [
+       "Program / script",
+       "A file of instructions written in a programming language."
+      ],
+      [
+       "Interpreter",
+       "The tool that reads your Python file and runs it, line by line."
+      ],
+      [
+       "Bug",
+       "A mistake in a program. Every programmer creates them, so finding and fixing them is a normal part of the job."
+      ],
+      [
+       "Library / package",
+       "Code that someone else wrote and shared, so you can reuse it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "title": "Application development using Python",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Python is used to build all sorts of applications. Here are the main areas, with real tools you may hear about later. You do not need to learn them now. The aim is to show how far one language can take you."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Area",
+      "What you can build",
+      "Popular tools"
+     ],
+     "rows": [
+      [
+       "Web applications",
+       "Websites, web apps and the back-end that powers mobile apps (log in, store data, send results).",
+       "Django, Flask, FastAPI"
+      ],
+      [
+       "Data analysis and dashboards",
+       "Clean data, find patterns, draw charts and reports.",
+       "pandas, NumPy, Matplotlib, Jupyter"
+      ],
+      [
+       "AI and machine learning",
+       "Programs that learn from data: recommendations, image recognition, chatbots and text tools.",
+       "scikit-learn, PyTorch, TensorFlow"
+      ],
+      [
+       "Automation and scripting",
+       "Rename hundreds of files, fill spreadsheets, send reminders, collect information from websites.",
+       "Built-in modules, openpyxl, requests"
+      ],
+      [
+       "Games",
+       "Simple 2D games and game prototypes.",
+       "Pygame"
+      ],
+      [
+       "Desktop apps",
+       "Small tools with windows and buttons, for example a quiz or a password helper.",
+       "Tkinter, PyQt"
+      ],
+      [
+       "Electronics and IoT",
+       "Programs for small boards and sensors: smart plants, weather stations.",
+       "MicroPython, Raspberry Pi"
+      ],
+      [
+       "Testing and cyber-security",
+       "Test other software automatically and build defensive security tools.",
+       "pytest, Selenium"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "How an application usually gets built, whatever its size:"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Idea.** Say in one sentence what problem it solves and for whom.",
+      "**Plan.** List the steps in plain language before writing any code.",
+      "**Code.** Build the smallest working version first.",
+      "**Test.** Try normal inputs and silly ones. Fix what breaks.",
+      "**Improve and share.** Add features one at a time and let a friend try it."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Start small",
+     "text": "A tiny app that works beats a big app that does not. Finish small projects often. Each one teaches you more than reading another chapter."
+    }
+   ]
+  },
+  {
+   "id": "in-demand",
+   "title": "Why is Python in demand?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Python regularly appears near the top of developer surveys and popularity rankings, and it shows up in job descriptions across many fields. The reasons are practical:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**It is the main language of AI and data.** Most popular AI and data tools are built for Python first, and these fields keep growing.",
+      "**Teams move faster.** Readable code is easier to share, review and fix, so companies can build and change things quickly.",
+      "**It connects everything.** Python is often the glue between databases, web services, spreadsheets and other systems.",
+      "**Every industry has repetitive work.** Banks, hospitals, schools, shops and factories all use automation and data. Python is a common way to do it.",
+      "**Strong learning ecosystem.** Free tutorials, forums and open-source projects make it easier to hire and to train people."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Roles where Python is commonly used:"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Role",
+      "What they do",
+      "How Python helps"
+     ],
+     "rows": [
+      [
+       "Software or back-end developer",
+       "Build the logic behind websites and apps.",
+       "Web frameworks and APIs."
+      ],
+      [
+       "Data analyst",
+       "Turn raw numbers into answers and charts.",
+       "Data cleaning, analysis and visualisation."
+      ],
+      [
+       "Data or ML engineer",
+       "Prepare data and build or deploy learning models.",
+       "Data pipelines and ML libraries."
+      ],
+      [
+       "AI developer",
+       "Build apps that use AI models.",
+       "Connect to AI services and put guardrails around them."
+      ],
+      [
+       "Automation or QA engineer",
+       "Remove manual work and test software automatically.",
+       "Scripts and test tools."
+      ],
+      [
+       "Security analyst",
+       "Find and fix weaknesses.",
+       "Quick tools to scan, parse and test."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "An honest note",
+     "text": "Knowing Python alone does not guarantee a job. Employers also look for problem solving, SQL and databases, Git, clear communication and projects you can show. Treat Python as the strong base and build those around it."
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "Set up in 10 minutes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You have two easy options. Pick one."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Nothing to install:** use a free online notebook or an online Python editor in your browser. Good for your first few days.",
+      "**On your own computer:** download Python from python.org, install it (tick *Add Python to PATH* on Windows) and open a terminal."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Check that it works by typing this in a terminal:"
+    },
+    {
+     "type": "code",
+     "lang": "shell",
+     "text": "python --version",
+     "run": false
+    },
+    {
+     "type": "p",
+     "text": "On some computers the command is `python3 --version`. If you see a version number, you are ready. For writing code, a beginner-friendly editor such as Thonny, IDLE or VS Code works well."
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Saving files",
+     "text": "Save your programs with the ending `.py`, for example `hello.py`, and run them with `python hello.py`."
+    }
+   ]
+  },
+  {
+   "id": "first-programs",
+   "title": "Your first programs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Programs usually take some **input**, do some **processing**, and give an **output**. Here is that idea in five lines:"
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "name = input(\"What is your name? \")\nprint(\"Nice to meet you,\", name)\nprint(\"Your name has\", len(name), \"letters.\")",
+     "run": true
+    },
+    {
+     "type": "p",
+     "text": "`input` asks the user to type something and stores it in the **variable** `name`. `len` counts characters. Run it with different names."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Read the error message",
+     "text": "If Python shows an error, read the last line first. It usually names the problem and the line number. Errors are clues, not failures."
+    }
+   ]
+  },
+  {
+   "id": "building-blocks",
+   "title": "The building blocks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Almost every program is built from the same few ideas. Learn these six and you can read and write a lot of Python."
+    },
+    {
+     "type": "h3",
+     "text": "1. Variables and data types"
+    },
+    {
+     "type": "p",
+     "text": "A variable is a labelled box that holds a value. The common types are whole numbers (`int`), decimals (`float`), text (`str`) and true/false (`bool`)."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "age = 15\nheight = 1.62\nschool = \"Green Valley High\"\nis_student = True\nprint(age + 1, type(height), school.upper(), is_student)",
+     "run": true
+    },
+    {
+     "type": "h3",
+     "text": "2. Decisions with if"
+    },
+    {
+     "type": "p",
+     "text": "Programs choose what to do using conditions. Notice the colon and the indentation (the spaces at the start of a line). In Python, indentation is part of the grammar."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "marks = 72\nif marks >= 90:\n    print(\"Outstanding\")\nelif marks >= 60:\n    print(\"Good work\")\nelse:\n    print(\"Keep practising\")",
+     "run": true
+    },
+    {
+     "type": "h3",
+     "text": "3. Repeating with loops"
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "for day in range(1, 4):\n    print(\"Day\", day, \"- practise for 20 minutes\")",
+     "run": true
+    },
+    {
+     "type": "h3",
+     "text": "4. Lists: many values in one place"
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "subjects = [\"Maths\", \"Science\", \"English\"]\nsubjects.append(\"Computer Science\")\nfor s in subjects:\n    print(s)\nprint(\"Total subjects:\", len(subjects))",
+     "run": true
+    },
+    {
+     "type": "h3",
+     "text": "5. Dictionaries: labelled values"
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "student = {\"name\": \"Asha\", \"grade\": 9, \"club\": \"Robotics\"}\nprint(student[\"name\"], \"is in grade\", student[\"grade\"])\nstudent[\"grade\"] = 10\nprint(student)",
+     "run": true
+    },
+    {
+     "type": "h3",
+     "text": "6. Functions: reusable steps"
+    },
+    {
+     "type": "p",
+     "text": "A function packages steps under a name so you can reuse them. This is how big programs stay organised."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "def grade_for(marks):\n    if marks >= 90:\n        return \"A\"\n    if marks >= 75:\n        return \"B\"\n    return \"C\"\n\nprint(grade_for(95), grade_for(80), grade_for(40))",
+     "run": true
+    },
+    {
+     "type": "table",
+     "head": [
+      "Idea",
+      "Remember it as"
+     ],
+     "rows": [
+      [
+       "Variable",
+       "A labelled box for a value."
+      ],
+      [
+       "if / elif / else",
+       "Choose one path."
+      ],
+      [
+       "for / while",
+       "Repeat steps."
+      ],
+      [
+       "List",
+       "An ordered collection."
+      ],
+      [
+       "Dictionary",
+       "A collection of label: value pairs."
+      ],
+      [
+       "Function",
+       "A named, reusable recipe."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mini-project",
+   "title": "Mini project: number guessing game",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Time to combine the ideas. The computer picks a secret number and you try to guess it. Type it out line by line and, before you run it, say aloud what you think each line does."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "import random\n\nsecret = random.randint(1, 20)\nattempts = 0\nprint(\"I am thinking of a number from 1 to 20.\")\n\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    attempts += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(\"Correct! You took\", attempts, \"attempts.\")\n        break",
+     "run": true
+    },
+    {
+     "type": "p",
+     "text": "**Level it up (one at a time):**"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Limit the player to 5 attempts.",
+      "Ask what range the player wants (easy, medium, hard).",
+      "Handle typing letters instead of numbers without crashing (look up `try` and `except`).",
+      "Save the best score in a file."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "project-ideas",
+   "title": "Project ideas to practise",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Projects are where learning becomes real. Choose one that you would actually enjoy showing a friend."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Level",
+      "Project",
+      "You will practise"
+     ],
+     "rows": [
+      [
+       "Starter",
+       "Tip and bill splitter",
+       "input, numbers, functions"
+      ],
+      [
+       "Starter",
+       "Quiz game with scores",
+       "lists, dictionaries, loops"
+      ],
+      [
+       "Starter",
+       "Password strength checker (checks only, never stores passwords)",
+       "strings, conditions"
+      ],
+      [
+       "Next",
+       "To-do list saved to a file",
+       "files, functions"
+      ],
+      [
+       "Next",
+       "Expense tracker with a monthly summary",
+       "CSV files, dictionaries"
+      ],
+      [
+       "Next",
+       "Simple website with Flask: a quiz or a notice board",
+       "web basics"
+      ],
+      [
+       "Stretch",
+       "Chart your marks or steps with pandas and Matplotlib",
+       "data analysis"
+      ],
+      [
+       "Stretch",
+       "A small program that uses an AI service",
+       "APIs, safe handling of keys"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "title": "A simple 8-week roadmap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 30 to 45 minutes a day is plenty. Adjust to your own pace."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Week",
+      "Focus",
+      "Goal"
+     ],
+     "rows": [
+      [
+       "1",
+       "Setup, print, input, variables",
+       "Run 5 small programs"
+      ],
+      [
+       "2",
+       "Numbers, strings, if / else",
+       "Build a grade calculator"
+      ],
+      [
+       "3",
+       "Loops",
+       "Build the guessing game"
+      ],
+      [
+       "4",
+       "Lists and dictionaries",
+       "Build a quiz game"
+      ],
+      [
+       "5",
+       "Functions and clean code",
+       "Rewrite an old project with functions"
+      ],
+      [
+       "6",
+       "Files and error handling",
+       "Build a to-do list that saves"
+      ],
+      [
+       "7",
+       "One library of your choice (pandas, Flask or Pygame)",
+       "Follow a tutorial, then change it"
+      ],
+      [
+       "8",
+       "Portfolio project",
+       "Publish your best project with a short write-up"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe-coding",
+   "title": "Code safely and responsibly",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Good programmers are careful programmers. A few habits protect you and other people from day one."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Never put secrets in your code.** Passwords, OTPs, API keys, Aadhaar or bank details do not belong in a program, a screenshot or a chat with an AI tool.",
+      "**Keep keys out of the file.** Read them from the environment instead, as below.",
+      "**Do not run code you do not understand,** especially from strangers. It can harm your computer or steal your data.",
+      "**Use AI helpers to learn, not to skip learning.** Ask them to explain an error or review your idea, then write the solution yourself.",
+      "**Respect other people's work and privacy.** Credit what you reuse, and never build tools that spy on or trick people."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "import os\n\n# The secret lives in your computer's settings, not in the program.\napi_key = os.environ.get(\"MY_SERVICE_KEY\")\nif api_key is None:\n    print(\"No key set. Ask a teacher or parent how to set it up safely.\")\nelse:\n    print(\"Key found. It stays hidden and is never printed.\")",
+     "run": true
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Use your brAIght tools",
+     "text": "Open **My Tools** in your account. **Safe passwords** helps you build strong passwords and **Safe AI checker** tells you whether something is safe to send to an AI chatbot."
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": "Common beginner mistakes",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "What you see",
+      "Usually means",
+      "Fix"
+     ],
+     "rows": [
+      [
+       "IndentationError",
+       "Spaces at the start of a line are uneven.",
+       "Use 4 spaces for each level, always the same."
+      ],
+      [
+       "SyntaxError",
+       "A missing colon, bracket or quote.",
+       "Check the line shown and the one above it."
+      ],
+      [
+       "NameError",
+       "You used a variable before creating it, or misspelt it.",
+       "Check spelling and capital letters."
+      ],
+      [
+       "TypeError",
+       "Mixing types, for example text + number.",
+       "Convert with `int()`, `str()` or `float()`."
+      ],
+      [
+       "Condition always true or false",
+       "Used `=` (store) instead of `==` (compare).",
+       "`=` stores a value, `==` compares two values."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Debugging tip",
+     "text": "Add a `print()` to show a variable's value at different points. It is the quickest way to see what your program is really doing."
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Frequently asked questions",
+   "blocks": [
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Do I need to be good at maths?",
+       "a": "Not to start. School-level maths is enough for most beginner projects. Data science and AI need more maths later, and you can learn it step by step."
+      },
+      {
+       "q": "Which version of Python should I install?",
+       "a": "The latest stable Python 3 release from python.org. Do not use Python 2."
+      },
+      {
+       "q": "Python or another language first?",
+       "a": "Python is a very good first choice. Once you can think in programs, picking up a second language is much easier."
+      },
+      {
+       "q": "How long until I can get a job or internship?",
+       "a": "It depends on practice and projects. Many learners build real confidence in a few months of steady work. Aim for projects you can explain, not just courses completed."
+      },
+      {
+       "q": "Can I learn on a phone?",
+       "a": "You can read and try small things, but a laptop or desktop is much better for real practice."
+      },
+      {
+       "q": "Is it okay to use AI tools while learning?",
+       "a": "Yes, as a tutor: ask for explanations, hints and feedback. Try the problem first, and make sure you understand every line you submit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "next-steps",
+   "title": "Check yourself and next steps",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Try answering these without looking back. Tap a question to see the answer."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "What does `print()` do?",
+       "a": "It displays values on the screen."
+      },
+      {
+       "q": "What is the difference between `=` and `==`?",
+       "a": "`=` stores a value in a variable. `==` compares two values and gives True or False."
+      },
+      {
+       "q": "Why does indentation matter in Python?",
+       "a": "It shows which lines belong inside an `if`, loop or function."
+      },
+      {
+       "q": "Name two things you can build with Python.",
+       "a": "For example a website back-end, a data chart, an automation script, a game or an AI-powered app."
+      },
+      {
+       "q": "Where should an API key be stored?",
+       "a": "Outside your code, for example in an environment variable. Never share it or paste it into chats."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**Where next?** Finish the guessing game, pick one project from the list, and build it over a weekend. Then explore one area from the applications table that excites you. If you also want to understand AI, the **Generative AI for Starters** guide in your learning content is a good companion."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Keep going",
+     "text": "Consistency beats intensity. Twenty minutes every day is better than five hours once a month."
+    }
+   ]
+  }
+ ]
+}
