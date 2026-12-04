@@ -152,11 +152,14 @@ footer b { color:var(--navy); }
 .qa div { padding:0 14px 12px; color:var(--text); }
 .g-state { max-width:640px; border:1px dashed var(--border); border-radius:12px; padding:22px; color:var(--sub); }
 .g-state h2 { margin:0 0 6px; }
+.g-lessonnav { margin:30px 0 0; padding:16px 18px; border:1px solid var(--border); border-radius:12px; background:var(--panel); max-width:760px; }
+.g-lessoninfo { margin:0 0 12px; font-size:14px; color:var(--sub); }
+.g-navrow { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; margin-top:14px; }
 .g-foot { margin:34px 0 10px; padding-top:18px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
 .btn-ghost { display:inline-block; padding:10px 18px; font-size:15px; border-radius:8px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); font-family:inherit; cursor:pointer; text-decoration:none; }
 .btn-ghost:hover { background:var(--border); }
 @media (max-width:900px) { .g-layout { grid-template-columns:minmax(0,1fr); gap:10px; } .g-toc { position:static; max-height:none; border:1px solid var(--border); border-radius:10px; padding:10px 14px; background:var(--panel); } .g-toc a { display:inline-block; } .g-toc ol { border-left:0; display:flex; flex-wrap:wrap; gap:2px 4px; } }
-@media print { header, footer, #user-nav, .g-toc, .g-foot, .g-back, .codebox button { display:none !important; } .user-layout { display:block !important; } .g-layout { display:block; } .g-sec { break-inside:avoid-page; } details.qa:not([open]) div { display:block; } }
+@media print { header, footer, #user-nav, .g-toc, .g-foot, .g-lessonnav, .g-back, .codebox button { display:none !important; } .user-layout { display:block !important; } .g-layout { display:block; } .g-sec { break-inside:avoid-page; } details.qa:not([open]) div { display:block; } }
 
 </style>
 </head>
@@ -205,6 +208,69 @@ UserPage.start(function (user, root) {
   var slug = new URLSearchParams(location.search).get('g') || '';
   if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(slug)) { state('Guide not found', 'This link is not a guide. Open your guides from My Learning.', '<p style="margin:12px 0 0"><a class="btn" href="MyLearning.html#subscribed">Go to My Learning</a></p>'); return; }
   state('Loading…', 'Opening your guide.');
+
+  /* ---- when opened from a course (?c=<course>&l=<lesson>): lesson links, completion and "Resume course" ---- */
+  var qs = new URLSearchParams(location.search);
+  var courseId = /^\d{1,12}$/.test(qs.get('c') || '') ? qs.get('c') : null;
+  var lessonId = /^\d{1,12}$/.test(qs.get('l') || '') ? Number(qs.get('l')) : null;
+  function lessonHref(l) {
+    var m = /^guide:([a-z0-9][a-z0-9-]{0,60})$/.exec(l.mediaUrl || '');
+    if (!m) { try { var x = new URL(l.mediaUrl, location.href), gg = x.searchParams.get('g') || ''; if (/\/Guide\.html$/i.test(x.pathname) && /^[a-z0-9][a-z0-9-]{0,60}$/.test(gg)) m = [0, gg]; } catch (e) { /* not a link */ } }
+    return m ? 'Guide.html?g=' + encodeURIComponent(m[1]) + '&c=' + courseId + '&l=' + l.id : 'MyLearning.html#course-' + courseId + '-l' + l.id;
+  }
+  function setupCourse(art, foot) {
+    // Reading for 3 minutes makes the course say "Resume course" next time. The login is kept alive while the user reads.
+    var secs = 0, sent = false, lastTouch = 0, curId = lessonId;
+    function touch() { var n = Date.now(); if (n - lastTouch > 15000 && AppSession.touch) { lastTouch = n; AppSession.touch(); } }
+    ['scroll', 'keydown', 'pointerdown', 'wheel'].forEach(function (ev) { window.addEventListener(ev, touch, { passive: true }); });
+    var timer = setInterval(function () {
+      if (document.visibilityState !== 'visible' || sent || !curId) return;
+      secs += 5;
+      if (secs < 180) return;
+      sent = true; clearInterval(timer);
+      AppSession.apiFetch('/api/learning/' + encodeURIComponent(courseId) + '/resume', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId: curId })
+      }).catch(function () { /* the guide still works */ });
+    }, 5000);
+
+    AppSession.apiFetch('/api/learning/' + encodeURIComponent(courseId) + '/lessons').then(function (res) {
+      return res.ok ? res.json() : Promise.reject();
+    }).then(function (d) {
+      if (AppSession.isEnded()) return;
+      var lessons = d.lessons || [];
+      var idx = -1;
+      lessons.forEach(function (l, i) { if (l.id === lessonId) idx = i; });
+      if (idx < 0) { // opened without a lesson number: find it by the guide's name
+        lessons.forEach(function (l, i) { if (idx < 0 && (l.mediaUrl || '') === 'guide:' + slug) idx = i; });
+        if (idx >= 0) { curId = lessons[idx].id; }
+      }
+      if (idx < 0) return;
+      var cur = lessons[idx], prev = lessons[idx - 1], next = lessons[idx + 1];
+      var nav = document.createElement('div'); nav.className = 'g-lessonnav';
+      var done = document.createElement('button'); done.type = 'button'; done.className = 'btn-ghost';
+      function paintDone() { done.textContent = cur.done ? 'Completed \u2713 Undo' : 'Mark lesson as complete'; }
+      paintDone();
+      done.addEventListener('click', function () {
+        var want = !cur.done; cur.done = want; paintDone();
+        AppSession.apiFetch('/api/learning/lessons/' + encodeURIComponent(cur.id) + '/done', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ done: want })
+        }).then(function (r) { if (!r.ok) throw new Error('x'); }).catch(function () { cur.done = !want; paintDone(); });
+      });
+      var row = document.createElement('div'); row.className = 'g-navrow';
+      function link(l, label, cls) {
+        if (!l) { var sp = document.createElement('span'); return sp; }
+        var a = document.createElement('a'); a.className = cls; a.href = lessonHref(l); a.textContent = label; a.title = l.title; return a;
+      }
+      if (lessons.length > 1) {
+        row.appendChild(link(prev, '\u2190 Previous lesson', 'btn-ghost'));
+        row.appendChild(link(next, 'Next lesson \u2192', 'btn'));
+      }
+      var info = document.createElement('p'); info.className = 'g-lessoninfo';
+      info.textContent = lessons.length > 1 ? 'Lesson ' + (idx + 1) + ' of ' + lessons.length + ': ' + cur.title : cur.title;
+      nav.appendChild(info); nav.appendChild(done); if (lessons.length > 1) nav.appendChild(row);
+      art.insertBefore(nav, foot);
+    }).catch(function () { /* the guide can still be read without lesson links */ });
+  }
 
   /* tiny, safe inline formatting: **bold** and `code`. Everything goes in as text, never as HTML. */
   function inline(parent, text) {
@@ -290,6 +356,7 @@ UserPage.start(function (user, root) {
     var foot = document.createElement('div'); foot.className = 'g-foot';
     foot.innerHTML = '<a class="btn" href="MyLearning.html#subscribed">Back to My Learning</a><a class="btn-ghost" href="MyTools.html">Open My Tools</a><button type="button" class="btn-ghost" id="g-print">Print or save as PDF</button>';
     art.appendChild(foot);
+    if (courseId) setupCourse(art, foot);
     document.getElementById('g-print').addEventListener('click', function () { window.print(); });
     // highlight the section being read
     if ('IntersectionObserver' in window) {

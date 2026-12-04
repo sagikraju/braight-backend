@@ -197,6 +197,8 @@ footer b { color:var(--navy); }
 .chip.price { color:var(--navy); border-color:var(--amber); }
 a.tbtn { text-decoration:none; display:inline-block; }
 .flashbar.ok { border-color:var(--ok); color:var(--ok); }
+.lnav { display:flex; gap:12px; justify-content:space-between; margin:22px 0 4px; padding-top:16px; border-top:1px solid var(--border); }
+.lnav .tbtn { padding:9px 16px; font-size:14.5px; }
 @media (max-width:560px) { .cart-row { grid-template-columns:auto minmax(0,1fr); } .cart-row .amt, .cart-row .tbtn { grid-column:2; justify-self:start; } }
 
 </style>
@@ -298,9 +300,9 @@ UserPage.start(function (user, root) {
   function cartItems() { return items.filter(function (i) { return i.inCart && !i.subscribed; }); }
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
-    var m = /^course-(\d+)$/.exec(h);
-    if (m) return { tab: 'subscribed', course: m[1] };
-    return { tab: TABS.some(function (t) { return t.id === h; }) ? h : 'courses', course: null };
+    var m = /^course-(\d+)(?:-l(\d+))?$/.exec(h);
+    if (m) return { tab: 'subscribed', course: m[1], lesson: m[2] ? Number(m[2]) : null };
+    return { tab: TABS.some(function (t) { return t.id === h; }) ? h : 'courses', course: null, lesson: null };
   }
 
   /* ---------- tabs ---------- */
@@ -329,7 +331,7 @@ UserPage.start(function (user, root) {
     if (it.subscribed) {
       if (it.kind === 'braight') {
         actions += it.lessonCount > 0
-          ? '<a class="btn small" href="#course-' + esc(it.id) + '">Open course</a>'
+          ? '<a class="btn small" data-act="open-course" href="#course-' + esc(it.id) + '">' + (it.resumeLessonId && it.status !== 'completed' ? 'Resume course' : 'Open course') + '</a>'
           : '<span class="chip">Lessons coming soon</span>';
       } else if (safeHttps(it.url)) {
         actions += '<a class="btn small" data-act="open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open course ↗</a>';
@@ -468,7 +470,19 @@ UserPage.start(function (user, root) {
     return null;
   }
   function isUpload(u) { return /^upload:[0-9]{1,12}$/.test(u); }
-  function isGuide(u) { return /^guide:[a-z0-9][a-z0-9-]{0,60}$/.test(u); }
+  // A guide is written as guide:<slug>, or as a link to this site's Guide.html page. Either way it opens in the SAME tab:
+  // a new tab has no login (the login is kept per tab), so it would land on the Login page.
+  function guideSlug(u) {
+    var m = /^guide:([a-z0-9][a-z0-9-]{0,60})$/.exec(u);
+    if (m) return m[1];
+    try {
+      var x = new URL(u, location.href), g = x.searchParams.get('g') || '';
+      var mine = x.hostname === location.hostname || /(^|\.)braight\.in$/.test(x.hostname);
+      if (mine && /\/Guide\.html$/i.test(x.pathname) && /^[a-z0-9][a-z0-9-]{0,60}$/.test(g)) return g;
+    } catch (e) { /* not a link */ }
+    return null;
+  }
+  function isGuide(u) { return guideSlug(u) !== null; }
   function playableSrc(u) { return safeHttps(u) || isGuide(u) || isUpload(u) || /^media\/[A-Za-z0-9][A-Za-z0-9._ \-\/]*$/.test(u) && u.indexOf('..') === -1; }
 
   function renderPlayer(lesson, onEnded) {
@@ -479,8 +493,8 @@ UserPage.start(function (user, root) {
     var embed = lesson.mediaType !== 'article' ? embedFor(u) : null;
     if (isGuide(u)) {
       box.classList.add('article');
-      el = document.createElement('a'); el.className = 'btn'; el.textContent = 'Read the guide →';
-      el.href = 'Guide.html?g=' + encodeURIComponent(u.slice(6));
+      el = document.createElement('a'); el.className = 'btn'; el.textContent = 'Start the course';
+      el.href = 'Guide.html?g=' + encodeURIComponent(guideSlug(u));
       box.appendChild(el); return;
     }
     if (embed) {
@@ -514,10 +528,63 @@ UserPage.start(function (user, root) {
       }
     } else {
       box.classList.add('article');
-      el = document.createElement('a'); el.className = 'btn'; el.textContent = 'Read the article ↗';
+      el = document.createElement('a'); el.className = 'btn'; el.textContent = 'Start the course';
       el.href = u; el.target = '_blank'; el.rel = 'noopener noreferrer';
     }
     box.appendChild(el);
+  }
+
+  function guideHref(courseId, lesson) {
+    return 'Guide.html?g=' + encodeURIComponent(guideSlug(lesson.mediaUrl)) + '&c=' + encodeURIComponent(courseId) + '&l=' + encodeURIComponent(lesson.id);
+  }
+  async function loadLessons(id) {
+    if (lessonsByItem[id]) return lessonsByItem[id];
+    var res = await AppSession.apiFetch('/api/learning/' + encodeURIComponent(id) + '/lessons');
+    if (AppSession.isEnded()) return null;
+    if (!res.ok) throw new Error('x');
+    return (lessonsByItem[id] = (await res.json()).lessons || []);
+  }
+  // Open a lesson. A guide is its own page (same tab, so the login stays); anything else plays in the course view.
+  function goToLesson(courseId, lesson) {
+    if (isGuide(lesson.mediaUrl)) { location.href = guideHref(courseId, lesson); return; }
+    currentLessonId = lesson.id;
+    var h = '#course-' + courseId + '-l' + lesson.id;
+    if (location.hash === h) draw(false); else location.hash = h;
+  }
+  // "Open course" / "Resume course": go straight to the lesson, with no page in between.
+  async function openCourse(id) {
+    var it = byId(id); if (!it) return;
+    try {
+      var lessons = await loadLessons(id);
+      if (lessons === null) return;
+      if (!lessons.length) { location.hash = '#course-' + id; return; }
+      var target = lessons.filter(function (l) { return l.id === it.resumeLessonId; })[0] ||
+        lessons.filter(function (l) { return !l.done; })[0] || lessons[0];
+      if (it.status === 'none') setState(id, { status: 'in_progress' });
+      goToLesson(id, target);
+    } catch (e) {
+      if (!AppSession.isEnded()) flash('We could not open the course. Please check your connection and try again.');
+    }
+  }
+  // After 3 minutes of reading a lesson, remember the place so the course says "Resume course".
+  var reading = { key: null, secs: 0, timer: null, sent: false };
+  function stopReading() { if (reading.timer) clearInterval(reading.timer); reading = { key: null, secs: 0, timer: null, sent: false }; }
+  function trackReading(itemId, lessonId) {
+    var key = itemId + ':' + lessonId;
+    if (reading.key === key) return;
+    stopReading(); reading.key = key;
+    reading.timer = setInterval(function () {
+      if (document.visibilityState !== 'visible' || reading.sent) return;
+      reading.secs += 5;
+      if (reading.secs < 180) return;
+      reading.sent = true;
+      AppSession.apiFetch('/api/learning/' + encodeURIComponent(itemId) + '/resume', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId: Number(lessonId) })
+      }).then(function (res) {
+        if (res.ok) { var it = byId(itemId); if (it) { it.resumeLessonId = Number(lessonId); if (it.status === 'none') it.status = 'in_progress'; } }
+        else reading.sent = false;
+      }).catch(function () { reading.sent = false; });
+    }, 5000);
   }
 
   var BACK = '<a class="back" href="#subscribed">← Subscribed courses</a>';
@@ -540,11 +607,21 @@ UserPage.start(function (user, root) {
     }
     if (route().course !== String(id)) return null;           // user moved on while loading
     if (!lessons.length) return BACK + empty('Lessons coming soon', 'This course has no lessons yet.');
+    var wanted = route().lesson;
+    if (wanted && lessons.some(function (l) { return l.id === wanted; })) currentLessonId = wanted;
     if (!lessons.some(function (l) { return l.id === currentLessonId; })) {
-      var firstOpen = lessons.filter(function (l) { return !l.done; })[0] || lessons[0];
+      var firstOpen = lessons.filter(function (l) { return l.id === it.resumeLessonId; })[0] ||
+        lessons.filter(function (l) { return !l.done; })[0] || lessons[0];
       currentLessonId = firstOpen.id;
     }
     var cur = lessons.filter(function (l) { return l.id === currentLessonId; })[0];
+    if (isGuide(cur.mediaUrl)) { location.replace(guideHref(id, cur)); return null; }   // guides are their own page
+    var idx = lessons.indexOf(cur), prev = lessons[idx - 1], next = lessons[idx + 1];
+    var lessonNav = lessons.length > 1
+      ? '<nav class="lnav" aria-label="Lesson navigation">' +
+        (prev ? '<button type="button" class="tbtn" data-nav="' + esc(prev.id) + '">← Previous lesson</button>' : '<span></span>') +
+        (next ? '<button type="button" class="tbtn" data-nav="' + esc(next.id) + '">Next lesson →</button>' : '<span></span>') + '</nav>'
+      : '';
     var pct = lessons.length ? Math.round(lessons.filter(function (l) { return l.done; }).length / lessons.length * 100) : 0;
     return BACK +
       '<div class="cview"><div>' +
@@ -553,6 +630,7 @@ UserPage.start(function (user, root) {
         '<div class="lc-meta">' + esc(it.title) + (cur.durationMin ? ' · ' + cur.durationMin + ' min' : '') + '</div>' +
         (cur.description ? '<p style="color:var(--sub)">' + esc(cur.description) + '</p>' : '') +
         '<p><button type="button" class="tbtn" id="lesson-done" aria-pressed="' + cur.done + '">' + (cur.done ? 'Completed ✓ Undo' : 'Mark lesson as complete') + '</button></p>' +
+        lessonNav +
         (it.description ? '<p class="note-sm">' + esc(it.description) + '</p>' : '') +
       '</div><div><div class="lc-bar" id="course-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Course progress" style="margin-bottom:8px"><span style="width:' + pct + '%"></span></div>' +
       '<div class="lc-meta" id="course-count" style="margin-bottom:10px">' + lessons.filter(function (l) { return l.done; }).length + ' of ' + lessons.length + ' lessons done</div>' +
@@ -700,12 +778,12 @@ UserPage.start(function (user, root) {
     if (r.course) {
       var lessons = lessonsByItem[r.course] || [];
       var cur = lessons.filter(function (l) { return l.id === currentLessonId; })[0];
-      if (cur && document.getElementById('player')) renderPlayer(cur, function () { setLessonDone(cur.id, true); });
-    }
+      if (cur && document.getElementById('player')) { renderPlayer(cur, function () { setLessonDone(cur.id, true); }); trackReading(r.course, cur.id); }
+    } else stopReading();
     if (keepScroll) window.scrollTo(0, y);
   }
 
-  window.addEventListener('hashchange', function () { if (!AppSession.isEnded()) { currentLessonId = null; draw(false); window.scrollTo(0, 0); } });
+  window.addEventListener('hashchange', function () { if (!AppSession.isEnded()) { currentLessonId = route().lesson; draw(false); window.scrollTo(0, 0); } });
 
   document.getElementById('ml-q').addEventListener('input', function (e) {
     query = e.target.value.trim();
@@ -718,8 +796,15 @@ UserPage.start(function (user, root) {
     var t = e.target.closest('button, a');
     if (!t) return;
     if (t.dataset.topic) { topicFilter = t.dataset.topic; draw(true); return; }
-    if (t.dataset.pick) { currentLessonId = Number(t.dataset.pick); draw(true);
-      var it0 = byId(route().course); if (it0 && it0.status === 'none') setState(it0.id, { status: 'in_progress' }); return; }
+    if (t.dataset.pick || t.dataset.nav) {
+      var cid = route().course, ls0 = lessonsByItem[cid] || [], wantId = Number(t.dataset.pick || t.dataset.nav);
+      var lesson = ls0.filter(function (l) { return l.id === wantId; })[0];
+      var it0 = byId(cid);
+      if (it0 && it0.status === 'none') setState(it0.id, { status: 'in_progress' });
+      if (lesson) { goToLesson(cid, lesson); if (t.dataset.nav) window.scrollTo(0, 0); }
+      return;
+    }
+    if (t.dataset.act === 'open-course') { e.preventDefault(); var oc = t.closest('.lcard'); if (oc) openCourse(oc.dataset.id); return; }
     if (t.id === 'lesson-done') {
       var ls = lessonsByItem[route().course] || [];
       var c = ls.filter(function (l) { return l.id === currentLessonId; })[0];

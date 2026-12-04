@@ -21,6 +21,8 @@ Required one-time database migration for "My Tools" (run BEFORE deploying this f
     ADD COLUMN IF NOT EXISTS item_type TEXT NOT NULL DEFAULT 'course'
     CHECK (item_type IN ('course', 'tool'));
 
+Also run migration_progress.sql (user_resume, for "Resume course") before deploying.
+
 Required one-time database migration for the learning cart and payments (migration_payments.sql,
 run BEFORE deploying this file): creates user_cart and user_purchases.
 
@@ -1640,11 +1642,13 @@ LEARNING_LIST_SQL = """
            (up.user_id IS NOT NULL) AS subscribed,      -- "subscribed" now means: paid for
            (uc.user_id IS NOT NULL) AS in_cart,
            COALESCE(ul.status, 'none') AS status,
-           ul.saved_at, up.paid_at AS subscribed_at, ul.started_at, ul.completed_at
+           ul.saved_at, up.paid_at AS subscribed_at, ul.started_at, ul.completed_at,
+           ur.lesson_id AS resume_lesson_id
     FROM learning_items i
     LEFT JOIN user_learning ul ON ul.item_id = i.id AND ul.user_id = %s
     LEFT JOIN user_purchases up ON up.item_id = i.id AND up.user_id = %s
     LEFT JOIN user_cart uc ON uc.item_id = i.id AND uc.user_id = %s
+    LEFT JOIN user_resume ur ON ur.item_id = i.id AND ur.user_id = %s
     WHERE i.active AND (i.audience = 'both' OR i.audience = %s) AND i.item_type = %s
     ORDER BY (i.kind = 'braight') DESC, i.featured DESC, i.sort_order, i.id
 """
@@ -1707,7 +1711,7 @@ def _learning_item_view(r):
     return {
         "id": r["id"], "kind": r["kind"], "itemType": r["item_type"], "title": r["title"], "provider": r["provider"],
         "url": (r["url"] if has_access else ""), "amount": float(_price_amount(r["price"])),
-        "inCart": bool(r["in_cart"]), "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
+        "inCart": bool(r["in_cart"]), "resumeLessonId": r["resume_lesson_id"], "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
         "price": r["price"], "description": r["description"], "audience": r["audience"],
         "featured": r["featured"],
         "lessonCount": int(r["lesson_count"]), "doneCount": int(r["done_count"]),
@@ -1765,7 +1769,7 @@ def learning_list():
         if user_id is None:
             return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, program, "course"))
+            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, user_id, program, "course"))
             rows = cur.fetchall()
         return jsonify({"items": [_learning_item_view(r) for r in rows]}), 200
     except Exception:
@@ -1783,7 +1787,7 @@ def tools_list():
         if user_id is None:
             return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, program, "tool"))
+            cur.execute(LEARNING_LIST_SQL, (user_id, user_id, user_id, user_id, user_id, program, "tool"))
             rows = cur.fetchall()
         return jsonify({"items": [_learning_item_view(r) for r in rows]}), 200
     except Exception:
@@ -1847,11 +1851,12 @@ def guide_get(slug):
                     FROM learning_lessons l
                     JOIN learning_items i ON i.id = l.item_id
                     JOIN user_purchases p ON p.item_id = i.id AND p.user_id = %s
-                    WHERE l.media_url = %s AND l.active AND i.active AND i.item_type = 'course'
+                    WHERE (l.media_url = %s OR l.media_url LIKE %s)   -- guide:<slug>, or a saved link to Guide.html
+                      AND l.active AND i.active AND i.item_type = 'course'
                       AND (i.audience = 'both' OR i.audience = %s)
                     LIMIT 1
                     """,
-                    (user_id, "guide:" + slug, program))
+                    (user_id, "guide:" + slug, "https://%/Guide.html?g=" + slug, program))
                 allowed = cur.fetchone() is not None
         if not allowed:
             return jsonify({"error": "This guide is part of a course. Pay for the course to read it.",
@@ -2140,6 +2145,45 @@ def learning_lessons(item_id):
         return jsonify({"error": "Could not load the lessons."}), 500
 
 
+@app.route("/api/learning/<int:item_id>/resume", methods=["PUT"])
+@require_session
+def learning_resume(item_id):
+    """Remember the lesson a user has been reading for a while, so the course says "Resume course"."""
+    data = request.get_json(silent=True) or {}
+    lesson_id = data.get("lessonId")
+    if not isinstance(lesson_id, int) or isinstance(lesson_id, bool) or lesson_id <= 0:
+        return jsonify({"error": "lessonId must be a whole number."}), 400
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        now = datetime.datetime.now(datetime.timezone.utc)
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(LEARNING_VISIBLE_ITEM_SQL, (item_id, program))
+            item = cur.fetchone()
+            if item is None or item["kind"] != "braight":
+                return jsonify({"error": "Course not found."}), 404
+            if item["item_type"] == "course" and not _has_paid(cur, user_id, item_id):
+                return jsonify({"error": "Pay for this course to open it.", "code": "PAYMENT_REQUIRED"}), 403
+            cur.execute("SELECT 1 FROM learning_lessons WHERE id = %s AND item_id = %s AND active", (lesson_id, item_id))
+            if cur.fetchone() is None:
+                return jsonify({"error": "Lesson not found."}), 404
+            cur.execute(
+                """
+                INSERT INTO user_resume (user_id, item_id, lesson_id, updated_at) VALUES (%s, %s, %s, %s)
+                ON CONFLICT (user_id, item_id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, updated_at = EXCLUDED.updated_at
+                """,
+                (user_id, item_id, lesson_id, now))
+            st = _learning_load_state(cur, user_id, item_id)     # a course being read counts as started
+            if st["status"] == "none":
+                _learning_apply_status(st, "in_progress", now)
+                _learning_store_state(cur, user_id, item_id, st)
+        return jsonify({"resumeLessonId": lesson_id}), 200
+    except Exception:
+        logger.exception("learning_resume failed")
+        return jsonify({"error": "Could not save your place."}), 500
+
+
 @app.route("/api/learning/lessons/<int:lesson_id>/done", methods=["PUT"])
 @require_session
 def learning_lesson_done(lesson_id):
@@ -2316,10 +2360,16 @@ _MEDIA_PATH_RE = re.compile(r"^media/[A-Za-z0-9][A-Za-z0-9._ \-/]{0,300}$")
 
 
 _UPLOAD_RE = re.compile(r"^upload:[0-9]{1,12}$")
+_GUIDE_LINK_RE = re.compile(r"^https://(?:www\.)?braight\.in/Guide\.html\?g=([a-z0-9][a-z0-9-]{0,60})$", re.I)
 
 
 def _media_url(data, media_type):
     value = _text(data, "media_url", 500, required=True, label="Media link")
+    if media_type == "article":
+        # a pasted link to the website's own Guide.html page is stored as guide:<slug>
+        m = _GUIDE_LINK_RE.match(value)
+        if m:
+            value = "guide:" + m.group(1)
     if media_type == "article" and value.startswith("guide:"):
         if value[6:] not in GUIDES:
             raise InputError("Unknown guide. Available guides: " + ", ".join("guide:" + k for k in sorted(GUIDES)))
