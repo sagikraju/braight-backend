@@ -545,8 +545,34 @@ UserPage.start(function (user, root) {
     return (lessonsByItem[id] = (await res.json()).lessons || []);
   }
   // Open a lesson. A guide is its own page (same tab, so the login stays); anything else plays in the course view.
+  // An article is a web page. One on this site opens in this tab. One on another website opens in a new tab straight away
+  // (it cannot be shown inside brAIght), while this tab moves to the course's lesson list.
+  function articleKind(lesson) {
+    if (lesson.mediaType !== 'article' || isGuide(lesson.mediaUrl)) return null;
+    var u = lesson.mediaUrl || '';
+    if (!safeHttps(u)) return /^media\/[A-Za-z0-9][A-Za-z0-9._ \-\/]*$/.test(u) && u.indexOf('..') === -1 ? 'same' : null;
+    try {
+      var h = new URL(u).hostname;
+      return (h === location.hostname || /(^|\.)braight\.in$/.test(h)) ? 'same' : 'external';
+    } catch (e) { return null; }
+  }
   function goToLesson(courseId, lesson) {
     if (isGuide(lesson.mediaUrl)) { location.href = guideHref(courseId, lesson); return; }
+    var kind = articleKind(lesson);
+    if (kind === 'same') { location.href = lesson.mediaUrl; return; }
+    if (kind === 'external') {
+      var w = window.open(lesson.mediaUrl, '_blank');
+      if (w) {
+        try { w.opener = null; } catch (e) { /* ignore */ }
+        // we cannot see how long they read on the other site, so opening it counts as where they are up to
+        var it = byId(courseId);
+        AppSession.apiFetch('/api/learning/' + encodeURIComponent(courseId) + '/resume', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId: lesson.id })
+        }).then(function (res) { if (res.ok && it) it.resumeLessonId = lesson.id; }).catch(function () { /* optional */ });
+      } else {
+        flash('Your browser blocked the new tab. Press "Start the course" to open it.');
+      }
+    }
     currentLessonId = lesson.id;
     var h = '#course-' + courseId + '-l' + lesson.id;
     if (location.hash === h) draw(false); else location.hash = h;
