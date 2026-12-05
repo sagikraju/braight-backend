@@ -566,9 +566,14 @@ UserPage.start(function (user, root) {
         try { w.opener = null; } catch (e) { /* ignore */ }
         // we cannot see how long they read on the other site, so opening it counts as where they are up to
         var it = byId(courseId);
+        if (it) { it.resumeLessonId = lesson.id; if (it.status === 'none') it.status = 'in_progress'; }
         AppSession.apiFetch('/api/learning/' + encodeURIComponent(courseId) + '/resume', {
           method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId: lesson.id })
-        }).then(function (res) { if (res.ok && it) it.resumeLessonId = lesson.id; }).catch(function () { /* optional */ });
+        }).catch(function () { /* optional */ });
+        // this window goes back to the My Learning home page while the lesson is open in the new tab
+        currentLessonId = null;
+        if (location.hash !== '#courses') location.hash = '#courses'; else draw(true);
+        return;
       } else {
         flash('Your browser blocked the new tab. Press "Start the course" to open it.');
       }
