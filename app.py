@@ -23,6 +23,8 @@ Required one-time database migration for "My Tools" (run BEFORE deploying this f
 
 Also run migration_progress.sql (user_resume, for "Resume course") before deploying.
 
+Also run migration_audiobooks.sql (course_audiobooks, for "Play Audio") before deploying.
+
 Required one-time database migration for the learning cart and payments (migration_payments.sql,
 run BEFORE deploying this file): creates user_cart and user_purchases.
 
@@ -1643,7 +1645,8 @@ LEARNING_LIST_SQL = """
            (uc.user_id IS NOT NULL) AS in_cart,
            COALESCE(ul.status, 'none') AS status,
            ul.saved_at, up.paid_at AS subscribed_at, ul.started_at, ul.completed_at,
-           ur.lesson_id AS resume_lesson_id
+           ur.lesson_id AS resume_lesson_id,
+           EXISTS (SELECT 1 FROM course_audiobooks ab WHERE ab.item_id = i.id) AS has_audiobook
     FROM learning_items i
     LEFT JOIN user_learning ul ON ul.item_id = i.id AND ul.user_id = %s
     LEFT JOIN user_purchases up ON up.item_id = i.id AND up.user_id = %s
@@ -1711,7 +1714,8 @@ def _learning_item_view(r):
     return {
         "id": r["id"], "kind": r["kind"], "itemType": r["item_type"], "title": r["title"], "provider": r["provider"],
         "url": (r["url"] if has_access else ""), "amount": float(_price_amount(r["price"])),
-        "inCart": bool(r["in_cart"]), "resumeLessonId": r["resume_lesson_id"], "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
+        "inCart": bool(r["in_cart"]), "resumeLessonId": r["resume_lesson_id"],
+        "hasAudiobook": bool(r.get("has_audiobook")), "topic": r["topic"], "level": r["level"], "duration": r["duration_text"],
         "price": r["price"], "description": r["description"], "audience": r["audience"],
         "featured": r["featured"],
         "lessonCount": int(r["lesson_count"]), "doneCount": int(r["done_count"]),
@@ -2145,6 +2149,38 @@ def learning_lessons(item_id):
         return jsonify({"error": "Could not load the lessons."}), 500
 
 
+@app.route("/api/learning/<int:item_id>/audiobook", methods=["GET"])
+@require_session
+def learning_audiobook(item_id):
+    """The audio book linked to a course, for a user who has paid for the course."""
+    try:
+        user_id, program = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(LEARNING_VISIBLE_ITEM_SQL, (item_id, program))
+            item = cur.fetchone()
+            if item is None or item["item_type"] != "course":
+                return jsonify({"error": "Course not found."}), 404
+            if not _has_paid(cur, user_id, item_id):
+                return jsonify({"error": "Pay for this course to play its audio book.", "code": "PAYMENT_REQUIRED"}), 403
+            cur.execute("SELECT media_url, title FROM course_audiobooks WHERE item_id = %s", (item_id,))
+            ab = cur.fetchone()
+        if ab is None:
+            return jsonify({"error": "This course has no audio book."}), 404
+        mid = _upload_id(ab["media_url"])
+        out = {"title": ab["title"] or ""}
+        if mid is not None:
+            exp = int(time.time()) + MEDIA_LINK_SECONDS
+            out["path"] = "/api/learning/media/%d?e=%d&t=%s" % (mid, exp, _media_sig(mid, exp))
+        else:
+            out["url"] = ab["media_url"]
+        return jsonify(out), 200
+    except Exception:
+        logger.exception("learning_audiobook failed")
+        return jsonify({"error": "Could not load the audio book."}), 500
+
+
 @app.route("/api/learning/<int:item_id>/resume", methods=["PUT"])
 @require_session
 def learning_resume(item_id):
@@ -2439,6 +2475,8 @@ def admin_learning_list():
             items = cur.fetchall()
             cur.execute("SELECT * FROM learning_lessons ORDER BY item_id, position, id")
             lessons = cur.fetchall()
+            cur.execute("SELECT item_id, media_url, title FROM course_audiobooks")
+            books = {b["item_id"]: b for b in cur.fetchall()}
         by_item = {}
         for l in lessons:
             by_item.setdefault(l["item_id"], []).append({
@@ -2455,8 +2493,10 @@ def admin_learning_list():
                 "active": i["active"], "sort_order": i["sort_order"],
                 "subscribers": int(i["subscribers"]), "savers": int(i["savers"]), "completers": int(i["completers"]),
                 "lessons": by_item.get(i["id"], []),
+                "audiobook": ({"url": books[i["id"]]["media_url"], "title": books[i["id"]]["title"] or ""}
+                              if i["id"] in books else None),
             })
-        return jsonify({"items": out, "itemTypes": sorted(LEARNING_ITEM_TYPES)}), 200
+        return jsonify({"items": out, "itemTypes": sorted(LEARNING_ITEM_TYPES), "audiobooks": True}), 200
     except Exception:
         logger.exception("admin_learning_list failed")
         return jsonify({"error": "Could not load the learning content."}), 500
@@ -2615,6 +2655,58 @@ def admin_lesson_delete(lesson_id):
 # Delete a course, and uploaded lesson media (videos / podcasts stored in the database)
 # --------------------------------------------------------------------------
 
+@app.route("/api/admin/learning/<int:item_id>/audiobook", methods=["PUT"])
+@require_admin
+def admin_audiobook_set(item_id):
+    """Link (or replace) the audio book of a course: an uploaded audio file or an https link."""
+    data = request.get_json(silent=True) or {}
+    try:
+        url = _media_url(data, "audio")
+        title = _text(data, "title", 200, label="Title")
+    except InputError as exc:
+        return _bad_request(exc)
+    try:
+        with get_connection() as conn, conn.cursor() as cur:
+            cur.execute("SELECT item_type FROM learning_items WHERE id = %s FOR UPDATE", (item_id,))
+            row = cur.fetchone()
+            if row is None or row[0] != "course":
+                return jsonify({"error": "Please choose a course."}), 404
+            bad = _check_upload(cur, url, "audio")
+            if bad:
+                if "lesson Type" in bad:
+                    bad = "That file is a video. Please upload an audio file (.mp3, .m4a, .ogg or .wav)."
+                return jsonify({"error": bad}), 400
+            cur.execute("SELECT media_url FROM course_audiobooks WHERE item_id = %s", (item_id,))
+            old = cur.fetchone()
+            cur.execute(
+                """
+                INSERT INTO course_audiobooks (item_id, media_url, title, updated_at) VALUES (%s, %s, %s, now())
+                ON CONFLICT (item_id) DO UPDATE SET media_url = EXCLUDED.media_url, title = EXCLUDED.title, updated_at = now()
+                """, (item_id, url, title))
+            if old and old[0] != url:
+                _drop_upload(cur, old[0])           # the replaced file is no longer needed
+        return jsonify({"message": "Audio book linked to the course."}), 200
+    except Exception:
+        logger.exception("admin_audiobook_set failed")
+        return jsonify({"error": "Could not link the audio book."}), 500
+
+
+@app.route("/api/admin/learning/<int:item_id>/audiobook", methods=["DELETE"])
+@require_admin
+def admin_audiobook_remove(item_id):
+    try:
+        with get_connection() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM course_audiobooks WHERE item_id = %s RETURNING media_url", (item_id,))
+            row = cur.fetchone()
+            if row is None:
+                return jsonify({"error": "This course has no audio book."}), 404
+            _drop_upload(cur, row[0])
+        return jsonify({"message": "Audio book removed."}), 200
+    except Exception:
+        logger.exception("admin_audiobook_remove failed")
+        return jsonify({"error": "Could not remove the audio book."}), 500
+
+
 @app.route("/api/admin/learning/<int:item_id>", methods=["DELETE"])
 @require_admin
 def admin_learning_delete(item_id):
@@ -2623,6 +2715,8 @@ def admin_learning_delete(item_id):
         with get_connection() as conn, conn.cursor() as cur:
             cur.execute("SELECT media_url FROM learning_lessons WHERE item_id = %s", (item_id,))
             urls = [r[0] for r in cur.fetchall()]
+            cur.execute("SELECT media_url FROM course_audiobooks WHERE item_id = %s", (item_id,))
+            urls += [r[0] for r in cur.fetchall()]
             cur.execute("DELETE FROM learning_items WHERE id = %s", (item_id,))
             if cur.rowcount == 0:
                 return jsonify({"error": "Course not found."}), 404
@@ -2692,7 +2786,8 @@ def admin_media_start():
         with get_connection() as conn, conn.cursor() as cur:
             cur.execute(
                 "DELETE FROM lesson_media m WHERE m.created_at < NOW() - INTERVAL '2 days' "
-                "AND NOT EXISTS (SELECT 1 FROM learning_lessons l WHERE l.media_url = 'upload:' || m.id)")
+                "AND NOT EXISTS (SELECT 1 FROM learning_lessons l WHERE l.media_url = 'upload:' || m.id) "
+                "AND NOT EXISTS (SELECT 1 FROM course_audiobooks a WHERE a.media_url = 'upload:' || m.id)")
             cur.execute("SELECT COALESCE(SUM(size_bytes), 0) FROM lesson_media")
             if int(cur.fetchone()[0]) + size > MEDIA_TOTAL_MAX_BYTES:
                 return jsonify({"error": "The storage reserved for lesson files is full. Delete an unused lesson file or use a YouTube / Vimeo link."}), 400
@@ -2762,7 +2857,8 @@ def admin_media_abort(mid):
     try:
         with get_connection() as conn, conn.cursor() as cur:
             cur.execute("DELETE FROM lesson_media m WHERE m.id = %s "
-                        "AND NOT EXISTS (SELECT 1 FROM learning_lessons l WHERE l.media_url = 'upload:' || m.id)", (mid,))
+                        "AND NOT EXISTS (SELECT 1 FROM learning_lessons l WHERE l.media_url = 'upload:' || m.id) "
+                        "AND NOT EXISTS (SELECT 1 FROM course_audiobooks a WHERE a.media_url = 'upload:' || m.id)", (mid,))
         return jsonify({"ok": True}), 200
     except Exception:
         logger.exception("admin_media_abort failed")
