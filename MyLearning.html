@@ -806,6 +806,57 @@ UserPage.start(function (user, root) {
   abar.className = 'abar'; abar.setAttribute('role', 'region'); abar.setAttribute('aria-label', 'Audio book player');
   document.body.appendChild(abar);
   function closeAudio() { abar.className = 'abar'; abar.textContent = ''; document.body.classList.remove('has-abar'); }
+  var playlist = { tracks: [], i: 0, course: null };
+  function trackSrc(t) {
+    if (t.path) {
+      if (!/^\/api\/learning\/media\/[0-9]+\?e=[0-9]+&t=[0-9a-f]{64}$/.test(t.path)) return null;
+      return 'https://braight-backend.onrender.com' + t.path;
+    }
+    return (playableSrc(t.url) && !isGuide(t.url)) ? t.url : null;
+  }
+  // Shows track number i of the audio books. They play one after the other, in the order set by the admin.
+  function showTrack(i, autoplay) {
+    var tracks = playlist.tracks, n = tracks.length, it = byId(playlist.course);
+    playlist.i = i;
+    var t = tracks[i];
+    abar.textContent = '';
+    var inner = document.createElement('div'); inner.className = 'ab-in';
+    var label = document.createElement('div'); label.className = 'ab-t';
+    label.textContent = t.title || (n > 1 ? 'Audio book ' + (i + 1) : (it ? it.title : 'Audio book'));
+    var sm = document.createElement('small');
+    sm.textContent = (n > 1 ? 'Audio book ' + (i + 1) + ' of ' + n + ' · ' : 'Audio book · ') + (it ? it.title : '');
+    label.appendChild(sm);
+    inner.appendChild(label);
+    var src = trackSrc(t), el;
+    if (!src) { label.textContent = 'This audio book cannot be played.'; }
+    else {
+      var embed = t.path ? null : embedFor(src);
+      if (embed) {
+        el = document.createElement('iframe'); el.src = embed; el.title = label.firstChild.textContent;
+        el.allow = 'encrypted-media; picture-in-picture; fullscreen'; el.referrerPolicy = 'strict-origin-when-cross-origin';
+      } else {
+        el = document.createElement('audio'); el.controls = true; el.preload = 'metadata'; el.autoplay = !!autoplay; el.src = src;
+        if (i + 1 < n) el.addEventListener('ended', function () { showTrack(i + 1, true); });   // on to the next one
+        var lastTouch = 0;      // listening counts as activity, so the idle logout does not cut in
+        el.addEventListener('timeupdate', function () {
+          var now = Date.now();
+          if (now - lastTouch > 15000 && AppSession.touch) { lastTouch = now; AppSession.touch(); }
+        });
+      }
+      inner.appendChild(el);
+    }
+    function btn(text, fn, off) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn'; b.textContent = text;
+      if (off) b.disabled = true; else b.addEventListener('click', fn);
+      inner.appendChild(b);
+    }
+    if (n > 1) {
+      btn('← Previous', function () { showTrack(i - 1, true); }, i === 0);
+      btn('Next →', function () { showTrack(i + 1, true); }, i === n - 1);
+    }
+    btn('Close', closeAudio);
+    abar.appendChild(inner);
+  }
   async function playAudio(id) {
     var it = byId(id); if (!it) return;
     abar.textContent = ''; abar.className = 'abar on'; document.body.classList.add('has-abar');
@@ -818,32 +869,14 @@ UserPage.start(function (user, root) {
       if (AppSession.isEnded()) return;
       if (!res.ok) throw new Error(res.status === 403 ? 'Pay for this course to play its audio book.' : 'This audio book could not be loaded.');
       var d = await res.json();
-      t.textContent = d.title || it.title;
-      var sm = document.createElement('small'); sm.textContent = 'Audio book · ' + it.title; t.appendChild(sm);
-      var el, src = null;
-      if (d.path) {
-        if (!/^\/api\/learning\/media\/[0-9]+\?e=[0-9]+&t=[0-9a-f]{64}$/.test(d.path)) throw new Error('This audio book could not be loaded.');
-        src = 'https://braight-backend.onrender.com' + d.path;
-      } else if (playableSrc(d.url) && !isGuide(d.url)) src = d.url;
-      else throw new Error('This audio book cannot be played.');
-      var embed = d.path ? null : embedFor(src);
-      if (embed) {
-        el = document.createElement('iframe'); el.src = embed; el.title = t.firstChild.textContent;
-        el.allow = 'encrypted-media; picture-in-picture; fullscreen'; el.referrerPolicy = 'strict-origin-when-cross-origin';
-      } else {
-        el = document.createElement('audio'); el.controls = true; el.preload = 'metadata'; el.autoplay = true; el.src = src;
-        var lastTouch = 0;      // listening counts as activity, so the idle logout does not cut in
-        el.addEventListener('timeupdate', function () {
-          var now = Date.now();
-          if (now - lastTouch > 15000 && AppSession.touch) { lastTouch = now; AppSession.touch(); }
-        });
-      }
-      inner.appendChild(el);
+      if (!d.tracks || !d.tracks.length) throw new Error('This course has no audio book yet.');
+      playlist = { tracks: d.tracks, i: 0, course: id };
+      showTrack(0, true);
     } catch (e) {
       if (AppSession.isEnded()) return;
       t.textContent = e.message || 'This audio book could not be loaded.';
+      inner.appendChild(x);
     }
-    inner.appendChild(x);
   }
 
   async function draw(keepScroll) {

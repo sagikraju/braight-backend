@@ -154,6 +154,16 @@ td.actions { white-space:nowrap; text-align:right; padding-right:12px; }
 .upl .bar > i { display:block; height:100%; width:0; background:var(--moss); transition:width .15s; }
 .upl .msg { font-size:13.5px; color:var(--sub); margin-top:8px; overflow-wrap:anywhere; }
 .upl .msg.ok { color:var(--green); } .upl .msg.err { color:#A23B3B; }
+.ab-list { list-style:none; margin:0; padding:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.ab-list li { display:grid; grid-template-columns:78px minmax(0,1fr) auto; gap:8px 10px; align-items:center; padding:9px 10px; border-bottom:1px solid var(--border); }
+.ab-list li:last-child { border-bottom:none; }
+.ab-list input { width:100%; padding:7px 9px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; font-size:14.5px; }
+.ab-list .src { grid-column:2 / -1; font-size:12.5px; color:var(--sub); overflow-wrap:anywhere; margin-top:-4px; }
+.ab-list .empty-row { display:block; color:var(--sub); font-size:14px; }
+.ab-head { display:grid; grid-template-columns:78px minmax(0,1fr); gap:10px; font-size:11.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:var(--label); margin:0 0 4px; padding:0 10px; }
+.ab-new { font-size:11px; font-weight:600; color:var(--moss); border:1px solid var(--moss); border-radius:999px; padding:0 7px; margin-right:6px; }
+.link-row { display:flex; gap:8px; }
+.link-row input { flex:1; min-width:0; }
 </style>
 </head>
 <body>
@@ -236,28 +246,28 @@ td.actions { white-space:nowrap; text-align:right; padding-right:12px; }
 
         <!-- Audio book -->
         <div class="modal-overlay" id="m-audio">
-          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-audio-title">
+          <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="m-audio-title">
             <h3 id="m-audio-title">Link your Audio book to a course</h3>
             <div class="form-error" id="a-error" role="alert"></div>
             <div class="form-grid">
               <div class="field full"><label for="a-course">Course</label>
-                <select id="a-course"></select>
-                <p class="hint" id="a-current" style="display:none"></p></div>
-              <div class="field full"><label for="a-title">Audio book title <span class="dim" style="text-transform:none;font-weight:400">(optional)</span></label>
-                <input type="text" id="a-title" maxlength="200" placeholder="e.g. Python for Starters: the audio book"></div>
+                <select id="a-course"></select></div>
+              <div class="field full"><label>Audio books for this course</label>
+                <div class="ab-head"><span>Sort order</span><span>Title</span></div>
+                <ul class="ab-list" id="a-list"></ul>
+                <p class="hint">Learners hear them in sort order, smallest number first. Change a number to reorder. Changes are saved when you click Save.</p></div>
               <div class="field full upl">
-                <label for="a-file">Upload the audio file</label>
-                <div class="row"><input type="file" id="a-file" accept=".mp3,.m4a,.ogg,.wav,audio/mpeg,audio/mp4,audio/ogg,audio/wav">
-                  <button type="button" class="btn btn-ghost btn-small" id="a-file-clear" style="display:none">Remove file</button></div>
+                <label for="a-file">Add audio files (you can choose several at once)</label>
+                <div class="row"><input type="file" id="a-file" multiple accept=".mp3,.m4a,.ogg,.wav,audio/mpeg,audio/mp4,audio/ogg,audio/wav"></div>
                 <div class="bar" id="a-bar"><i id="a-bar-i"></i></div>
-                <div class="msg" id="a-file-msg">.mp3, .m4a, .ogg or .wav, up to 200 MB. Or paste a link below.</div>
+                <div class="msg" id="a-file-msg">.mp3, .m4a, .ogg or .wav, up to 200 MB each. Or add a link below.</div>
               </div>
-              <div class="field full"><label for="a-url">Audio link</label>
-                <input type="text" id="a-url" maxlength="500" placeholder="https://...  (direct .mp3 link, or a Spotify / YouTube link)">
-                <p class="hint">Only learners who have paid for the course can play it.</p></div>
+              <div class="field full"><label for="a-url">Or add an audio link</label>
+                <div class="link-row"><input type="text" id="a-url" maxlength="500" placeholder="https://...  (direct .mp3 link, or a Spotify / YouTube link)">
+                  <button type="button" class="btn btn-ghost" id="a-addlink">Add link</button></div>
+                <p class="hint">Only learners who have paid for the course can play them.</p></div>
             </div>
             <div class="modal-actions">
-              <button type="button" class="btn btn-ghost btn-danger btn-small" id="a-remove" style="display:none;margin-right:auto">Remove audio book</button>
               <button type="button" class="btn btn-ghost" id="a-cancel">Cancel</button>
               <button type="button" class="btn" id="a-save">Save</button>
             </div>
@@ -393,12 +403,11 @@ function pageInit() {
   document.getElementById('btn-audio').addEventListener('click', openAudio);
   document.getElementById('a-cancel').addEventListener('click', closeAudio);
   document.getElementById('a-save').addEventListener('click', saveAudio);
-  document.getElementById('a-remove').addEventListener('click', removeAudio);
-  document.getElementById('a-course').addEventListener('change', syncAudioCourse);
-  document.getElementById('a-file').addEventListener('change', onAudioFile);
-  document.getElementById('a-file-clear').addEventListener('click', function () {
-    discardAudioUpload(); document.getElementById('a-url').value = ''; resetAudioUpload();
-  });
+  document.getElementById('a-course').addEventListener('change', onAudioCourse);
+  document.getElementById('a-file').addEventListener('change', onAudioFiles);
+  document.getElementById('a-addlink').addEventListener('click', addAudioLink);
+  document.getElementById('a-list').addEventListener('input', onAudioRowEdit);
+  document.getElementById('a-list').addEventListener('click', onAudioRowClick);
   document.getElementById('i-cancel').addEventListener('click', function () { hide('m-item'); });
   document.getElementById('i-save').addEventListener('click', saveItem);
   document.getElementById('i-kind').addEventListener('change', syncKind);
@@ -445,7 +454,7 @@ async function load() {
   if (!r) return;
   if (!r.ok) { setBody('Failed to load courses.', true); return; }
   items = r.data.items || [];
-  audioSupported = r.data.audiobooks === true;
+  audioSupported = r.data.audiobookFiles === true;
   toolsSupported = Array.isArray(r.data.itemTypes) && r.data.itemTypes.indexOf('tool') !== -1;
   render();
   if (lessonItemId && !document.getElementById('m-lessons').style.display.startsWith('none')) drawLessons();
@@ -463,7 +472,7 @@ function render() {
       ? '<button type="button" class="btn btn-ghost btn-small" data-lessons="' + esc(i.id) + '">Lessons (' + i.lessons.length + ')</button> ' : '';
     return '<tr>' +
       '<td><strong>' + esc(i.title) + '</strong><span class="sub">' + (isTool(i) ? 'Braight tool' : i.kind === 'braight' ? 'Braight course' : esc(i.provider || 'Course on the web')) +
-        (i.featured ? ' · featured' : '') + (i.audiobook ? ' · audio book' : '') + '</span></td>' +
+        (i.featured ? ' · featured' : '') + (i.audiobooks && i.audiobooks.length ? ' · ' + i.audiobooks.length + (i.audiobooks.length === 1 ? ' audio book' : ' audio books') : '') + '</span></td>' +
       '<td>' + esc(TOPICS[i.topic] || i.topic) + '</td>' +
       '<td>' + esc(AUDIENCE[i.audience] || i.audience) + '</td>' +
       '<td>' + badge(i.active ? 'visible' : 'hidden', i.active ? 'green' : 'gray') + '</td>' +
@@ -534,70 +543,100 @@ async function saveItem() {
 }
 
 
-/* ----- audio book ----- */
-let audioUploading = false;
-let audioUploadedId = null;        // a finished upload not yet linked to a course
+/* ----- audio books (several per course, in sort order) ----- */
+let audioBusy = false;             // an upload or a save is running
+let abRows = [];                   // rows shown in the list
+let abKey = 0;
 function aMsg(text, cls) { const m = document.getElementById('a-file-msg'); m.textContent = text; m.className = 'msg' + (cls ? ' ' + cls : ''); }
 function aBar(pct) {
   const b = document.getElementById('a-bar'); b.style.display = pct === null ? 'none' : 'block';
   document.getElementById('a-bar-i').style.width = (pct || 0) + '%';
 }
-function discardAudioUpload() {
-  if (audioUploadedId) { api('/api/admin/learning/media/' + audioUploadedId, 'DELETE'); audioUploadedId = null; }
-}
 function resetAudioUpload() {
   document.getElementById('a-file').value = '';
-  document.getElementById('a-file-clear').style.display = 'none';
-  aBar(null); aMsg('.mp3, .m4a, .ogg or .wav, up to 200 MB. Or paste a link below.', '');
+  aBar(null); aMsg('.mp3, .m4a, .ogg or .wav, up to 200 MB each. Or add a link below.', '');
+}
+function isUploadUrl(u) { return /^upload:[0-9]+$/.test(u || ''); }
+function discardNewUploads() {            // uploaded files that were never saved to a course
+  abRows.forEach(function (r) { if (r.isNew && isUploadUrl(r.url)) api('/api/admin/learning/media/' + r.url.split(':')[1], 'DELETE'); });
+  abRows = [];
 }
 function courseList() { return items.filter(function (i) { return !isTool(i); }); }   // only courses made with "New course"
+function nextSort() { return abRows.filter(function (r) { return !r.removed; }).reduce(function (m, r) { return Math.max(m, Number(r.sort) || 0); }, 0) + 1; }
+function loadRows() {
+  const c = find(document.getElementById('a-course').value);
+  abRows = ((c && c.audiobooks) || []).slice().sort(function (x, y) { return (x.sortOrder - y.sortOrder) || (x.id - y.id); }).map(function (b) {
+    return { key: ++abKey, id: b.id, url: b.url, title: b.title || '', sort: b.sortOrder, origTitle: b.title || '', origSort: b.sortOrder, isNew: false, removed: false };
+  });
+  drawAudioRows();
+}
+function drawAudioRows() {
+  const ul = document.getElementById('a-list');
+  const shown = abRows.filter(function (r) { return !r.removed; });
+  if (!shown.length) { ul.innerHTML = '<li><span class="empty-row">No audio books yet. Add a file or link below.</span></li>'; return; }
+  ul.innerHTML = shown.map(function (r) {
+    return '<li data-k="' + r.key + '"><input type="number" class="ab-sort" min="0" max="10000" step="1" value="' + esc(r.sort) + '" aria-label="Sort order">' +
+      '<input type="text" class="ab-title" maxlength="200" value="' + esc(r.title) + '" placeholder="Title (optional)" aria-label="Title">' +
+      '<button type="button" class="btn btn-ghost btn-small btn-danger" data-rm="' + r.key + '">Remove</button>' +
+      '<div class="src">' + (r.isNew ? '<span class="ab-new">new</span>' : '') + esc(isUploadUrl(r.url) ? 'Uploaded file' : r.url) + '</div></li>';
+  }).join('');
+}
+function rowOf(el) { const li = el.closest('li[data-k]'); return li ? abRows.find(function (r) { return String(r.key) === li.dataset.k; }) : null; }
+function onAudioRowEdit(e) {
+  const r = rowOf(e.target); if (!r) return;
+  if (e.target.classList.contains('ab-sort')) r.sort = e.target.value; else if (e.target.classList.contains('ab-title')) r.title = e.target.value;
+}
+function onAudioRowClick(e) {
+  const b = e.target.closest('button[data-rm]'); if (!b || audioBusy) return;
+  const r = abRows.find(function (x) { return String(x.key) === b.dataset.rm; }); if (!r) return;
+  if (r.isNew) {                                   // never saved: drop it, and delete the uploaded file
+    if (isUploadUrl(r.url)) api('/api/admin/learning/media/' + r.url.split(':')[1], 'DELETE');
+    abRows = abRows.filter(function (x) { return x !== r; });
+  } else r.removed = true;                         // removed from the course when Save is clicked
+  drawAudioRows();
+}
 function openAudio() {
   if (!audioSupported) { flash('Audio books need a server update before they can be saved. Nothing was linked.', 'err'); return; }
   const courses = courseList();
-  if (!courses.length) { flash('Add a course first with "New course", then link its audio book.', 'err'); return; }
+  if (!courses.length) { flash('Add a course first with "New course", then link its audio books.', 'err'); return; }
+  discardNewUploads();
   setError('a-error', '');
   const sel = document.getElementById('a-course');
   sel.innerHTML = courses.map(function (c) {
-    return '<option value="' + esc(c.id) + '">' + esc(c.title) + (c.audiobook ? ' (audio book linked)' : '') + '</option>';
+    const n = (c.audiobooks || []).length;
+    return '<option value="' + esc(c.id) + '">' + esc(c.title) + (n ? ' (' + n + (n === 1 ? ' audio book' : ' audio books') + ')' : '') + '</option>';
   }).join('');
-  document.getElementById('a-title').value = '';
   document.getElementById('a-url').value = '';
-  discardAudioUpload(); resetAudioUpload();
-  syncAudioCourse();
+  resetAudioUpload();
+  loadRows();
   show('m-audio');
   sel.focus();
 }
-function syncAudioCourse() {
-  const c = find(document.getElementById('a-course').value);
-  const cur = document.getElementById('a-current'), rm = document.getElementById('a-remove');
-  const ab = c && c.audiobook;
-  if (ab) {
-    cur.textContent = 'This course already has an audio book (' + (ab.title || (/^upload:/.test(ab.url) ? 'uploaded file' : ab.url)) + '). Saving a new one replaces it.';
-    cur.style.display = '';
-  } else { cur.textContent = ''; cur.style.display = 'none'; }
-  rm.style.display = ab ? '' : 'none';
-  rm.disabled = false; rm.textContent = 'Remove audio book'; rm.dataset.armed = '';
+function onAudioCourse() {
+  if (audioBusy) return;
+  discardNewUploads(); setError('a-error', ''); resetAudioUpload(); loadRows();
 }
 function closeAudio() {
-  if (audioUploading) return;
-  discardAudioUpload(); hide('m-audio');
+  if (audioBusy) return;
+  discardNewUploads(); hide('m-audio');
 }
-async function onAudioFile() {
-  const f = document.getElementById('a-file').files[0];
-  if (!f) return;
+function addAudioLink() {
   setError('a-error', '');
+  const u = val('a-url');
+  if (!/^https:\/\/[^\s]+$/.test(u)) { setError('a-error', 'The audio link must start with https://'); return; }
+  abRows.push({ key: ++abKey, id: null, url: u, title: '', sort: nextSort(), isNew: true, removed: false });
+  document.getElementById('a-url').value = '';
+  drawAudioRows();
+}
+// Uploads one file in 3 MB parts; returns the stored file's reference, or throws.
+async function uploadAudioFile(f, label) {
   const MB = 1024 * 1024;
-  if (!/\.(mp3|m4a|ogg|wav)$/i.test(f.name)) { aMsg('Please choose an .mp3, .m4a, .ogg or .wav audio file.', 'err'); document.getElementById('a-file').value = ''; return; }
-  if (f.size > 200 * MB) { aMsg('That file is ' + Math.round(f.size / MB) + ' MB. The limit is 200 MB. Please compress it or use a link.', 'err'); document.getElementById('a-file').value = ''; return; }
-  discardAudioUpload();
-  audioUploading = true;
-  const saveBtn = document.getElementById('a-save'); saveBtn.disabled = true;
-  document.getElementById('a-file').disabled = true;
-  aBar(0); aMsg('Starting upload…', '');
+  if (!/\.(mp3|m4a|ogg|wav)$/i.test(f.name)) throw new Error(f.name + ': please choose an .mp3, .m4a, .ogg or .wav audio file.');
+  if (f.size > 200 * MB) throw new Error(f.name + ' is ' + Math.round(f.size / MB) + ' MB. The limit is 200 MB. Please compress it or use a link.');
   let mid = null;
   try {
     const s = await api('/api/admin/learning/media', 'POST', { filename: f.name, size: f.size });
-    if (!s) return;
+    if (!s) return null;
     if (!s.ok) throw new Error(s.data.error || 'Could not start the upload.');
     mid = s.data.id;
     const cs = s.data.chunkBytes, total = Math.ceil(f.size / cs);
@@ -610,63 +649,98 @@ async function onAudioFile() {
             { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: f.slice(n * cs, (n + 1) * cs) });
           break;
         } catch (e) {
-          if (AdminSession.isEnded()) return;
+          if (AdminSession.isEnded()) return null;
           if (++tries > 2) throw new Error('The connection was lost while uploading. Please try again.');
           await new Promise(function (ok) { setTimeout(ok, 1500 * tries); });
         }
       }
-      if (AdminSession.isEnded()) return;
+      if (AdminSession.isEnded()) return null;
       if (!res.ok) { let d = {}; try { d = await res.json(); } catch (e) {} throw new Error(d.error || 'Upload failed.'); }
-      aBar(Math.round(((n + 1) / total) * 100));
-      aMsg('Uploading… ' + Math.round(((n + 1) / total) * 100) + '%  (keep this window open)', '');
+      const pct = Math.round(((n + 1) / total) * 100);
+      aBar(pct); aMsg(label + ' ' + f.name + ': ' + pct + '%  (keep this window open)', '');
     }
     const fin = await api('/api/admin/learning/media/' + mid + '/finish', 'POST');
-    if (!fin) return;
+    if (!fin) return null;
     if (!fin.ok) throw new Error(fin.data.error || 'Could not finish the upload.');
-    if (fin.data.mediaType !== 'audio') throw new Error('That file is a video. Please choose an audio file.');
-    audioUploadedId = mid;
-    document.getElementById('a-url').value = fin.data.url;
-    if (!val('a-title')) document.getElementById('a-title').value = f.name.replace(/\.[^.]+$/, '');
-    aMsg('Uploaded: ' + f.name + ' (' + (f.size / MB).toFixed(1) + ' MB). Now click Save.', 'ok');
-    document.getElementById('a-file-clear').style.display = '';
+    if (fin.data.mediaType !== 'audio') throw new Error(f.name + ' is a video. Please choose audio files.');
+    return fin.data.url;
   } catch (e) {
     if (mid) api('/api/admin/learning/media/' + mid, 'DELETE');
-    document.getElementById('a-file').value = '';
-    aBar(null); aMsg(e.message || 'Upload failed.', 'err');
+    throw e;
+  }
+}
+async function onAudioFiles() {
+  const files = Array.prototype.slice.call(document.getElementById('a-file').files || []);
+  if (!files.length) return;
+  setError('a-error', '');
+  audioBusy = true;
+  const saveBtn = document.getElementById('a-save'); saveBtn.disabled = true;
+  document.getElementById('a-file').disabled = true;
+  const errors = []; let added = 0;
+  files.sort(function (x, y) { return x.name.localeCompare(y.name, undefined, { numeric: true }); });   // part1, part2, ... part10 in order
+  try {
+    for (let i = 0; i < files.length; i++) {
+      aBar(0);
+      try {
+        const url = await uploadAudioFile(files[i], files.length > 1 ? 'Uploading ' + (i + 1) + ' of ' + files.length + ':' : 'Uploading');
+        if (url === null) return;                      // session ended
+        abRows.push({ key: ++abKey, id: null, url: url, title: files[i].name.replace(/\.[^.]+$/, ''), sort: nextSort(), isNew: true, removed: false });
+        added++; drawAudioRows();
+      } catch (e) { errors.push(e.message || 'Upload failed.'); }
+    }
   } finally {
-    audioUploading = false;
+    audioBusy = false;
+    document.getElementById('a-file').value = '';
     document.getElementById('a-file').disabled = false;
     saveBtn.disabled = false;
   }
+  aBar(null);
+  if (errors.length) aMsg((added ? added + ' added. ' : '') + errors.join(' '), 'err');
+  else aMsg(added + (added === 1 ? ' file' : ' files') + ' uploaded. Check the sort order, then click Save.', 'ok');
 }
 async function saveAudio() {
-  if (audioUploading) { setError('a-error', 'Please wait until the upload finishes.'); return; }
+  if (audioBusy) { setError('a-error', 'Please wait until the upload finishes.'); return; }
   setError('a-error', '');
   const id = val('a-course');
   if (!id) { setError('a-error', 'Please choose a course.'); return; }
-  const url = val('a-url');
-  if (!url) { setError('a-error', 'Please upload an audio file or enter the audio link.'); return; }
-  const btn = document.getElementById('a-save'); btn.disabled = true;
-  const r = await api('/api/admin/learning/' + encodeURIComponent(id) + '/audiobook', 'PUT', { media_url: url, title: val('a-title') });
-  btn.disabled = false;
-  if (!r) return;
-  if (!r.ok) { setError('a-error', (r.data && r.data.error) || 'Could not link the audio book.'); return; }
-  audioUploadedId = null;          // now linked to the course
-  hide('m-audio'); flash(r.data.message || 'Audio book linked.', 'ok');
-  load();
-}
-async function removeAudio() {
-  const btn = document.getElementById('a-remove');
-  if (btn.dataset.armed !== '1') {
-    btn.dataset.armed = '1'; btn.textContent = 'Click again to remove';
-    setTimeout(function () { if (btn.isConnected && btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = 'Remove audio book'; } }, 4000);
-    return;
+  const live = abRows.filter(function (r) { return !r.removed; });
+  for (let i = 0; i < live.length; i++) {
+    const n = Number(live[i].sort);
+    if (String(live[i].sort).trim() === '' || !Number.isInteger(n) || n < 0 || n > 10000) { setError('a-error', 'Each sort order must be a whole number from 0 to 10000.'); return; }
   }
-  btn.disabled = true;
-  const r = await api('/api/admin/learning/' + encodeURIComponent(val('a-course')) + '/audiobook', 'DELETE');
-  if (!r) return;
-  if (!r.ok) { btn.disabled = false; setError('a-error', (r.data && r.data.error) || 'Could not remove the audio book.'); return; }
-  discardAudioUpload(); hide('m-audio'); flash('Audio book removed.', 'ok'); load();
+  const removed = abRows.filter(function (r) { return r.removed && r.id; });
+  const changed = live.filter(function (r) { return !r.isNew && (Number(r.sort) !== Number(r.origSort) || (r.title || '').trim() !== (r.origTitle || '')); });
+  const created = live.filter(function (r) { return r.isNew; });
+  if (!removed.length && !changed.length && !created.length) { setError('a-error', 'Nothing to save. Add an audio file or link, or change a sort order.'); return; }
+  audioBusy = true;
+  const btn = document.getElementById('a-save'); btn.disabled = true;
+  let failed = null;
+  try {
+    for (const r of removed) {
+      const x = await api('/api/admin/learning/audiobooks/' + encodeURIComponent(r.id), 'DELETE');
+      if (!x) return;
+      if (!x.ok && x.status !== 404) { failed = (x.data && x.data.error) || 'Could not remove an audio book.'; break; }
+      abRows = abRows.filter(function (q) { return q !== r; });
+    }
+    if (!failed) for (const r of changed) {
+      const x = await api('/api/admin/learning/audiobooks/' + encodeURIComponent(r.id), 'PUT', { title: (r.title || '').trim(), sort_order: Number(r.sort) });
+      if (!x) return;
+      if (!x.ok) { failed = (x.data && x.data.error) || 'Could not update an audio book.'; break; }
+      r.origSort = Number(r.sort); r.origTitle = (r.title || '').trim();
+    }
+    if (!failed) for (const r of created) {
+      const x = await api('/api/admin/learning/' + encodeURIComponent(id) + '/audiobooks', 'POST', { media_url: r.url, title: (r.title || '').trim(), sort_order: Number(r.sort) });
+      if (!x) return;
+      if (!x.ok) { failed = (x.data && x.data.error) || 'Could not link an audio book.'; break; }
+      r.id = x.data.id; r.isNew = false; r.origSort = Number(r.sort); r.origTitle = (r.title || '').trim();   // saved: a retry will not add it twice
+    }
+  } finally {
+    audioBusy = false; btn.disabled = false;
+  }
+  if (failed) { setError('a-error', failed + ' Anything saved before this stays saved; fix the problem and click Save again.'); drawAudioRows(); load(); return; }
+  abRows = [];                         // everything is saved: nothing left to discard
+  hide('m-audio'); flash('Audio books saved.', 'ok');
+  load();
 }
 
 /* ----- lessons ----- */
