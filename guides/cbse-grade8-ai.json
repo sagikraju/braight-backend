@@ -1,0 +1,905 @@
+{
+ "slug": "cbse-grade8-ai",
+ "title": "CBSE Grade 8 AI: Computational Thinking and Artificial Intelligence",
+ "subtitle": "A student-friendly companion to the CBSE Class 8 CT & AI curriculum: the six skills of computational thinking, how AI works, no-code tools, data and bias, ethics, projects and a study plan.",
+ "level": "Class 8",
+ "readMinutes": 25,
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "Welcome",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "From the 2026-27 school year, CBSE schools are rolling out a new course on **Computational Thinking (CT) and Artificial Intelligence (AI)** for Classes 3 to 8. In Class 8 you do the most hands-on version: you sharpen your problem-solving, learn how AI really works, try no-code AI tools and think hard about fairness and ethics."
+    },
+    {
+     "type": "p",
+     "text": "This brAIght course page walks you through the Class 8 course in plain language, with examples, self-check questions and a study plan. Use it next to your school books and your teacher's lessons, not instead of them."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Who it is for:** Class 8 students, and anyone in Classes 6 to 9 who wants a head start.",
+      "**What you will learn:** the six skills of computational thinking, what AI is (and is not), the AI project lifecycle, data and bias, AI ethics and how to plan a project.",
+      "**How long:** about 25 minutes to read. Then practise with the activities and questions."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "About this page",
+     "text": "This is brAIght's own study companion to the CBSE Class 8 CT & AI curriculum. It is not an official CBSE publication. The official handbooks are free on the CBSE Academic website (listed at the end), and your school's teacher decides what is taught and tested."
+    }
+   ]
+  },
+  {
+   "id": "at-a-glance",
+   "title": "Class 8 at a glance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Class 8 course is built from two parts, plus projects. Here is how the 100 hours of the year are planned, according to the CBSE Class 8 student handbook."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "Hours",
+      "What it covers"
+     ],
+     "rows": [
+      [
+       "Advanced computational thinking",
+       "40",
+       "Puzzles and problems that go with your Maths chapters: patterns, logic, number systems, shapes and reasoning."
+      ],
+      [
+       "Introductory AI",
+       "20",
+       "What AI is, the AI project lifecycle, applications, data and fairness, ethics and responsible AI."
+      ],
+      [
+       "Interdisciplinary projects",
+       "40",
+       "Two projects of 20 hours each, joining AI with other subjects and real problems."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "How you learn"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Activity-based:** you try things, not only read about them.",
+      "**Working together:** many tasks are done in groups.",
+      "**Asking questions:** your teacher guides you instead of simply giving answers.",
+      "**Thinking about ethics:** you ask who is helped, who might be harmed and who is responsible."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Big idea",
+     "text": "Computational thinking comes first, AI builds on it. If you can break a problem into steps and spot patterns, you are already thinking the way AI builders do."
+    }
+   ]
+  },
+  {
+   "id": "ct-skills",
+   "title": "The six skills of computational thinking",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Computational thinking (CT) is a way of solving problems so that a person or a computer can follow the solution. The handbook names six core components. You use all of them in Maths, Science and even in everyday life."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Skill",
+      "What it means",
+      "Everyday example"
+     ],
+     "rows": [
+      [
+       "Decomposition",
+       "Break a big problem into smaller, easier parts.",
+       "Planning a class trip: transport, food, budget, schedule."
+      ],
+      [
+       "Pattern recognition",
+       "Spot things that repeat or look alike.",
+       "Noticing that the bus is late every rainy Monday."
+      ],
+      [
+       "Abstraction",
+       "Keep what matters, ignore what does not.",
+       "A metro map shows stations and lines, not every building."
+      ],
+      [
+       "Algorithm design",
+       "Write clear step-by-step instructions.",
+       "A recipe, or the steps to solve a quadratic equation."
+      ],
+      [
+       "Data analysis",
+       "Collect facts and look for meaning in them.",
+       "Comparing your test scores over a term to see where to improve."
+      ],
+      [
+       "Troubleshooting",
+       "Find what is going wrong and fix it.",
+       "Working out why a calculator answer looks wrong."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Try this",
+     "text": "Pick one task from today, such as getting ready for school. Write it as five numbered steps (algorithm), then circle the step most likely to go wrong (troubleshooting)."
+    }
+   ]
+  },
+  {
+   "id": "ct-practice",
+   "title": "Computational thinking with your Maths book",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Class 8, Part 1 of the handbook follows the order of your Mathematics textbook. Each Maths chapter comes with puzzles that train your thinking. These are the seven chapters."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Chapter",
+      "What you practise"
+     ],
+     "rows": [
+      [
+       "A Square and a Cube",
+       "Perfect squares and cubes, digit patterns, grid and logic puzzles, sequences."
+      ],
+      [
+       "Power Play",
+       "Exponents, power patterns, combinations and team selection, grid logic."
+      ],
+      [
+       "A Story of Numbers",
+       "Place value in decimal, binary, ternary, Roman and other number systems; abacus; balance puzzles."
+      ],
+      [
+       "Quadrilaterals",
+       "Properties of trapezium, parallelogram, rectangle, rhombus and kite; counting shapes; tangram."
+      ],
+      [
+       "Number Play",
+       "Divisibility, multiples, cryptarithmetic, remainders, ordering clues."
+      ],
+      [
+       "We Distribute Yet Things Multiply",
+       "The distributive property, patterns in multiplication, scheduling and cost problems."
+      ],
+      [
+       "Proportional Reasoning",
+       "Ratios and proportions, mixtures, clock ratios and pricing problems."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "A worked example: solving a clue puzzle"
+    },
+    {
+     "type": "p",
+     "text": "Puzzle: *I am a two-digit number. I am a perfect square. The sum of my digits is 7.* Which number am I?"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Decompose.** List the two-digit perfect squares: 16, 25, 36, 49, 64, 81.",
+      "**Check the clue.** Digit sums: 1+6=7, 2+5=7, 3+6=9, 4+9=13, 6+4=10, 8+1=9.",
+      "**Result.** Both 16 and 25 fit, so the clues are not enough. Add a clue such as *I am even* and the answer is 16."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "What the puzzle teaches",
+     "text": "Good solvers list possibilities, test each against the clues and notice when the clues are not enough. That is troubleshooting and algorithmic thinking together."
+    }
+   ]
+  },
+  {
+   "id": "number-systems",
+   "title": "Number systems and binary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Computers store everything as **binary**, a number system that uses only 0 and 1. The chapter *A Story of Numbers* is the perfect place to see why."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Decimal",
+      "Binary",
+      "How to read it"
+     ],
+     "rows": [
+      [
+       "5",
+       "101",
+       "4 + 0 + 1"
+      ],
+      [
+       "9",
+       "1001",
+       "8 + 0 + 0 + 1"
+      ],
+      [
+       "13",
+       "1101",
+       "8 + 4 + 0 + 1"
+      ],
+      [
+       "20",
+       "10100",
+       "16 + 0 + 4 + 0 + 0"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Each place in a binary number is worth double the place on its right: 1, 2, 4, 8, 16 and so on. A 1 means *use this value*, a 0 means *skip it*."
+    },
+    {
+     "type": "p",
+     "text": "Optional: if you know a little Python, you can ask the computer to convert for you."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "for n in [5, 9, 13, 20]:\n    print(n, 'in binary is', bin(n)[2:])",
+     "run": false
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Write 12 in binary.",
+       "a": "8 + 4 = 12, so the 8 and 4 places are 1 and the 2 and 1 places are 0: **1100**."
+      },
+      {
+       "q": "What is 1010 in decimal?",
+       "a": "8 + 0 + 2 + 0 = **10**."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-is-ai",
+   "title": "What is AI?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Artificial Intelligence (AI) is when a computer system does things that normally need human intelligence. The handbook lists four abilities: **analysing data, recognising patterns, learning from experience and making predictions**."
+    },
+    {
+     "type": "h3",
+     "text": "AI or just automation?"
+    },
+    {
+     "type": "p",
+     "text": "Many machines follow fixed rules. That is **automation**. AI is different because it learns from data and improves."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Example",
+      "Automation or AI?",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Car wash that always does the same cycle",
+       "Automation",
+       "Same fixed steps every time."
+      ],
+      [
+       "Traffic light on a fixed timer",
+       "Automation",
+       "Changes on a schedule, learns nothing."
+      ],
+      [
+       "Traffic light that adjusts to the number of waiting cars",
+       "AI (learning from data)",
+       "Uses sensor data to predict and adapt."
+      ],
+      [
+       "Irrigation system that waters every day at 6 am",
+       "Automation",
+       "A timer decides."
+      ],
+      [
+       "Irrigation system that checks soil and weather data to decide",
+       "AI",
+       "Uses data to make a prediction."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "AI does not think like you",
+     "text": "AI finds patterns in examples. It does not understand the world the way a person does. That is why the examples it learns from matter so much, which we will see in the chapter on data and fairness."
+    }
+   ]
+  },
+  {
+   "id": "lifecycle",
+   "title": "The AI project lifecycle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Building an AI solution follows a cycle. The handbook describes six stages. The curriculum's learning outcomes use a shorter four-step version for your own projects: **define the problem, collect data, test AI tools, and reflect and improve**."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Stage",
+      "What happens",
+      "Question to ask"
+     ],
+     "rows": [
+      [
+       "1. Define the problem",
+       "Say clearly what you want AI to help with.",
+       "Who has this problem and what would a good answer look like?"
+      ],
+      [
+       "2. Collect and prepare data",
+       "Gather examples and clean, format and label them.",
+       "Is my data enough, correct and fair?"
+      ],
+      [
+       "3. Build and train a model",
+       "Let the tool learn patterns from the data.",
+       "Which tool or model fits this problem?"
+      ],
+      [
+       "4. Evaluate and refine",
+       "Test it on new examples and improve it.",
+       "How often is it right? Where does it fail?"
+      ],
+      [
+       "5. Deploy",
+       "Put it to use for real people.",
+       "Is it safe and easy to use?"
+      ],
+      [
+       "6. Monitor and maintain",
+       "Keep checking and updating it.",
+       "Is it still working as things change?"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Garbage in, garbage out",
+     "text": "If the data you give an AI is wrong, messy or one-sided, its answers will be too. Good projects spend most of their time on stages 1 and 2."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Why is the project a cycle and not a straight line?",
+       "a": "Testing often shows problems, so you go back to improve the data or the model, then test again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Data: the fuel of AI",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An AI model learns from data, so where the data comes from and how it is prepared matters a lot."
+    },
+    {
+     "type": "h3",
+     "text": "Where data comes from"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Sensors:** temperature, air quality, soil moisture.",
+      "**Surveys:** questions you ask people.",
+      "**Websites and apps:** public pages, forms and logs.",
+      "**Historical records:** past marks, sales, weather and attendance."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Preparing data"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Cleaning:** remove mistakes, duplicates and missing values.",
+      "**Formatting:** make all entries look the same, such as one date format.",
+      "**Labelling:** tag each example, such as *plastic*, *paper* or *organic*."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Measuring accuracy"
+    },
+    {
+     "type": "p",
+     "text": "Accuracy tells you how often the model is right. If it correctly labels 90 of 100 test photos, its accuracy is 90%. Always test on examples the model has not seen before."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Mini exercise",
+     "text": "A delivery app wants to predict how long an order will take. Which data would help: distance, traffic, weather, time of day, the customer's favourite colour? (The first four help. The last one does not, so leave it out. Choosing useful data is part of preparing it.)"
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "title": "AI around us: applications",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "AI is already used in many areas. In Class 8 you look closely at four."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Area",
+      "How AI helps",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Environment",
+       "Spot and tackle pollution and loss of nature.",
+       "Sorting waste, tracking air quality, finding endangered animals in photos."
+      ],
+      [
+       "Automation",
+       "Make machines respond to what is happening.",
+       "Smart traffic, farm irrigation, smart homes."
+      ],
+      [
+       "Healthcare",
+       "Support doctors and patients.",
+       "Reading medical images, predicting health risks, health assistants, remote monitoring."
+      ],
+      [
+       "Education",
+       "Help learning and feedback.",
+       "Automated marking, virtual classrooms."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Helpers, not replacements",
+     "text": "In every example the best results come when people check what the AI suggests. Keep that idea in mind for the ethics chapter."
+    }
+   ]
+  },
+  {
+   "id": "no-code",
+   "title": "Try it yourself with no-code AI tools",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You do not need to write code to train a simple AI. The handbook names two free tools: **Teachable Machine** and **Machine Learning for Kids**. You teach them with examples, then test them."
+    },
+    {
+     "type": "h3",
+     "text": "Activity 1: a waste sorter"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Choose three classes: **plastic**, **paper** and **organic**.",
+      "Collect about 20 to 30 example photos for each class, in different light and from different angles.",
+      "Train the model and watch the training finish.",
+      "Test it with new items. Note what it gets right and wrong.",
+      "Add more examples for the class it gets wrong, and train again."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Activity 2: voice commands"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Record several samples of three words: **Start**, **Stop** and **Help**.",
+      "Record some background noise too, so the model learns what is *not* a command.",
+      "Train, then test with a friend's voice. Is it still accurate?"
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Stay safe with photos and voices",
+     "text": "Use items and your own voice, and ask your teacher before using the tool at school. Do not upload photos or recordings of other people without their permission. Keep personal information out of anything you share."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "What you should notice",
+     "text": "The model only knows what you showed it. Better and more varied examples give better results. This links straight to the next chapter."
+    }
+   ]
+  },
+  {
+   "id": "fairness",
+   "title": "Data and fairness",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Because AI learns only from its training data, **unbalanced data leads to unbalanced results**. This is called **bias**. Here are the examples your handbook uses."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Example",
+      "What goes wrong",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Cricket bat or badminton racket photos",
+       "The model guesses *cricket bat* far too often.",
+       "It saw many more bat pictures than racket pictures."
+      ],
+      [
+       "Translating a gender-neutral Hindi sentence about a doctor",
+       "The tool wrote *He is a doctor*.",
+       "Its training data probably had more male doctors."
+      ],
+      [
+       "Face recognition",
+       "Some systems made more mistakes for women and darker-skinned people.",
+       "They were trained on faces that were not diverse enough."
+      ],
+      [
+       "Video recommendations",
+       "Popular languages get more views and more suggestions.",
+       "Creators in smaller regional languages become harder to find."
+      ],
+      [
+       "A hiring tool",
+       "It favoured résumés that looked like past (mostly male) hires.",
+       "It copied old patterns instead of judging fairly."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "How to make AI fairer"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Use diverse data** that covers different people, places and situations.",
+      "**Check for bias** before using the system.",
+      "**Keep a human in charge** of important decisions.",
+      "**Be open** about how the system decides."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Activity: cat and dog classifier"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Train a cat-and-dog image model on Teachable Machine. Note how many images you used for each, and how they look alike or different.",
+      "Test it on new pictures. Write down the confidence score and whether it was right.",
+      "Which class did it do better on, and why?",
+      "Improve the data with your group, train again and compare."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethics",
+   "title": "Ethics and responsible AI",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Responsible AI** means designing and using AI so that it is fair, safe, open and good for society. Ask this question about any AI system: *can it really be called a success if it is fast and accurate but harms some people?*"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Idea",
+      "What it means",
+      "What you can do"
+     ],
+     "rows": [
+      [
+       "Privacy",
+       "Your personal information stays safe and under your control.",
+       "Before sharing, ask: why is it needed, who can see it, how long is it kept, can I delete it? Never share OTPs, passwords, PINs or bank details."
+      ],
+      [
+       "Bias and fairness",
+       "AI should not treat groups of people unfairly.",
+       "Prefer diverse data, test before use, allow human review."
+      ],
+      [
+       "Misinformation",
+       "False or misleading content spreads fast and AI can make convincing fakes.",
+       "Check the source, confirm on trusted sites, read beyond the headline, think before you forward."
+      ],
+      [
+       "Accountability",
+       "People stay responsible for what AI does.",
+       "Treat AI as an assistant to human judgement, never the final decider."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Case: AI in a hospital",
+     "text": "An AI system flags a patient as *high risk*. A doctor must still review that result before deciding what to do. AI assists, the human is responsible."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Use your brAIght tools",
+     "text": "Open **My Tools** in your account. **Safe passwords** helps you build strong passwords and **Safe AI checker** tells you whether something is safe to send to an AI chatbot."
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Your two projects",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Class 8 has **two interdisciplinary projects**, 20 hours each. You follow the AI project lifecycle and connect AI with another subject. Your teacher will set the exact projects, so use this section as a planning guide."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Step",
+      "What you do",
+      "What to write down"
+     ],
+     "rows": [
+      [
+       "Define",
+       "Pick a real problem near you.",
+       "One sentence: who has the problem, and what would help?"
+      ],
+      [
+       "Collect",
+       "Gather data or examples in a fair way.",
+       "How many samples, from where, how varied."
+      ],
+      [
+       "Test",
+       "Use a no-code AI tool on your data.",
+       "Accuracy, confidence scores, mistakes."
+      ],
+      [
+       "Reflect",
+       "Look for bias and think about ethics.",
+       "What would you change? Who could be harmed?"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "An example idea (ours, not from the handbook)"
+    },
+    {
+     "type": "p",
+     "text": "Spot the difference between healthy and unhealthy plant leaves. Collect 30 to 50 photos in different light, train a no-code classifier, test it, and note that photos taken in only one kind of light make the model biased. Finish with a 5-minute talk about improvements and risks."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Presenting well",
+     "text": "Show your data, your results and your honest mistakes. A project that explains what went wrong teaches more than one that only shows what worked."
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "How you are assessed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The CBSE curriculum favours understanding over memorising. It uses a mix of methods across the year."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Written tests:** one part of the picture.",
+      "**Practical work:** using no-code tools.",
+      "**Thematic projects:** working through the lifecycle from start to finish.",
+      "**Reflective journals:** writing about what you did and learned.",
+      "**Group discussions:** talking through ethical questions.",
+      "**Teacher observation:** your teacher notes how you work with others, think critically and reason about ethics."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Keep a journal",
+     "text": "After each activity, write three lines: what you did, what surprised you and what you would do differently. It will make project reports much easier."
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "title": "A 10-week study plan",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Week",
+      "Focus",
+      "Goal"
+     ],
+     "rows": [
+      [
+       "1",
+       "Six skills of computational thinking",
+       "Solve three puzzles and name the skills you used."
+      ],
+      [
+       "2",
+       "Maths-linked puzzles (squares, powers)",
+       "Finish two puzzles from each chapter."
+      ],
+      [
+       "3",
+       "Number systems and binary",
+       "Convert five numbers to binary by hand."
+      ],
+      [
+       "4",
+       "What is AI, and AI vs automation",
+       "List five AI and five automation examples from daily life."
+      ],
+      [
+       "5",
+       "AI project lifecycle and data",
+       "Plan a small project on paper."
+      ],
+      [
+       "6",
+       "Applications of AI",
+       "Write a short note on one application you like."
+      ],
+      [
+       "7",
+       "No-code tools: waste sorter",
+       "Train and test a model, and record the accuracy."
+      ],
+      [
+       "8",
+       "Data and fairness",
+       "Run the cat-and-dog activity and compare two datasets."
+      ],
+      [
+       "9",
+       "Ethics and responsible AI",
+       "Write answers to the four ethics cases."
+      ],
+      [
+       "10",
+       "Project and review",
+       "Present a mini project and a reflection."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Questions students ask",
+   "blocks": [
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Do I need to know coding?",
+       "a": "No. The Class 8 course uses no-code tools. Coding comes later, if you choose it."
+      },
+      {
+       "q": "Is AI going to replace people?",
+       "a": "AI changes jobs, but people are still needed to guide it, check it and decide. That is why ethics and judgement are part of the course."
+      },
+      {
+       "q": "Can I trust what an AI chatbot tells me?",
+       "a": "Not blindly. AI can sound sure and still be wrong. Check important facts with a reliable source and your teacher."
+      },
+      {
+       "q": "Is it okay to use AI for homework?",
+       "a": "Use it to understand and to practise, then do the final work yourself. Follow your school's rules."
+      },
+      {
+       "q": "Is this the official CBSE course?",
+       "a": "No. It is a brAIght companion that follows the topics of the official Class 8 handbook. Read the handbook itself on the CBSE Academic website for the official text."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "next-steps",
+   "title": "Check yourself and what next",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer these without looking, then check the answers."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Name the six skills of computational thinking.",
+       "a": "Decomposition, pattern recognition, abstraction, algorithm design, data analysis and troubleshooting."
+      },
+      {
+       "q": "What is the difference between automation and AI?",
+       "a": "Automation follows fixed rules. AI learns from data to recognise patterns and make predictions."
+      },
+      {
+       "q": "What does *garbage in, garbage out* mean?",
+       "a": "If the data is poor or unfair, the AI's results will be too."
+      },
+      {
+       "q": "Give two ways to make an AI fairer.",
+       "a": "Use diverse data, check for bias, keep humans in charge of key decisions, and be open about how it decides."
+      },
+      {
+       "q": "Name two things you should never share with an app.",
+       "a": "Any two of: OTPs, passwords, PINs, bank details."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Keep going",
+     "text": "Do one small activity a week. Then try the brAIght Gen AI for Starters and Python for Starters courses when you are ready for the next step."
+    },
+    {
+     "type": "h3",
+     "text": "Where to read the official material"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "CBSE Academic, CT & AI page: cbseacademic.nic.in/ct-ai.html (student and teacher handbooks for Classes 3 to 8)",
+      "Class 8 student handbook: cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri8SH_2026-27.pdf",
+      "CBSE curriculum framework for Classes 3 to 8: cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf",
+      "Ministry of Education launch note (1 April 2026): pib.gov.in, release ID 2247963"
+     ]
+    }
+   ]
+  }
+ ]
+}
