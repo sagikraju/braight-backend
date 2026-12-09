@@ -2707,18 +2707,36 @@ def admin_audiobook_add(item_id):
 @app.route("/api/admin/learning/audiobooks/<int:book_id>", methods=["PUT"])
 @require_admin
 def admin_audiobook_update(book_id):
-    """Change an audio book's title and sort order."""
+    """Edit an audio book: its title and sort order, and optionally replace its file or link (media_url)."""
     data = request.get_json(silent=True) or {}
     try:
         title = _text(data, "title", 200, label="Title")
         sort_order = _audiobook_sort(data)
+        url = _media_url(data, "audio") if data.get("media_url") not in (None, "") else None
     except InputError as exc:
         return _bad_request(exc)
     try:
         with get_connection() as conn, conn.cursor() as cur:
-            cur.execute("UPDATE course_audiobook_files SET title = %s, sort_order = %s WHERE id = %s", (title, sort_order, book_id))
-            if cur.rowcount == 0:
+            cur.execute("SELECT media_url FROM course_audiobook_files WHERE id = %s FOR UPDATE", (book_id,))
+            row = cur.fetchone()
+            if row is None:
                 return jsonify({"error": "Audio book not found."}), 404
+            old_url = row[0]
+            if url is not None and url != old_url:
+                bad = _check_upload(cur, url, "audio")
+                if bad:
+                    if "lesson Type" in bad:
+                        bad = "That file is a video. Please upload an audio file (.mp3, .m4a, .ogg or .wav)."
+                    return jsonify({"error": bad}), 400
+                if url.startswith("upload:"):
+                    cur.execute("SELECT 1 FROM course_audiobook_files WHERE media_url = %s", (url,))
+                    if cur.fetchone() is not None:
+                        return jsonify({"error": "That uploaded file is already linked to a course."}), 400
+                cur.execute("UPDATE course_audiobook_files SET media_url = %s, title = %s, sort_order = %s WHERE id = %s",
+                            (url, title, sort_order, book_id))
+                _drop_upload(cur, old_url)              # the replaced file is no longer needed
+            else:
+                cur.execute("UPDATE course_audiobook_files SET title = %s, sort_order = %s WHERE id = %s", (title, sort_order, book_id))
         return jsonify({"message": "Audio book updated."}), 200
     except Exception:
         logger.exception("admin_audiobook_update failed")
