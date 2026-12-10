@@ -1,0 +1,1335 @@
+{
+ "slug": "cbse-grade7-ai",
+ "title": "CBSE Grade 7 AI: Computational Thinking and Artificial Intelligence",
+ "subtitle": "A student-friendly companion to the CBSE Class 7 CT & AI curriculum: computational thinking puzzles, binary, the three AI domains, AI in industries, data and charts, bias and ethics, projects and a study plan.",
+ "level": "Class 7",
+ "readMinutes": 30,
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "Welcome",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "From the 2026-27 school year, CBSE schools are rolling out a new course on **Computational Thinking (CT) and Artificial Intelligence (AI)** for Classes 3 to 8. In Class 7 you build strong problem-solving habits alongside your Maths lessons, and you meet AI for the first time: what it is, where it is used, how to read data and how to use it fairly."
+    },
+    {
+     "type": "p",
+     "text": "This brAIght course page walks you through the Class 7 course in plain language, with examples, self-check questions and a study plan. Use it next to your school books and your teacher's lessons, not instead of them."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Who it is for:** Class 7 students, and anyone in Classes 6 to 8 who wants a head start.",
+      "**What you will learn:** the six skills of computational thinking, how to solve puzzle-style problems, the three big AI domains, how AI is used in industries, how to read charts, and how to spot bias.",
+      "**How long:** about 30 minutes to read. Then practise with the activities and questions."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "About this page",
+     "text": "This is brAIght's own study companion to the CBSE Class 7 CT & AI curriculum. It is not an official CBSE publication. The official handbook is free on the CBSE Academic website (linked at the end), and your teacher decides what is taught and tested."
+    }
+   ]
+  },
+  {
+   "id": "at-a-glance",
+   "title": "Class 7 at a glance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Class 7 handbook plans 100 hours across the year. The book itself has two parts: **Part 1 Computational Thinking** (eight chapters that follow your Maths textbook) and **Part 2 Artificial Intelligence** (four chapters)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "Hours",
+      "What it covers"
+     ],
+     "rows": [
+      [
+       "Advanced computational thinking",
+       "40",
+       "Puzzles and problems linked to your Maths chapters: place value, expressions, binary, lines and angles, triangles, fractions."
+      ],
+      [
+       "Introductory AI",
+       "20",
+       "AI domains and applications, AI in industries, data visualisation and analysis, ethics and bias."
+      ],
+      [
+       "Interdisciplinary projects",
+       "40",
+       "Two projects of 20 hours each, joining CT and AI with other subjects and real problems."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "The four AI chapters"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Chapter",
+      "You learn about",
+      "Ethical awareness theme"
+     ],
+     "rows": [
+      [
+       "1. AI Domains and Applications",
+       "Data Science, Computer Vision, Natural Language Processing; classification, regression, clustering; datasets",
+       "Understanding responsible AI use"
+      ],
+      [
+       "2. AI in Industries",
+       "AI in healthcare, education, transport and communication; the benefits of AI",
+       "Benefits and responsible application of AI"
+      ],
+      [
+       "3. Data Visualisation and Analysis",
+       "Collecting and organising data, charts, reading and interpreting data",
+       "Accurate and honest data representation"
+      ],
+      [
+       "4. Ethics and AI Bias Awareness",
+       "AI ethics, kinds of bias, digital citizenship",
+       "Fair and responsible use of AI"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Big idea",
+     "text": "Computational thinking comes first, AI builds on it. If you can break a problem into steps and spot patterns, you are already thinking the way AI builders do."
+    }
+   ]
+  },
+  {
+   "id": "ct-skills",
+   "title": "The six skills of computational thinking",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Computational thinking (CT) is a way of solving problems so that a person or a computer can follow the solution. The handbook names six components. You already use them in Maths, Science and everyday life."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Skill",
+      "What it means",
+      "Everyday example"
+     ],
+     "rows": [
+      [
+       "Decomposition",
+       "Break a big problem into smaller, easier parts.",
+       "Planning a birthday party: guest list, food, games, budget."
+      ],
+      [
+       "Pattern recognition",
+       "Spot things that repeat or look alike.",
+       "Noticing the school bus is late every rainy Monday."
+      ],
+      [
+       "Abstraction",
+       "Keep what matters, ignore what does not.",
+       "A metro map shows stations and lines, not every building."
+      ],
+      [
+       "Algorithm design",
+       "Write clear step-by-step instructions.",
+       "A recipe, or the steps to find the HCF of two numbers."
+      ],
+      [
+       "Data analysis",
+       "Collect facts and look for meaning in them.",
+       "Comparing your marks across the term to see where to improve."
+      ],
+      [
+       "Troubleshooting",
+       "Find what is going wrong and fix it.",
+       "Working out why your answer does not match the book."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Try this",
+     "text": "Pick one task from today, such as packing your school bag. Write it as five numbered steps (algorithm), then circle the step most likely to go wrong (troubleshooting)."
+    }
+   ]
+  },
+  {
+   "id": "ct-practice",
+   "title": "Computational thinking with your Maths book",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Part 1 of the handbook follows the order of your Mathematics textbook. Each chapter has *thinking questions* that go a little beyond the textbook, so you practise reasoning, not just calculating. Your teacher will guide you with hints instead of giving answers straight away."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Chapter",
+      "What you practise"
+     ],
+     "rows": [
+      [
+       "Large Numbers Around Us",
+       "Place value, digit rules, number properties, working out numbers from clues."
+      ],
+      [
+       "Arithmetic Expressions",
+       "Order of operations, changing an expression to get a target, placing operators."
+      ],
+      [
+       "A Peek Beyond the Point",
+       "Decimal place shifts, binary place value, punched cards as a model of how computers store data."
+      ],
+      [
+       "Expressions using Letter-Numbers",
+       "Letters standing for digits, turning clues into equations, number pyramids."
+      ],
+      [
+       "Parallel and Intersecting Lines",
+       "Counting shapes in a grid, parallel edges, angles where lines cross."
+      ],
+      [
+       "Number Play",
+       "Binary logic with ON/OFF lights, filtering possibilities with clues, digit puzzles, number patterns."
+      ],
+      [
+       "A Tale of Three Intersecting Lines",
+       "Types of triangles, perimeter limits, paper folding, similar shapes."
+      ],
+      [
+       "Working with Fractions",
+       "Fractions of a quantity, fraction patterns, area and shaded-region reasoning."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "How to use the thinking questions",
+     "text": "Try each problem on your own first. Then compare your method with a friend's. Two different routes to the same answer is a great sign that you understand it."
+    }
+   ]
+  },
+  {
+   "id": "ct-examples",
+   "title": "Worked puzzles to try",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "These four puzzles use the same kinds of thinking as the handbook chapters. They are our own examples, with the steps shown."
+    },
+    {
+     "type": "h3",
+     "text": "1. Triangle clues (Tale of Three Intersecting Lines)"
+    },
+    {
+     "type": "p",
+     "text": "An isosceles triangle has a perimeter of 23 cm. All sides are whole numbers and the two equal sides are multiples of 3. What could its sides be?"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Call the equal sides *a* and the third side *b*. Then 2a + b = 23.",
+      "Try the multiples of 3 for *a*: 3, 6, 9, 12.",
+      "a = 3 gives b = 17. But 3 + 3 is less than 17, so no triangle can form.",
+      "a = 6 gives b = 11. 6 + 6 = 12 is more than 11, so it works. a = 9 gives b = 5, which also works.",
+      "a = 12 gives a negative side, so stop.",
+      "**Answer:** (6, 6, 11) or (9, 9, 5). The rule used: the two shorter sides must add up to more than the longest side."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "2. Working backwards (Working with Fractions)"
+    },
+    {
+     "type": "p",
+     "text": "Samuel keeps 1/3 of his chocolates. He gives 1/4 of the rest to his sister and the last 12 to his brother. How many did he start with?"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "After keeping 1/3, he has 2/3 left.",
+      "His sister gets 1/4 of that: 1/4 of 2/3 = 1/6 of the total.",
+      "What remains for his brother: 2/3 − 1/6 = 1/2 of the total.",
+      "So 1/2 of the total is 12, and the total is **24**.",
+      "Check: keeps 8, rest is 16, sister gets 4, brother gets 12. ✓"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "3. Angles that do not match (Parallel and Intersecting Lines)"
+    },
+    {
+     "type": "p",
+     "text": "A drawing program should draw two crossing lines with a 40° angle. By mistake it draws 70°. What are the two neighbouring angles in each case?"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Two lines that cross make neighbouring angles that add up to 180°.",
+      "Expected: 180° − 40° = **140°**.",
+      "Drawn: 180° − 70° = **110°**.",
+      "Troubleshooting lesson: the mistake is 30° and it shows up in both pairs of angles."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "4. Spot the pattern (Number Play)"
+    },
+    {
+     "type": "p",
+     "text": "What is the next rectangle in this series? 2×3, 3×5, 5×8, 8×13, 13×21"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Look at the first numbers: 2, 3, 5, 8, 13. Each is the sum of the two before it.",
+      "The second numbers (3, 5, 8, 13, 21) follow the same rule.",
+      "Next first number: 21. Next second number: 13 + 21 = 34.",
+      "**Answer:** 21×34, which has an area of **714** square units."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "binary",
+   "title": "Binary: how computers store information",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Computers store everything as **binary**, a number system with only two digits, 0 and 1. The chapter *A Peek Beyond the Point* and the punched-card puzzles in *Number Play* show why: a hole is 1, no hole is 0, just like a light that is ON or OFF."
+    },
+    {
+     "type": "p",
+     "text": "Each place in a binary number is worth double the place on its right: 1, 2, 4, 8, 16 and so on. A 1 means *use this value* and a 0 means *skip it*."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Decimal",
+      "Binary",
+      "How to read it"
+     ],
+     "rows": [
+      [
+       "5",
+       "101",
+       "4 + 0 + 1"
+      ],
+      [
+       "9",
+       "1001",
+       "8 + 0 + 0 + 1"
+      ],
+      [
+       "14",
+       "1110",
+       "8 + 4 + 2 + 0"
+      ],
+      [
+       "21",
+       "10101",
+       "16 + 0 + 4 + 0 + 1"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "ON/OFF light puzzle"
+    },
+    {
+     "type": "p",
+     "text": "Five lights can each be ON or OFF, which gives 2×2×2×2×2 = **32** possible patterns. If a clue says *Red is ON* and another says *Blue is OFF*, half the patterns disappear each time. A few clues are enough to find the one pattern left. That is *filtering possibilities*, the same idea computers use when searching."
+    },
+    {
+     "type": "p",
+     "text": "Optional: if you know a little Python, you can ask the computer to convert for you."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "for n in [5, 9, 14, 21]:\n    print(n, 'in binary is', bin(n)[2:])",
+     "run": false
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Write 6 in binary.",
+       "a": "4 + 2 = 6, so the 4 and 2 places are 1 and the 1 place is 0: **110**."
+      },
+      {
+       "q": "What is 10101 in decimal?",
+       "a": "16 + 0 + 4 + 0 + 1 = **21**."
+      },
+      {
+       "q": "How many different patterns can 3 lights make?",
+       "a": "2 × 2 × 2 = **8**."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-is-ai",
+   "title": "What is AI?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Artificial Intelligence (AI) means machines doing tasks that normally need human intelligence, such as recognising a face, understanding speech or choosing the best route. AI systems **learn from data** and can improve with experience."
+    },
+    {
+     "type": "h3",
+     "text": "AI or just automation?"
+    },
+    {
+     "type": "p",
+     "text": "Many machines follow fixed instructions. That is **automation**, and it is not necessarily AI. AI is different because it learns from data and adapts."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Example",
+      "Automation or AI?",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Washing machine that runs the same cycle",
+       "Automation",
+       "Same fixed steps every time."
+      ],
+      [
+       "Traffic light on a fixed timer",
+       "Automation",
+       "Changes on a schedule, learns nothing."
+      ],
+      [
+       "Traffic light that adjusts to the number of waiting cars",
+       "AI",
+       "Uses sensor data to predict and adapt."
+      ],
+      [
+       "Phone alarm that rings at 6:30",
+       "Automation",
+       "A timer decides."
+      ],
+      [
+       "Music app that suggests songs you may like",
+       "AI",
+       "Learns from what people listen to."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "AI does not think like you",
+     "text": "AI finds patterns in examples. It does not understand the world the way a person does. That is why the examples it learns from matter so much, as you will see in the chapters on data and bias."
+    }
+   ]
+  },
+  {
+   "id": "domains",
+   "title": "The three AI domains",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The handbook groups much of AI into three domains. A helpful way to remember them is by the part of the body they are like."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Domain",
+      "Like the…",
+      "What it works on",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Data Science",
+       "Brain",
+       "Numbers and records: finding patterns and making predictions.",
+       "Fraud detection, predicting sales, forecasting weather."
+      ],
+      [
+       "Computer Vision",
+       "Eyes",
+       "Images and video: seeing and understanding what is in them.",
+       "Medical image analysis, self-driving cars, face unlock."
+      ],
+      [
+       "Natural Language Processing (NLP)",
+       "Ears and mouth",
+       "Human language, written or spoken.",
+       "Chatbots, translation, spam filters, sentiment analysis."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "How Computer Vision works"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Image acquisition:** a camera or scanner captures the picture.",
+      "**Pre-processing:** clean it up, such as fixing size and brightness.",
+      "**Feature extraction:** find edges, shapes and colours.",
+      "**Object categorisation:** decide what kind of thing it is.",
+      "**Object identification:** name the specific object.",
+      "**Object tracking:** follow it from frame to frame in a video."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "How NLP works"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Tokenisation:** split text into words or small pieces.",
+      "**Stemming:** reduce words to their root, so *playing* and *played* both become *play*.",
+      "**Syntax analysis:** check how the words fit together as a sentence.",
+      "**Semantics:** work out the meaning. The word *bat* could be a cricket bat or an animal, so the meaning depends on the sentence.",
+      "**Deep learning:** learn from huge amounts of text."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Try this",
+     "text": "Name the domain: (a) reading an MRI scan, (b) summarising a news article, (c) recommending a product from past purchases. (Answers: Computer Vision, NLP, Data Science.)"
+    }
+   ]
+  },
+  {
+   "id": "techniques",
+   "title": "How AI makes predictions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Data Science uses three main techniques. Knowing which one fits a problem is a real AI skill."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Technique",
+      "What it does",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Classification",
+       "Sorts data into categories that are decided in advance.",
+       "Is this email *spam* or *not spam*? Is this photo a cat or a dog?"
+      ],
+      [
+       "Regression",
+       "Predicts a number.",
+       "The price of a house, or the marks a student may score."
+      ],
+      [
+       "Clustering",
+       "Groups similar items when no categories are given.",
+       "Grouping similar photos, or similar kinds of weather days."
+      ]
+     ]
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "An app predicts tomorrow's temperature in degrees. Which technique?",
+       "a": "**Regression**, because the answer is a number."
+      },
+      {
+       "q": "A shop wants to group customers who buy similar things, without naming the groups first. Which technique?",
+       "a": "**Clustering**."
+      },
+      {
+       "q": "A model labels each fruit photo as apple, banana or orange. Which technique?",
+       "a": "**Classification**."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "datasets",
+   "title": "Data and datasets",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An AI model learns from a **dataset**, a collection of data. The kind of data decides what the AI can do."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Type of data",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Numerical",
+       "Heights, marks, temperatures."
+      ],
+      [
+       "Text",
+       "Messages, reviews, books."
+      ],
+      [
+       "Multimedia",
+       "Photos, audio, video."
+      ],
+      [
+       "Time-series",
+       "Readings over time, such as daily rainfall."
+      ],
+      [
+       "Spatial",
+       "Locations and maps, such as GPS tracks."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Data can also be **structured** (neat rows and columns, like a timetable), **unstructured** (photos, audio, emails, social posts) or a **hybrid** of both."
+    },
+    {
+     "type": "h3",
+     "text": "Splitting data: study, practise, test"
+    },
+    {
+     "type": "p",
+     "text": "To check that a model really learned, we split the data into three parts. The handbook compares this to preparing for an exam."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Set",
+      "Job",
+      "Like…",
+      "Out of 100 animal images"
+     ],
+     "rows": [
+      [
+       "Training",
+       "The model learns from these.",
+       "Studying the chapter",
+       "60 images"
+      ],
+      [
+       "Validation",
+       "Used to tune and improve the model.",
+       "Taking practice tests",
+       "20 images"
+      ],
+      [
+       "Test",
+       "A final check on images it has never seen.",
+       "The real exam",
+       "20 images"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Never test on the training images",
+     "text": "If a model is tested on the same pictures it studied, it can look perfect and still fail on new ones, like a student who only memorised last year's paper."
+    },
+    {
+     "type": "h3",
+     "text": "Data Science in three steps"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Collect and prepare** the data.",
+      "**Train** the model.",
+      "**Keep improving** with feedback, so mistakes teach the system."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industries",
+   "title": "AI in industries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "AI helps businesses and services work faster and more efficiently. The handbook stresses one idea throughout: **AI assists people, it does not replace them.**"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Field",
+      "How AI helps",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Healthcare",
+       "Analyses X-rays and MRI scans, powers fitness bands that track heart rate and sleep, and assists in robotic surgery.",
+       "AI can help steady a surgeon's hands in a delicate heart operation."
+      ],
+      [
+       "Education",
+       "Learning apps with videos, quizzes and instant feedback. Helps teachers track progress and give each student extra help or challenge.",
+       "A reminder system that helped a student attend online classes regularly."
+      ],
+      [
+       "Transport",
+       "Controls traffic lights, reroutes navigation apps around accidents, supports self-driving cars and keeps buses and trains on schedule.",
+       "Using weather and traffic data to ease monsoon congestion in Mumbai."
+      ],
+      [
+       "Communication",
+       "Filters spam, powers voice assistants, translates languages, recommends videos and reduces noise on calls.",
+       "AI translating distress calls and flagging urgent ones for a rescue ship."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Match the application to the field"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "MRI scan analysis → **healthcare**",
+      "Adaptive traffic light → **transport**",
+      "Quiz app that gives instant feedback → **education**",
+      "Voice assistant → **communication**"
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Helpers, not replacements",
+     "text": "In every example the best results come when people check what the AI suggests. Keep that idea in mind for the ethics chapter."
+    }
+   ]
+  },
+  {
+   "id": "benefits",
+   "title": "Benefits of AI, and the responsible side",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Benefit",
+      "How it shows up"
+     ],
+     "rows": [
+      [
+       "Saves time",
+       "Routine jobs are done automatically."
+      ],
+      [
+       "Reduces costs",
+       "Predicting when a machine needs repair, or when stock will run out."
+      ],
+      [
+       "Improves quality",
+       "AI can inspect tiny parts, such as watch gears, more closely than people can."
+      ],
+      [
+       "Supports decisions",
+       "Finds patterns in large amounts of data for people to use."
+      ],
+      [
+       "Improves safety and service",
+       "Warns of danger and helps customers faster."
+      ],
+      [
+       "Sparks ideas",
+       "One example is a ship design inspired by the shape of bird wings."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Benefits come with responsibility. Before using AI for something, ask: **who is helped, who could be harmed, and who checks the result?** You will practise these questions in the ethics chapter."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Think about it",
+     "text": "Name one job in your neighbourhood that AI might make easier. What part of the job should still be done or checked by a person?"
+    }
+   ]
+  },
+  {
+   "id": "dataviz",
+   "title": "Data visualisation: making data easy to read",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Data is everywhere, but it only becomes useful when it is **organised, understood and presented clearly**. Imagine a cricket captain with a long list of match scores. By sorting the data to find the top wicket-takers and charting runs per over, the captain can plan the next match."
+    },
+    {
+     "type": "h3",
+     "text": "Where data comes from"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Observation:** watching and noting, such as counting vehicles.",
+      "**Surveys and questionnaires:** asking people.",
+      "**Measurement:** using tools, such as a ruler or thermometer.",
+      "**Digital collection:** step counters, smartwatches, website statistics."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Where data is stored"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Databases:** tables with records and fields.",
+      "**Text files:** plain text, CSV (values separated by commas) and tab-separated files.",
+      "**Spreadsheets:** rows and columns you can sort and chart.",
+      "**Web and markup files:** HTML and XML.",
+      "**Media files:** images, audio and video."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Organise before you chart"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Remove errors and duplicates.",
+      "Fill in or flag missing values.",
+      "Sort the data, for example highest to lowest.",
+      "Group related items together."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Choosing the right chart"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Chart",
+      "Best for",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Bar chart",
+       "Comparing amounts across categories.",
+       "Your marks in each subject."
+      ],
+      [
+       "Line graph",
+       "Showing change over time.",
+       "Daily temperature, plant height each week, monthly sales."
+      ],
+      [
+       "Pie chart",
+       "Showing parts of a whole.",
+       "The share of students who chose each sport."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Mini exercise",
+     "text": "Which chart would you use to show how your reading speed changed over six months? (A line graph, because it is change over time.)"
+    }
+   ]
+  },
+  {
+   "id": "read-charts",
+   "title": "Reading data honestly",
+   "blocks": [
+    {
+     "type": "h3",
+     "text": "How to read a chart"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Read the **title** to know what it is about.",
+      "Check the **axis labels and units**.",
+      "Look at the **values**, the highest and lowest.",
+      "Check the **colours or legend**.",
+      "Look for a **pattern**, such as marks rising each month, then draw a conclusion that the data really supports."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Precision and accuracy are not the same"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Precision:** how exact and repeatable a measurement is.",
+      "**Accuracy:** how close it is to the true value."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Example: a weighing scale that always shows 50.123 kg for someone whose true weight is 48 kg is very *precise* (it gives the same exact number every time) but not *accurate* (it is 2 kg off). Good data is both."
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Honest data representation",
+     "text": "Charts can mislead, for example if an axis does not start where it should or if only the favourable data is shown. The ethical theme of this chapter is to present data accurately and honestly, so show all the relevant data and label it clearly."
+    },
+    {
+     "type": "h3",
+     "text": "Skills of a good data analyst"
+    },
+    {
+     "type": "p",
+     "text": "Observing, organising, spotting patterns, asking questions and drawing logical conclusions."
+    },
+    {
+     "type": "h3",
+     "text": "Activities to try"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Track your study time for a week and chart it.",
+      "Record the weather for ten days.",
+      "Survey 20 classmates about a favourite sport and make a pie chart.",
+      "Analyse the scores of a sports season."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "title": "Ethics and AI bias",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**AI ethics** is about designing and using AI responsibly. Four ideas guide it: **objectivity, transparency, responsibility and preventing harm.**"
+    },
+    {
+     "type": "p",
+     "text": "**Bias** is an unfair preference for, or against, a person or group. Machines do not start out biased. Bias usually comes from the **training data**, the **design of the system** or **human decisions**."
+    },
+    {
+     "type": "h3",
+     "text": "Kinds of bias"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Kind",
+      "What it means",
+      "Simple example"
+     ],
+     "rows": [
+      [
+       "Data bias",
+       "Some groups are missing or under-represented in the data.",
+       "A face-recognition system trained mostly on one kind of face."
+      ],
+      [
+       "Historical bias",
+       "Unfair decisions from the past are learned and repeated.",
+       "A hiring tool copying past hiring patterns."
+      ],
+      [
+       "Measurement bias",
+       "The wrong yardstick is used.",
+       "Judging a student's work by hours spent rather than quality."
+      ],
+      [
+       "Algorithmic bias",
+       "The design or weighting of the model favours one group, even with balanced data.",
+       "A scoring rule that gives extra weight to something unrelated to ability."
+      ],
+      [
+       "Human bias",
+       "The builders' own assumptions shape the data or design.",
+       "A basketball coach who picks only tall students without checking their skills."
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Three real case studies (from the handbook)"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Case",
+      "What happened",
+      "Lesson"
+     ],
+     "rows": [
+      [
+       "Hiring algorithm",
+       "A company's résumé-screening AI learned from mostly male applicants and rated women's résumés lower. The company stopped using it.",
+       "Past patterns can be unfair. Learning from them repeats the unfairness."
+      ],
+      [
+       "Facial recognition",
+       "One study found error rates below 1% for light-skinned men but 30 to 35% for darker-skinned women, because the training data was unbalanced.",
+       "Test an AI on every group it will serve."
+      ],
+      [
+       "Healthcare risk prediction",
+       "A system used past spending as a stand-in for how sick someone was. People who spent less because of cost or poor access were rated lower risk, even when equally ill.",
+       "A badly chosen measure can hide real need."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Machines copy us",
+     "text": "Bias in AI is usually a reflection of bias in data and decisions made by people. That is good news: people can find it and fix it."
+    }
+   ]
+  },
+  {
+   "id": "responsible",
+   "title": "Using AI responsibly",
+   "blocks": [
+    {
+     "type": "h3",
+     "text": "Good practice"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Human in the loop:** keep a person making the final decision in high-risk areas such as healthcare, law and finance.",
+      "**Explainable decisions:** people should be able to understand why the AI decided something.",
+      "**Diverse, balanced data:** include different people, places and situations.",
+      "**Careful with sensitive traits:** do not use things like gender, religion or family income unfairly.",
+      "**Keep testing:** monitor a system continuously, not just once."
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Why the law matters"
+    },
+    {
+     "type": "p",
+     "text": "Countries have rules to protect people's data. The handbook mentions India's **Digital Personal Data Protection Act, 2023** (people can ask to see, correct and delete their data, and consent is needed) and the **Information Technology Act, 2000**, along with some laws from other countries. You do not need to memorise them. The idea to remember is that **your personal data belongs to you**, and organisations must handle it carefully."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Use your brAIght tools",
+     "text": "Open **My Tools** in your account. **Safe passwords** helps you build strong passwords and **Safe AI checker** tells you whether something is safe to send to an AI chatbot."
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Never share these with any app or chatbot",
+     "text": "OTPs, passwords, PINs and bank details. Also avoid sharing your home address, school name together with your full name, and photos of other people without their permission."
+    }
+   ]
+  },
+  {
+   "id": "citizen",
+   "title": "Digital citizenship",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A **digital citizen** uses technology safely, respectfully and responsibly. The handbook describes habits and rights that go together."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Habit",
+      "What it looks like"
+     ],
+     "rows": [
+      [
+       "Think before you post",
+       "Ask: is it kind, true and safe? Could it hurt someone?"
+      ],
+      [
+       "Protect personal information",
+       "Share the minimum. Use strong passwords."
+      ],
+      [
+       "Verify before you share",
+       "Check the source and a trusted second source before forwarding."
+      ],
+      [
+       "Respect others",
+       "No fake accounts, no bullying, no sharing private pictures."
+      ],
+      [
+       "Care about your digital footprint",
+       "What you post can stay online for a long time."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "You have rights online: access to information, privacy, freedom of expression (without spreading harm) and safety from cyberbullying and fraud. Rights come with responsibilities: respecting others and following the law."
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "A story from the handbook",
+     "text": "Some classmates created a fake account pretending to be a quiet student, Ishaan. He felt so hurt that he stopped coming to school. The lesson: online actions have real-world consequences. If you see something like this, tell a trusted adult."
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Your two projects",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Class 7 has **two interdisciplinary projects**, 20 hours each, that bring together computational thinking and AI with another subject. Your teacher guides the choice of project, so use this section as a planning guide."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Step",
+      "What you do",
+      "What to write down"
+     ],
+     "rows": [
+      [
+       "Ask",
+       "Pick a real problem near you.",
+       "One sentence: who has the problem and what would help?"
+      ],
+      [
+       "Collect",
+       "Gather data fairly, for example with a survey or measurements.",
+       "How many samples, from where, how varied."
+      ],
+      [
+       "Organise and chart",
+       "Clean the data and choose a suitable chart.",
+       "The chart and what it shows."
+      ],
+      [
+       "Reflect",
+       "Look for bias and think about ethics.",
+       "What would you change? Who could be left out?"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "An example idea (ours, not from the handbook)"
+    },
+    {
+     "type": "p",
+     "text": "*Which sport is most popular in our school?* Survey students from every class, clean the answers, make a pie chart and a bar chart, and notice if one class or gender was missed. Finish with a short talk on what the data says and how fair your survey was."
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Presenting well",
+     "text": "Show your data, your charts and your honest mistakes. A project that explains what went wrong teaches more than one that only shows what worked."
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "How you are assessed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The handbook moves away from only testing what you remember. It uses a mix of methods through the year."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Written tests and practicals**",
+      "**Project presentations and assignments**",
+      "**Reflective journals:** writing about what you did and learned",
+      "**Interactive group activities,** such as treasure hunts",
+      "**Teacher observation journal:** how you work with others and reason",
+      "**Group discussions and thematic projects**"
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Keep a journal",
+     "text": "After each activity, write three lines: what you did, what surprised you and what you would do differently. It makes project reports much easier."
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "title": "A 10-week study plan",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Week",
+      "Focus",
+      "Goal"
+     ],
+     "rows": [
+      [
+       "1",
+       "Six skills of computational thinking",
+       "Solve two puzzles and name the skills you used."
+      ],
+      [
+       "2",
+       "Place value, expressions and letter puzzles",
+       "Finish two puzzles from each chapter."
+      ],
+      [
+       "3",
+       "Binary and punched cards",
+       "Convert five numbers to binary by hand."
+      ],
+      [
+       "4",
+       "Lines, angles, triangles and fractions puzzles",
+       "Solve the four worked puzzles on your own."
+      ],
+      [
+       "5",
+       "What is AI? The three domains",
+       "Give one example of each domain from daily life."
+      ],
+      [
+       "6",
+       "Classification, regression, clustering and datasets",
+       "Sort ten real problems into the right technique."
+      ],
+      [
+       "7",
+       "AI in industries",
+       "Write a short note on how AI helps in one field."
+      ],
+      [
+       "8",
+       "Data and charts",
+       "Survey 20 classmates and draw a chart."
+      ],
+      [
+       "9",
+       "Bias and ethics",
+       "Explain the three case studies to a friend."
+      ],
+      [
+       "10",
+       "Project and review",
+       "Present a mini project and a reflection."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Questions students ask",
+   "blocks": [
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Do I need to know coding?",
+       "a": "No. Class 7 is about thinking skills and understanding AI. Coding comes later, if you choose it."
+      },
+      {
+       "q": "Is AI going to replace people?",
+       "a": "AI changes jobs, but people are still needed to guide it, check it and decide. That is why ethics and judgement are part of the course."
+      },
+      {
+       "q": "Can I trust what an AI chatbot tells me?",
+       "a": "Not blindly. AI can sound sure and still be wrong. Check important facts with a reliable source and your teacher."
+      },
+      {
+       "q": "Is it okay to use AI for homework?",
+       "a": "Use it to understand and to practise, then do the final work yourself. Follow your school's rules."
+      },
+      {
+       "q": "Is this the official CBSE course?",
+       "a": "No. It is a brAIght companion that follows the topics of the official Class 7 handbook. Read the handbook on the CBSE Academic website for the official text."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "next-steps",
+   "title": "Check yourself and what next",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer these without looking, then check the answers."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Name the six skills of computational thinking.",
+       "a": "Decomposition, pattern recognition, abstraction, algorithm design, data analysis and troubleshooting."
+      },
+      {
+       "q": "What is the difference between automation and AI?",
+       "a": "Automation follows fixed instructions. AI learns from data and adapts."
+      },
+      {
+       "q": "Name the three AI domains in this course.",
+       "a": "Data Science, Computer Vision and Natural Language Processing."
+      },
+      {
+       "q": "What are training, validation and test data for?",
+       "a": "Training is for learning, validation is for tuning and practice, and test data is the final check on data the model has never seen."
+      },
+      {
+       "q": "Which chart is best for change over time?",
+       "a": "A line graph."
+      },
+      {
+       "q": "Name two places bias can come from.",
+       "a": "Any two of: the training data, past decisions, the wrong measure, the model's design, or the builders' own assumptions."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Keep going",
+     "text": "Do one small activity a week. When you are ready for the next step, try the brAIght Gen AI for Starters and Python for Starters courses, or the Class 8 guide."
+    },
+    {
+     "type": "h3",
+     "text": "Where to read the official material"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "CBSE Academic, CT & AI page: cbseacademic.nic.in/ct-ai.html (student and teacher handbooks for Classes 3 to 8)",
+      "Class 7 student handbook: cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri7SH_2026-27.pdf",
+      "CBSE curriculum framework for Classes 3 to 8: cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf"
+     ]
+    }
+   ]
+  }
+ ]
+}
