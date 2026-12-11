@@ -27,6 +27,7 @@
   var LINKS = [
     { label: 'My Workspace', href: home, match: ['studentworkspace.html', 'jobseekerworkspace.html', 'workspace.html'] },
     { label: 'My Learning', href: 'MyLearning.html' },
+    { label: 'My Tasks', href: 'MyTasks.html' },
     { label: 'My Payments', href: 'MyPayments.html' },
     { label: 'My Subscriptions', href: 'MySubscriptions.html' },
     { label: 'My Documents', href: 'MyDocuments.html' },

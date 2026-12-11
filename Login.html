@@ -247,6 +247,11 @@ document.getElementById('login-form').addEventListener('submit', async function 
       return;
     }
     sessionStorage.setItem('braight_user', JSON.stringify(data.user));
+    // Ask for today's task popup on the landing page (admins have no tasks).
+    try {
+      if (String(data.user.userType || '').trim().toLowerCase() !== 'admin') sessionStorage.setItem('braight_task_popup', '1');
+      else sessionStorage.removeItem('braight_task_popup');
+    } catch (e) { /* storage unavailable: no popup */ }
     
     // Go straight to the page for this user type. Workspace.html is only the fallback for any other type.
     const kind = String(data.user.userType || '').toLowerCase().replace(/\s+/g, '');

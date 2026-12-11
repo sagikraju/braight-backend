@@ -28,6 +28,9 @@ Also run migration_audiobooks.sql (course_audiobook_files, for "Play Audio"; sev
 Required one-time database migration for the learning cart and payments (migration_payments.sql,
 run BEFORE deploying this file): creates user_cart and user_purchases.
 
+Also run inactivate_stale_users.sql (user_tasks and task_popups, for "My Tasks" and its daily login popup)
+before deploying. The same file creates the functions used by the daily cron job (inactivate_users.py).
+
 Note: the admin_session_* columns now hold the single live session of EVERY
 user (admins and regular users), despite the column names.
 
@@ -3011,6 +3014,168 @@ def learning_media_file(mid):
     if status == 206:
         headers["Content-Range"] = "bytes %d-%d/%d" % (start, end, size)
     return Response(generate(), status=status, headers=headers)
+
+
+# --------------------------------------------------------------------------
+# My Tasks
+# --------------------------------------------------------------------------
+#
+# user_tasks    a user's tasks, each for one day (task_date)
+# task_popups   one row per user and day, created by the daily cron job (prepare_daily_task_popups()
+#               in inactivate_stale_users.sql) for users who have open tasks that day. The popup is
+#               shown once, at the first login after it was prepared, then shown_at is filled.
+#
+# "Today" is the date in India (Asia/Kolkata), the same as the database function uses.
+
+TASK_TZ = "Asia/Kolkata"
+MAX_TASKS_PER_DAY = 50
+MAX_TASK_DAYS_AHEAD = 90
+
+
+def _task_today(cur):
+    cur.execute("SELECT (now() AT TIME ZONE %s)::date AS d", (TASK_TZ,))
+    row = cur.fetchone()
+    return row["d"] if isinstance(row, dict) else row[0]
+
+
+def _task_view(r):
+    return {"id": r["id"], "title": r["title"], "date": r["task_date"].isoformat(), "done": bool(r["done"])}
+
+
+@app.route("/api/tasks", methods=["GET"])
+@require_session
+def tasks_list():
+    """Today's tasks and the tasks planned for the coming days."""
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            today = _task_today(cur)
+            cur.execute(
+                """
+                SELECT id, title, task_date, done FROM user_tasks
+                WHERE user_id = %s AND task_date >= %s AND task_date <= %s
+                ORDER BY task_date, done, id
+                """,
+                (user_id, today, today + datetime.timedelta(days=MAX_TASK_DAYS_AHEAD)))
+            rows = cur.fetchall()
+        return jsonify({"today": today.isoformat(), "maxDaysAhead": MAX_TASK_DAYS_AHEAD,
+                        "tasks": [_task_view(r) for r in rows]}), 200
+    except Exception:
+        logger.exception("tasks_list failed")
+        return jsonify({"error": "Could not load your tasks."}), 500
+
+
+@app.route("/api/tasks", methods=["POST"])
+@require_session
+def tasks_add():
+    """Add a task for today (the default) or for a day in the next 90 days."""
+    data = request.get_json(silent=True) or {}
+    try:
+        title = _text(data, "title", 200, required=True, label="Task")
+        day = _date(data, "date", label="Task date")
+    except InputError as exc:
+        return _bad_request(exc)
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            today = _task_today(cur)
+            day = day or today
+            if day < today:
+                return jsonify({"error": "Please choose today or a later date."}), 400
+            if day > today + datetime.timedelta(days=MAX_TASK_DAYS_AHEAD):
+                return jsonify({"error": "Please choose a date within the next %d days." % MAX_TASK_DAYS_AHEAD}), 400
+            cur.execute("SELECT COUNT(*) AS n FROM user_tasks WHERE user_id = %s AND task_date = %s", (user_id, day))
+            if cur.fetchone()["n"] >= MAX_TASKS_PER_DAY:
+                return jsonify({"error": "You can have up to %d tasks on one day." % MAX_TASKS_PER_DAY}), 400
+            cur.execute(
+                "INSERT INTO user_tasks (user_id, task_date, title) VALUES (%s, %s, %s) "
+                "RETURNING id, title, task_date, done",
+                (user_id, day, title))
+            row = cur.fetchone()
+        return jsonify({"task": _task_view(row)}), 201
+    except Exception:
+        logger.exception("tasks_add failed")
+        return jsonify({"error": "Could not add the task."}), 500
+
+
+@app.route("/api/tasks/<int:task_id>", methods=["PUT"])
+@require_session
+def tasks_set_done(task_id):
+    """Tick a task off, or untick it. Body: {"done": true | false}."""
+    done = (request.get_json(silent=True) or {}).get("done")
+    if not isinstance(done, bool):
+        return jsonify({"error": "done must be true or false."}), 400
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                "UPDATE user_tasks SET done = %s, done_at = CASE WHEN %s THEN now() ELSE NULL END "
+                "WHERE id = %s AND user_id = %s RETURNING id, title, task_date, done",
+                (done, done, task_id, user_id))
+            row = cur.fetchone()
+        if row is None:
+            return jsonify({"error": "Task not found."}), 404
+        return jsonify({"task": _task_view(row)}), 200
+    except Exception:
+        logger.exception("tasks_set_done failed")
+        return jsonify({"error": "Could not update the task."}), 500
+
+
+@app.route("/api/tasks/<int:task_id>", methods=["DELETE"])
+@require_session
+def tasks_delete(task_id):
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM user_tasks WHERE id = %s AND user_id = %s", (task_id, user_id))
+            if cur.rowcount == 0:
+                return jsonify({"error": "Task not found."}), 404
+        return jsonify({"message": "Task deleted."}), 200
+    except Exception:
+        logger.exception("tasks_delete failed")
+        return jsonify({"error": "Could not delete the task."}), 500
+
+
+@app.route("/api/tasks/popup", methods=["POST"])
+@require_session
+def tasks_popup():
+    """
+    Called by the website right after login. If the daily cron job prepared a popup for this user
+    today and it has not been shown yet, returns today's open tasks and marks the popup as shown
+    (so it appears once a day). Otherwise returns {"popup": null}.
+    """
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            today = _task_today(cur)
+            cur.execute(
+                "SELECT 1 FROM task_popups WHERE user_id = %s AND popup_date = %s AND shown_at IS NULL FOR UPDATE",
+                (user_id, today))
+            if cur.fetchone() is None:
+                return jsonify({"popup": None}), 200
+            cur.execute(
+                "SELECT id, title, task_date, done FROM user_tasks "
+                "WHERE user_id = %s AND task_date = %s AND NOT done ORDER BY id",
+                (user_id, today))
+            rows = cur.fetchall()
+            if not rows:                       # everything was ticked off already: nothing to remind
+                return jsonify({"popup": None}), 200
+            cur.execute("UPDATE task_popups SET shown_at = now() WHERE user_id = %s AND popup_date = %s",
+                        (user_id, today))
+        return jsonify({"popup": {"date": today.isoformat(), "tasks": [_task_view(r) for r in rows]}}), 200
+    except Exception:
+        logger.exception("tasks_popup failed")
+        return jsonify({"error": "Could not load your tasks."}), 500
 
 
 if __name__ == "__main__":
