@@ -2,8 +2,8 @@
  * brAIght: the "tasks for today" popup, shown once a day right after login.
  *
  * Login.html sets sessionStorage "braight_task_popup" when a (non-admin) user logs in. The landing
- * page loads this script; it asks the server (POST /api/tasks/popup) whether the daily job prepared
- * a popup for this user today. The server answers once only, so the popup never repeats the same day.
+ * page loads this script; once the page has finished loading it asks the server (POST /api/tasks/popup)
+ * whether the daily job prepared a popup for this user today. The server answers once only, so the popup never repeats the same day.
  * Loaded by StudentWorkspace.html and JobseekerWorkspace.html (after admin-session.js).
  */
 (function () {
@@ -14,23 +14,24 @@
     sessionStorage.removeItem(KEY);                 // one attempt per login
   } catch (e) { return; }
 
-  var tries = 0;
-  (function waitForSession() {
-    if (window.AppSession && typeof AppSession.apiFetch === 'function') { run(); return; }
-    if (++tries < 100) setTimeout(waitForSession, 100);
-  })();
+  // This script deliberately does NOT use AppSession: it sends one plain request with the login token
+  // and ignores any failure, so it can never log anybody out or disturb the page's own session handling.
+  var API_BASE = 'https://braight-backend.onrender.com';
+  var token = '';
+  try { token = (JSON.parse(sessionStorage.getItem('braight_user') || 'null') || {}).sessionToken || ''; } catch (e) { /* no token */ }
+  if (!token) return;
 
-  function run() {
-    AppSession.apiFetch('/api/tasks/popup', { method: 'POST' })
-      .then(function (res) {
-        if (!res.ok || (AppSession.isEnded && AppSession.isEnded())) return null;
-        return res.json();
-      })
+  function start() {
+    fetch(API_BASE + '/api/tasks/popup', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } })
+      .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (d) {
         if (d && d.popup && d.popup.tasks && d.popup.tasks.length) show(d.popup);
       })
       .catch(function () { /* a missing popup is not worth an error message */ });
   }
+  // Wait until the page has finished loading and set up its own session first.
+  if (document.readyState === 'complete') setTimeout(start, 300);
+  else window.addEventListener('load', function () { setTimeout(start, 300); });
 
   function el(tag, props, text) {
     var n = document.createElement(tag);
