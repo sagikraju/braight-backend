@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Active Sessions — brAIght</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --green:#2E7D32; --row-alt:#F4F7FB;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA;
+    --green:#4CAF50; --row-alt:#182333;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA;
+  --green:#4CAF50; --row-alt:#182333;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+}
+a { color:inherit; }
+.wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand .ai { color:var(--moss); }
+.user-info { display:flex; align-items:center; gap:16px; font-size:14px; color:var(--sub); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; }
+.logout-btn:hover { background:var(--border); }
+
+main { padding:40px 0 60px; }
+
+/* Left dashboard */
+.layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; align-items:start; }
+.sidebar { position:sticky; top:96px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 12px; }
+.side-title { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); padding:0 12px 10px; }
+.sidebar nav { display:flex; flex-direction:column; gap:4px; }
+.side-link { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:8px; border-left:3px solid transparent; text-decoration:none; color:var(--text); font-size:14.5px; font-weight:500; }
+.side-link:hover { background:var(--row-alt); }
+.side-link.on { color:var(--navy); font-weight:600; border-left-color:var(--amber); background:var(--row-alt); }
+.side-link.soon { color:var(--sub); cursor:default; }
+.soon-tag { font-size:11px; font-weight:600; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 8px; }
+
+h1 { font-family:'Source Serif 4',Georgia,serif; font-size:28px; color:var(--navy); margin:0 0 8px; }
+.lede { color:var(--sub); margin:0 0 24px; font-size:15px; }
+
+.table-container { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--panel); }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:14.5px; }
+th, td { padding:14px 18px; border-bottom:1px solid var(--border); }
+th { background:var(--navy); color:#FFFFFF; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.03em; }
+:root[data-theme="dark"] th { color:#101823; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) th { color:#101823; }
+}
+tr:nth-child(even) td { background-color: var(--row-alt); }
+tr:last-child td { border-bottom:none; }
+
+.user-link { color:var(--navy); font-weight:600; text-decoration:none; border-bottom:2px solid var(--amber); }
+.user-link:hover { opacity:0.8; }
+
+.toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.meta { font-size:14px; color:var(--sub); }
+.refresh-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.refresh-btn:hover { background:var(--border); }
+.refresh-btn[disabled] { opacity:0.6; cursor:default; }
+td { vertical-align:top; }
+td .q { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:9em; overflow:auto; min-width:260px; }
+.dim { color:var(--sub); }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; margin-top:60px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+@media (max-width:800px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .sidebar { position:static; }
+  .sidebar nav { flex-direction:row; flex-wrap:wrap; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="AdminHome.html">br<span class="ai">AI</span>ght <span style="font-size:14px; font-weight:normal; color:var(--sub); margin-left:8px;">| Admin Portal</span></a>
+    <div class="user-info">
+      <span id="admin-welcome">Welcome, Admin</span>
+      <button class="logout-btn" id="logout-btn">Log Out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" aria-label="Admin navigation">
+        <div class="side-title">Dashboard</div>
+        <nav>
+          <a class="side-link" href="UserProfile.html">User Profile</a>
+          <a class="side-link on" href="ActiveSessions.html" aria-current="page">Active Sessions</a>
+          <a class="side-link soon" href="#" title="Coming soon">Server Dashboard <span class="soon-tag">Soon</span></a>
+        </nav>
+      </aside>
+
+      <section>
+        <h1>Active Sessions</h1>
+        <p class="lede">Database sessions that are running a query right now.</p>
+
+        <div class="toolbar">
+          <span class="meta" id="meta">Loading…</span>
+          <button type="button" class="refresh-btn" id="refresh-btn">Refresh</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Username</th>
+                <th>DB Name</th>
+                <th>Client Address</th>
+                <th>State</th>
+                <th>Query</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-body">
+              <tr><td colspan="6" style="text-align:center; color:var(--sub);">Loading sessions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="mailto:info@braight.in" style="color:inherit;text-decoration:none">info@braight.in</a></div>
+  </div>
+</footer>
+
+<script src="admin-session.js"></script>
+<script>
+const tbody = document.getElementById('sessions-body');
+const meta = document.getElementById('meta');
+const refreshBtn = document.getElementById('refresh-btn');
+
+const admin = AdminSession.init({
+  // Called when the session times out or is rejected by the server: wipe what's on screen.
+  onSessionEnd: () => {
+    meta.textContent = '';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--sub);">Session ended.</td></tr>';
+  }
+});
+
+if (admin) {
+  document.getElementById('admin-welcome').textContent = `Welcome, ${admin.firstName || admin.username}`;
+  document.getElementById('logout-btn').addEventListener('click', () => AdminSession.logout());
+  refreshBtn.addEventListener('click', loadSessions);
+  loadSessions();
+}
+
+function cell(v) {
+  return (v === null || v === undefined || v === '') ? '<span class="dim">&mdash;</span>' : escapeHtml(v);
+}
+
+async function loadSessions() {
+  refreshBtn.disabled = true;
+  try {
+    const res = await AdminSession.apiFetch('/api/admin/active-sessions');
+    if (AdminSession.isEnded()) return;
+    const data = await res.json();
+    if (!res.ok) {
+      meta.textContent = '';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#A23B3B;">Failed to load active sessions.</td></tr>';
+      return;
+    }
+    const rows = data.sessions || [];
+    meta.textContent = rows.length + ' active session' + (rows.length === 1 ? '' : 's') +
+      ' \u00b7 refreshed ' + new Date().toLocaleTimeString();
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--sub);">No active sessions right now.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td>${cell(r.pid)}</td>
+        <td>${cell(r.username)}</td>
+        <td>${cell(r.dbname)}</td>
+        <td>${cell(r.client_addr)}</td>
+        <td>${cell(r.state)}</td>
+        <td><div class="q">${cell(r.query)}</div></td>
+      </tr>`).join('');
+  } catch (err) {
+    if (AdminSession.isEnded()) return;
+    meta.textContent = '';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#A23B3B;">Could not connect to server.</td></tr>';
+  } finally {
+    refreshBtn.disabled = false;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+</script>
+</body>
+</html>
