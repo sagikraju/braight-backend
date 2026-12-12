@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My Games — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34; --mk1:#7A9471; --mk2:#C89B5C;
+  --r0:#F2C5B8; --r1:#F7E1A6; --r2:#BFD8B8; --r3:#B7D0E8; --r4:#D9C3E6; --r5:#F3BBD2; --r6:#BDE3DF; --r7:#D8D2C4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+    --r0:#7A4A40; --r1:#6E5F2E; --r2:#3F5E3F; --r3:#36526E; --r4:#5B4470; --r5:#70405A; --r6:#2F6360; --r7:#55524A;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+  --r0:#7A4A40; --r1:#6E5F2E; --r2:#3F5E3F; --r3:#36526E; --r4:#5B4470; --r5:#70405A; --r6:#2F6360; --r7:#55524A;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
+header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+header nav a:hover { color:var(--navy); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.logout-btn:hover { background:var(--border); }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(28px,4.4vw,40px); line-height:1.12; }
+h2 { font-size:clamp(20px,2.6vw,24px); line-height:1.2; }
+h3 { font-size:17px; line-height:1.3; }
+.lede { font-size:clamp(16px,2vw,18px); color:var(--sub); max-width:64ch; margin:14px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+.hero { padding:44px 0 24px; }
+.block { padding:26px 0; border-top:1px solid var(--border); }
+
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:10px 20px; border-radius:8px; font-family:inherit; font-size:15px; border:none; cursor:pointer; }
+.btn[disabled] { opacity:0.6; cursor:default; }
+.btn.small { padding:7px 14px; font-size:14px; }
+.btn:focus-visible, .tbtn:focus-visible, .back:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.tbtn { background:transparent; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.tbtn:hover { background:var(--border); }
+.tbtn[disabled] { opacity:0.55; cursor:default; }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+/* list of games: one per row, like My Learning */
+.lgrid { list-style:none; margin:0; padding:0; display:grid; gap:0; grid-template-columns:minmax(0,1fr); }
+.lgrid > li { border-bottom:1px solid var(--border); }
+.lgrid > li:first-child { border-top:1px solid var(--border); }
+.lcard { display:grid; grid-template-columns:200px minmax(0,1fr) auto; grid-template-areas:"thumb main actions"; gap:6px 22px; align-items:start; padding:18px 6px; }
+.lc-thumb { grid-area:thumb; position:relative; width:200px; aspect-ratio:16/10; border-radius:8px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--navy); overflow:hidden; }
+.lc-thumb svg { width:46%; height:46%; opacity:.82; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.lc-thumb.t-python { background:linear-gradient(135deg,rgba(122,148,113,.34),rgba(122,148,113,.08)); }
+.lc-thumb.t-genai { background:linear-gradient(135deg,rgba(200,155,92,.36),rgba(200,155,92,.08)); }
+.lc-thumb.t-data { background:linear-gradient(135deg,rgba(43,74,107,.30),rgba(43,74,107,.07)); }
+.lc-main { grid-area:main; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.lcard h3 { font-size:17px; margin:2px 0 0; }
+.lc-meta { font-size:13px; color:var(--sub); }
+.lc-desc { margin:0; color:var(--sub); font-size:14.5px; }
+.lc-chips { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.chip { font-size:11.5px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+.chip.brand { color:var(--navy); border-color:var(--amber); background:rgba(200,155,92,0.2); }
+.lc-actions { grid-area:actions; display:flex; flex-direction:column; gap:8px; align-items:stretch; justify-self:end; min-width:164px; }
+.lc-actions .btn { text-align:center; white-space:nowrap; }
+@media (max-width:820px) { .lcard { grid-template-columns:160px minmax(0,1fr); grid-template-areas:"thumb main" "actions actions"; } .lc-thumb { width:160px; } .lc-actions { flex-direction:row; flex-wrap:wrap; justify-self:start; min-width:0; } }
+@media (max-width:560px) { .lcard { grid-template-columns:minmax(0,1fr); grid-template-areas:"thumb" "main" "actions"; } .lc-thumb { width:100%; max-width:200px; } }
+
+/* a game */
+.back { display:inline-block; margin:22px 0 6px; color:var(--navy); font-weight:600; text-decoration:none; border-bottom:2px solid var(--amber); }
+.ghead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin:10px 0 0; }
+.gtime { font:600 18px 'Source Sans 3',Arial,sans-serif; color:var(--sub); font-variant-numeric:tabular-nums; }
+.how { margin:14px 0 0; max-width:70ch; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 16px; }
+.how summary { cursor:pointer; font-weight:600; color:var(--navy); }
+.how ul { margin:8px 0 4px; padding-left:20px; color:var(--sub); font-size:15px; }
+.how li { margin-bottom:4px; }
+.glay { display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start; margin-top:18px; }
+.gboard { flex:0 1 480px; min-width:0; width:100%; max-width:480px; }
+.gside { flex:1 1 250px; min-width:230px; max-width:420px; }
+.gbtns { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.gmsg { min-height:1.6em; margin:8px 0 0; font-size:15px; color:var(--sub); }
+.gmsg.ok { color:var(--ok); font-weight:600; } .gmsg.err { color:var(--danger); }
+.ginfo { font-size:14.5px; color:var(--sub); }
+.ginfo label { font-weight:600; color:var(--navy); margin-right:6px; }
+.ginfo select { padding:5px 8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; }
+.won { border:2px solid var(--ok); border-radius:12px; padding:12px 16px; margin:12px 0; color:var(--ok); font-weight:700; background:var(--panel); }
+
+/* Mini Sudoku */
+.sd { display:grid; grid-template-columns:repeat(6,1fr); width:100%; border:3px solid var(--navy); border-radius:8px; overflow:hidden; background:var(--panel); }
+.sd .cell { aspect-ratio:1; min-width:0; border:1px solid var(--border); background:var(--bg); color:var(--navy-soft); font:600 clamp(20px,6vw,30px) 'Source Sans 3',Arial,sans-serif; cursor:pointer; padding:0; border-radius:0; }
+.sd .cell.bx { border-right:3px solid var(--navy); } .sd .cell.by { border-bottom:3px solid var(--navy); }
+.sd .cell.given { background:var(--panel); color:var(--navy); font-weight:700; }
+.sd .cell.same { background:rgba(122,148,113,.28); }
+.sd .cell.sel { background:rgba(200,155,92,.42); }
+.sd .cell.bad { color:var(--danger); }
+.sd .cell:focus-visible { outline:3px solid var(--amber); outline-offset:-3px; }
+.pad { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+.pad .tbtn { min-width:44px; min-height:44px; font-size:18px; }
+.pad .tbtn.wide { font-size:14px; padding:6px 14px; }
+
+/* Queens */
+.qb { display:grid; width:100%; border:3px solid var(--navy); border-radius:8px; overflow:hidden; background:var(--bg); }
+.qb .q { position:relative; aspect-ratio:1; min-width:0; padding:0; cursor:pointer; background:var(--rc); color:var(--navy); border:1px solid rgba(23,50,79,.28); border-radius:0; display:flex; align-items:center; justify-content:center; }
+.qb .q.rr { border-right:3px solid var(--navy); } .qb .q.rb { border-bottom:3px solid var(--navy); }
+.qb .q svg { width:62%; height:62%; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.qb .q .crown { fill:currentColor; stroke-width:1.2; }
+.qb .q .xm { opacity:.6; }
+.qb .q .rl { position:absolute; left:3px; top:1px; font:700 11px 'Source Sans 3',Arial,sans-serif; color:var(--navy); opacity:.7; pointer-events:none; }
+.qb .q.bad { outline:3px solid var(--danger); outline-offset:-3px; color:var(--danger); }
+.qb .q:focus-visible { outline:3px solid var(--navy); outline-offset:-4px; }
+
+/* Wend */
+.wb { display:grid; gap:8px; width:100%; max-width:380px; touch-action:none; user-select:none; -webkit-user-select:none; }
+.wb .w { position:relative; aspect-ratio:1; min-width:0; padding:0; border-radius:12px; border:2px solid var(--border); background:var(--panel); color:var(--navy); font:700 clamp(22px,7vw,32px) 'Source Serif 4',Georgia,serif; cursor:pointer; text-transform:uppercase; }
+.wb .w.sel { background:var(--amber); border-color:var(--amber); color:#17324F; }
+.wb .w.used { background:var(--rc); border-color:var(--rc); cursor:default; }
+.wb .w .ord { position:absolute; right:5px; top:2px; font:700 11px 'Source Sans 3',Arial,sans-serif; opacity:.75; }
+.wb .w.hint { outline:3px dashed var(--navy); outline-offset:2px; }
+.wb .w:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+.wcur { min-height:2.2em; margin:0 0 8px; font:700 22px 'Source Serif 4',Georgia,serif; color:var(--navy); letter-spacing:.08em; text-transform:uppercase; }
+.wfound { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; padding:0; list-style:none; }
+.wfound li { background:var(--rc); color:var(--navy); border-radius:999px; padding:3px 14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<div class="user-layout">
+  <aside id="user-nav"></aside>
+  <main id="app">
+    <div class="wrap"><p class="lede">Loading…</p></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Safe, smart AI for teens</div>
+    <div>sagikraju@braight.in<br>+91 99084 20198 &middot; Hyderabad, India</div>
+  </div>
+</footer>
+
+<script src="user-nav.js?v=4"></script>
+<script src="admin-session.js?v=3"></script>
+<script src="user-page.js?v=1"></script>
+<script>
+function esc(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+/*PUZZLES-START*/
+var Puzzles = (function () {
+  'use strict';
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+
+  /* ================= Mini Sudoku: 6 x 6, boxes are 2 rows by 3 columns ================= */
+  var SN = 6;
+  function sBox(i) { return Math.floor(Math.floor(i / SN) / 2) * 2 + Math.floor((i % SN) / 3); }
+  var PEERS = range(SN * SN).map(function (i) {
+    return range(SN * SN).filter(function (j) {
+      return j !== i && (Math.floor(j / SN) === Math.floor(i / SN) || j % SN === i % SN || sBox(j) === sBox(i));
+    });
+  });
+  function sCands(g, i) {
+    var used = {}, out = [];
+    PEERS[i].forEach(function (p) { if (g[p]) used[g[p]] = 1; });
+    for (var d = 1; d <= SN; d++) if (!used[d]) out.push(d);
+    return out;
+  }
+  function sBest(g) {                         // the empty cell with the fewest possible digits
+    var best = -1, bc = null;
+    for (var i = 0; i < g.length; i++) {
+      if (g[i]) continue;
+      var c = sCands(g, i);
+      if (!c.length) return { i: i, c: c };
+      if (!bc || c.length < bc.length) { best = i; bc = c; if (c.length === 1) break; }
+    }
+    return best < 0 ? null : { i: best, c: bc };
+  }
+  function sCount(g, limit) {
+    var b = sBest(g); if (!b) return 1;
+    var n = 0;
+    for (var k = 0; k < b.c.length && n < limit; k++) { g[b.i] = b.c[k]; n += sCount(g, limit - n); }
+    g[b.i] = 0; return n;
+  }
+  function sFill(g) {
+    var b = sBest(g); if (!b) return true;
+    var c = shuffle(b.c.slice());
+    for (var k = 0; k < c.length; k++) { g[b.i] = c[k]; if (sFill(g)) return true; }
+    g[b.i] = 0; return false;
+  }
+  function newSudoku() {
+    var sol = range(SN * SN).map(function () { return 0; });
+    sFill(sol);
+    var g = sol.slice(), givens = g.length;
+    shuffle(range(g.length)).forEach(function (i) {
+      if (givens <= 15) return;
+      var keep = g[i]; g[i] = 0;
+      if (sCount(g.slice(), 2) === 1) givens--; else g[i] = keep;
+    });
+    return { givens: g, solution: sol };
+  }
+
+  /* ================= Queens: one queen in every row, column and colour region; none may touch ================= */
+  function qPlacement(N) {                    // random queens, one per row and column, none touching
+    var cols = [];
+    function rec(r) {
+      if (r === N) return true;
+      var order = shuffle(range(N));
+      for (var k = 0; k < N; k++) {
+        var c = order[k];
+        if (cols.indexOf(c) !== -1) continue;
+        if (r > 0 && Math.abs(c - cols[r - 1]) <= 1) continue;
+        cols.push(c); if (rec(r + 1)) return true; cols.pop();
+      }
+      return false;
+    }
+    return rec(0) ? cols : null;
+  }
+  function qRegions(N, sol) {                 // grow N connected colour regions, each around one queen
+    var reg = range(N * N).map(function () { return -1; }), left = N * N - N;
+    sol.forEach(function (c, r) { reg[r * N + c] = r; });
+    function nb(i) {
+      var r = Math.floor(i / N), c = i % N, o = [];
+      if (r > 0) o.push(i - N); if (r < N - 1) o.push(i + N); if (c > 0) o.push(i - 1); if (c < N - 1) o.push(i + 1);
+      return o;
+    }
+    while (left > 0) {
+      var open = [];
+      for (var i = 0; i < reg.length; i++) if (reg[i] < 0) { var a = nb(i).filter(function (j) { return reg[j] >= 0; }); if (a.length) open.push([i, a]); }
+      var pick = open[rnd(open.length)];
+      reg[pick[0]] = reg[pick[1][rnd(pick[1].length)]]; left--;
+    }
+    return reg;
+  }
+  function qCount(N, reg, limit) {
+    var n = 0;
+    function rec(r, cm, rm, prev) {
+      if (n >= limit) return;
+      if (r === N) { n++; return; }
+      for (var c = 0; c < N; c++) {
+        if (cm & (1 << c)) continue;
+        if (prev >= 0 && Math.abs(c - prev) <= 1) continue;
+        var g = reg[r * N + c]; if (rm & (1 << g)) continue;
+        rec(r + 1, cm | (1 << c), rm | (1 << g), c);
+      }
+    }
+    rec(0, 0, 0, -1); return n;
+  }
+  function newQueens(N) {
+    for (var t = 0; t < 20000; t++) {
+      var sol = qPlacement(N), reg = qRegions(N, sol);
+      if (qCount(N, reg, 2) === 1) return { n: N, region: reg, solution: sol };
+    }
+    return null;
+  }
+  function queenConflicts(N, reg, queens) {   // queens: list of cell indexes; returns the cells that break a rule
+    var bad = {};
+    for (var a = 0; a < queens.length; a++) for (var b = a + 1; b < queens.length; b++) {
+      var i = queens[a], j = queens[b], ri = Math.floor(i / N), rj = Math.floor(j / N), ci = i % N, cj = j % N;
+      if (ri === rj || ci === cj || reg[i] === reg[j] || (Math.abs(ri - rj) <= 1 && Math.abs(ci - cj) <= 1)) { bad[i] = 1; bad[j] = 1; }
+    }
+    return bad;
+  }
+
+  /* ================= Wend: use every letter once, by tracing words through touching letters ================= */
+  var WORDS = {
+    3: 'cat dog sun map pen box cup hat bus car day eat fun gem ink jam key leg man net owl pie rat sea toy van web yes zoo bag bed bug cow cry dig ear egg fan fox gap hen hug ice jar kit lid mud nut oak pig rug sky tea vet wax zip ant arm bat bee big cap fly gum hop jet log pan red run sad tag tip top win bit cut fit art bow dew elf fig hip ivy joy lab mix nap oil pot sip tin web',
+    4: 'code data book tree fish bird moon star rain snow wind fire lake road ship ball game kite cake milk rice corn leaf rock sand wave desk door farm gold hand jump lamp mask nest pool quiz ring song team unit vote wall yard zero arch beam bike bolt cave chip clay coin crab drum duck east fork frog gift goat hill iron king lion maze neck oven park pink plan rope safe sock tape tent tiny tool tour trip vase wing wolf yarn zone seed soil step main text link file mail chat blog tech byte help read love like play work idea math plus mind fast slow warm cool tall deep wise nice kind calm bold gate lock path',
+    5: 'robot cloud learn smart water earth plant tiger zebra apple grape lemon mango bread table chair clock pizza river ocean beach brain focus ideas logic pixel input class study think write story paper green black white happy music dance light night dream power wheel truck train plane horse sheep whale shark eagle snake panda koala moose lunch fruit juice candy click phone mouse login share trust skill agent graph chart query array macro angle metal swift quick brave clean smile laugh teach',
+    6: 'python coding school planet jungle forest garden bridge rocket pencil bottle camera window monkey turtle dragon castle summer winter spring button screen laptop mobile search secure future energy memory puzzle animal number letter friend family safety online learner sketch layout pocket silver yellow purple orange simple gentle honest'
+  };
+  var LISTS = {}, DICT = {};
+  [3, 4, 5, 6].forEach(function (L) {
+    var seen = {}; LISTS[L] = [];
+    WORDS[L].split(/\s+/).forEach(function (w) { if (w.length === L && !seen[w]) { seen[w] = 1; LISTS[L].push(w); DICT[w] = 1; } });
+  });
+  function isWord(w) { return DICT[String(w).toLowerCase()] === 1; }
+
+  function newWend(R) {
+    var total = R * R;
+    function nb(i) {
+      var r = Math.floor(i / R), c = i % R, o = [];
+      if (r > 0) o.push(i - R); if (r < R - 1) o.push(i + R); if (c > 0) o.push(i - 1); if (c < R - 1) o.push(i + 1);
+      return o;
+    }
+    for (var attempt = 0; attempt < 400; attempt++) {
+      var owner = range(total).map(function () { return -1; }), paths = [];
+      var ok = partition();
+      if (!ok) continue;
+      var used = {}, words = paths.map(function (p) {
+        if (Math.random() < 0.5) p = p.slice().reverse();
+        var pool = LISTS[p.length].filter(function (w) { return !used[w]; });
+        var w = pool[rnd(pool.length)]; used[w] = 1;
+        return { word: w, cells: p };
+      });
+      var letters = range(total).map(function () { return ''; });
+      words.forEach(function (x) { x.cells.forEach(function (c, k) { letters[c] = x.word.charAt(k); }); });
+      return { size: R, letters: letters, words: words };
+    }
+    return null;
+
+    function componentsOk() {
+      var seen = {};
+      for (var i = 0; i < total; i++) {
+        if (owner[i] >= 0 || seen[i]) continue;
+        var stack = [i], n = 0; seen[i] = 1;
+        while (stack.length) { var x = stack.pop(); n++; nb(x).forEach(function (y) { if (owner[y] < 0 && !seen[y]) { seen[y] = 1; stack.push(y); } }); }
+        if (n < 3) return false;
+      }
+      return true;
+    }
+    function randomPaths(start, L, want) {
+      var out = [], path = [start], inPath = {}; inPath[start] = 1;
+      (function dfs() {
+        if (out.length >= want) return;
+        if (path.length === L) { out.push(path.slice()); return; }
+        shuffle(nb(path[path.length - 1]).filter(function (y) { return owner[y] < 0 && !inPath[y]; })).forEach(function (y) {
+          if (out.length >= want) return;
+          path.push(y); inPath[y] = 1; dfs(); path.pop(); delete inPath[y];
+        });
+      })();
+      return out;
+    }
+    function partition() {
+      var i = owner.indexOf(-1); if (i < 0) return true;
+      var left = owner.filter(function (o) { return o < 0; }).length;
+      var lens = shuffle([3, 4, 5, 6].filter(function (L) { return L <= left && (left - L === 0 || left - L >= 3); }));
+      for (var a = 0; a < lens.length; a++) {
+        var cand = randomPaths(i, lens[a], 6);
+        for (var b = 0; b < cand.length; b++) {
+          var p = cand[b], id = paths.length;
+          p.forEach(function (c) { owner[c] = id; }); paths.push(p);
+          if (componentsOk() && partition()) return true;
+          paths.pop(); p.forEach(function (c) { owner[c] = -1; });
+        }
+      }
+      return false;
+    }
+  }
+
+  return { newSudoku: newSudoku, sudokuCount: sCount, sudokuPeers: PEERS,
+           newQueens: newQueens, queenConflicts: queenConflicts, queenCount: qCount,
+           newWend: newWend, isWord: isWord, wordLists: LISTS };
+})();
+/*PUZZLES-END*/
+
+UserPage.start(function (user, root) {
+  root.innerHTML = '<div class="wrap"><div id="g-body"></div></div>';
+  var body = document.getElementById('g-body');
+
+  /* ---------- the list of games ---------- */
+  var GAMES = {
+    sudoku: {
+      title: 'Mini Sudoku', chips: ['Numbers', 'Logic'], tone: 'python',
+      desc: 'Fill the 6 × 6 grid so every row, column and box has the numbers 1 to 6 exactly once.',
+      icon: '<rect x="8" y="8" width="40" height="40" rx="4"/><path d="M21.3 8v40M34.7 8v40M8 28h40"/><path d="M13 18h3M40 38h3"/>',
+      how: ['Fill every square with a number from 1 to 6.',
+            'Each row, each column and each 2 × 3 box must have every number once.',
+            'Tap a square, then tap a number (or type it). Numbers that clash turn red.'],
+      mount: mountSudoku
+    },
+    wend: {
+      title: 'Wend', chips: ['Words'], tone: 'genai',
+      desc: 'Trace words through touching letters. Every letter in the grid must be used exactly once.',
+      icon: '<path d="M10 14h12v14h12v14h12"/><circle cx="10" cy="14" r="3"/><circle cx="46" cy="42" r="3"/>',
+      how: ['Tap or drag across letters that touch (up, down, left or right) to spell a word of 3 or more letters, then press Check word.',
+            'Every letter must end up in exactly one word, so think about the letters left over.',
+            'Stuck? Use Undo word, or Hint to see where one word starts.'],
+      mount: mountWend
+    },
+    queens: {
+      title: 'Queens', chips: ['Logic'], tone: 'data',
+      desc: 'Place one queen in every row, column and colour region. No two queens may touch, not even at the corners.',
+      icon: '<path d="M12 42h32M12 42L8 18l12 10 8-14 8 14 12-10-4 24z"/>',
+      how: ['Put one queen in every row, every column and every colour region.',
+            'No two queens can touch, not even at the corners.',
+            'Tap a square once to mark a cross (no queen here), tap again for a queen, and a third time to clear it.'],
+      mount: mountQueens
+    }
+  };
+  var ORDER = ['sudoku', 'wend', 'queens'];
+  var qSize = 6, wSize = 4;
+
+  function route() { var m = /^#game-(sudoku|wend|queens)$/.exec(location.hash || ''); return m ? m[1] : null; }
+
+  function viewList() {
+    return '<div class="hero"><div class="kicker">My Games</div><h1>Puzzle games</h1>' +
+      '<p class="lede">Warm up your brain. Every time you open a game, you get a brand-new puzzle to solve.</p></div>' +
+      '<section class="block"><ul class="lgrid">' + ORDER.map(function (k) {
+        var g = GAMES[k];
+        return '<li><article class="lcard"><div class="lc-thumb t-' + g.tone + '" aria-hidden="true"><svg viewBox="0 0 56 56">' + g.icon + '</svg></div>' +
+          '<div class="lc-main"><div class="lc-chips"><span class="chip brand">Puzzle</span>' + g.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
+          '<h3>' + esc(g.title) + '</h3><div class="lc-meta">A new puzzle every time</div><p class="lc-desc">' + esc(g.desc) + '</p></div>' +
+          '<div class="lc-actions"><a class="btn small" href="#game-' + k + '" aria-label="Play ' + esc(g.title) + '">Play</a></div></article></li>';
+      }).join('') + '</ul></section>';
+  }
+
+  /* ---------- timer, messages, idle-logout keep-alive ---------- */
+  var timerId = null, t0 = 0, elapsed = 0, running = false, lastTouch = 0;
+  function timeText(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function paintTime() { var el = document.getElementById('g-time'); if (el) el.textContent = timeText(elapsed); }
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (running) { elapsed = Math.floor((Date.now() - t0) / 1000); running = false; paintTime(); }
+    return elapsed;
+  }
+  function startTimer() {
+    stopTimer(); t0 = Date.now(); elapsed = 0; running = true; paintTime();
+    timerId = setInterval(function () { elapsed = Math.floor((Date.now() - t0) / 1000); paintTime(); }, 1000);
+  }
+  function touch() {            // playing counts as activity, so the idle logout does not cut in mid-game
+    var n = Date.now();
+    if (n - lastTouch > 15000 && window.AppSession && AppSession.touch) { lastTouch = n; AppSession.touch(); }
+  }
+  var ctx = {};
+  function say(msg, kind) { var m = document.getElementById('g-msg'); if (m) { m.textContent = msg || ''; m.className = 'gmsg' + (kind ? ' ' + kind : ''); } }
+  function won(text) {
+    stopTimer();
+    var box = document.getElementById('g-won');
+    if (box) { box.textContent = text + ' Solved in ' + timeText(elapsed) + '.'; box.hidden = false; }
+    say('');
+  }
+  function reset() {
+    stopTimer();
+    ctx.board.onclick = ctx.board.onkeydown = ctx.board.onpointerdown = ctx.board.onpointermove = ctx.board.onpointerup = ctx.board.onpointercancel = null;
+    ctx.btns.onclick = null; ctx.info.onchange = null;
+    ctx.board.innerHTML = ''; ctx.info.innerHTML = ''; ctx.btns.innerHTML = '';
+    document.getElementById('g-won').hidden = true; say('');
+    startTimer();
+  }
+
+  function viewGame(key) {
+    var g = GAMES[key];
+    body.innerHTML = '<a class="back" href="#">← My Games</a>' +
+      '<div class="ghead"><div><div class="kicker">My Games</div><h1>' + esc(g.title) + '</h1></div><div class="gtime" id="g-time" aria-label="Time">0:00</div></div>' +
+      '<details class="how" open><summary>How to play</summary><ul>' + g.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></details>' +
+      '<div class="glay"><div class="gboard" id="g-board"></div><div class="gside"><div class="ginfo" id="g-info"></div>' +
+      '<div class="won" id="g-won" hidden role="status"></div><div class="gbtns" id="g-btns"></div><p class="gmsg" id="g-msg" role="status" aria-live="polite"></p></div></div>';
+    ctx = { board: document.getElementById('g-board'), info: document.getElementById('g-info'), btns: document.getElementById('g-btns') };
+    g.mount();
+  }
+
+  /* ================= Mini Sudoku ================= */
+  function mountSudoku() {
+    reset();
+    var pz = Puzzles.newSudoku(), val = pz.givens.slice(), given = pz.givens.map(Boolean), peers = Puzzles.sudokuPeers;
+    var sel = -1, done = false, i, html = '';
+    for (i = 0; i < 36; i++) {
+      var r = Math.floor(i / 6), c = i % 6;
+      html += '<button type="button" class="cell' + (c === 2 ? ' bx' : '') + (r === 1 || r === 3 ? ' by' : '') + '" data-i="' + i + '"></button>';
+    }
+    var pad = '';
+    for (i = 1; i <= 6; i++) pad += '<button type="button" class="tbtn" data-n="' + i + '" aria-label="Number ' + i + '">' + i + '</button>';
+    ctx.board.innerHTML = '<div class="sd" role="group" aria-label="Mini Sudoku board">' + html + '</div>' +
+      '<div class="pad" role="group" aria-label="Numbers">' + pad + '<button type="button" class="tbtn wide" data-n="0">Erase</button></div>';
+    ctx.info.textContent = 'Every row, column and 2 × 3 box needs the numbers 1 to 6.';
+    ctx.btns.innerHTML = '<button type="button" class="tbtn" data-a="check">Check</button><button type="button" class="tbtn" data-a="hint">Hint</button>' +
+      '<button type="button" class="tbtn" data-a="clear">Clear</button><button type="button" class="btn small" data-a="new">New puzzle</button>';
+    var els = ctx.board.querySelectorAll('.cell');
+
+    function conflicts() {
+      var bad = {};
+      for (var k = 0; k < 36; k++) if (val[k] && peers[k].some(function (p) { return val[p] === val[k]; })) bad[k] = true;
+      return bad;
+    }
+    function paint() {
+      var bad = conflicts();
+      for (var k = 0; k < 36; k++) {
+        var cls = 'cell' + (k % 6 === 2 ? ' bx' : '') + ((Math.floor(k / 6) === 1 || Math.floor(k / 6) === 3) ? ' by' : '');
+        if (given[k]) cls += ' given';
+        if (bad[k]) cls += ' bad';
+        if (k === sel) cls += ' sel'; else if (sel >= 0 && val[sel] && val[k] === val[sel]) cls += ' same';
+        els[k].className = cls; els[k].textContent = val[k] || '';
+        els[k].setAttribute('aria-label', 'Row ' + (Math.floor(k / 6) + 1) + ', column ' + (k % 6 + 1) + ', ' + (val[k] ? val[k] + (given[k] ? ', fixed' : '') + (bad[k] ? ', clashes' : '') : 'empty'));
+      }
+      if (!done && val.every(Boolean) && !Object.keys(bad).length) { done = true; won('Well done!'); }
+    }
+    function setVal(d) {
+      if (done) return;
+      if (sel < 0) { say('Tap a square first.'); return; }
+      if (given[sel]) { say('That number is fixed. Pick an empty square.'); return; }
+      val[sel] = d; say(''); paint();
+    }
+    ctx.board.onclick = function (e) {
+      touch();
+      var c = e.target.closest('.cell'); if (c) { sel = +c.dataset.i; say(''); paint(); return; }
+      var n = e.target.closest('[data-n]'); if (n) setVal(+n.dataset.n);
+    };
+    ctx.board.onkeydown = function (e) {
+      var c = e.target.closest('.cell'); if (!c) return;
+      touch();
+      var k = +c.dataset.i, d = null;
+      if (/^[1-6]$/.test(e.key)) { sel = k; setVal(+e.key); e.preventDefault(); return; }
+      if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { sel = k; setVal(0); e.preventDefault(); return; }
+      if (e.key === 'ArrowLeft' && k % 6 > 0) d = k - 1; else if (e.key === 'ArrowRight' && k % 6 < 5) d = k + 1;
+      else if (e.key === 'ArrowUp' && k >= 6) d = k - 6; else if (e.key === 'ArrowDown' && k < 30) d = k + 6;
+      if (d !== null) { e.preventDefault(); sel = d; paint(); els[d].focus(); }
+    };
+    ctx.btns.onclick = function (e) {
+      var b = e.target.closest('[data-a]'); if (!b) return; touch();
+      var a = b.dataset.a;
+      if (a === 'new') { mountSudoku(); return; }
+      if (done) return;
+      if (a === 'clear') { val = pz.givens.slice(); given = pz.givens.map(Boolean); sel = -1; say(''); paint(); return; }
+      if (a === 'check') {
+        var wrong = 0, empty = 0;
+        for (var k = 0; k < 36; k++) { if (!val[k]) empty++; else if (val[k] !== pz.solution[k]) wrong++; }
+        if (wrong) say(wrong + (wrong === 1 ? ' number is' : ' numbers are') + ' not right yet.', 'err');
+        else say(empty ? 'So far, so good! ' + empty + ' squares to go.' : '', 'ok');
+        return;
+      }
+      if (a === 'hint') {
+        var t = (sel >= 0 && !given[sel] && val[sel] !== pz.solution[sel]) ? sel : -1;
+        if (t < 0) { var open = []; for (var m = 0; m < 36; m++) if (!given[m] && val[m] !== pz.solution[m]) open.push(m); if (open.length) t = open[Math.floor(Math.random() * open.length)]; }
+        if (t < 0) { say('Everything is already right.', 'ok'); return; }
+        val[t] = pz.solution[t]; given[t] = true; sel = t; say('Hint: that square is now filled in.'); paint();
+      }
+    };
+    paint();
+  }
+
+  /* ================= Queens ================= */
+  var CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="crown" d="M5 19h14M5 19L3 8l5 4 4-7 4 7 5-4-2 11z"/></svg>';
+  var CROSS = '<svg class="xm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  function mountQueens() {
+    reset();
+    var N = qSize, pz = Puzzles.newQueens(N);
+    ctx.info.innerHTML = '<label for="q-size">Board size</label><select id="q-size">' + [5, 6, 7].map(function (n) { return '<option value="' + n + '"' + (n === N ? ' selected' : '') + '>' + n + ' × ' + n + '</option>'; }).join('') + '</select><p id="q-count" style="margin:10px 0 0"></p>';
+    ctx.info.onchange = function (e) { if (e.target.id === 'q-size') { qSize = +e.target.value; mountQueens(); } };
+    ctx.btns.innerHTML = '<button type="button" class="tbtn" data-a="hint">Hint</button><button type="button" class="tbtn" data-a="clear">Clear</button><button type="button" class="btn small" data-a="new">New puzzle</button>';
+    if (!pz) { say('Sorry, we could not make a puzzle. Please press New puzzle.', 'err'); return; }
+    var st = [], done = false, i, html = '', firstOf = {};
+    for (i = 0; i < N * N; i++) { st.push(0); if (firstOf[pz.region[i]] === undefined) firstOf[pz.region[i]] = i; }
+    for (i = 0; i < N * N; i++) {
+      var r = Math.floor(i / N), c = i % N, k = pz.region[i];
+      html += '<button type="button" class="q' + (c < N - 1 && pz.region[i + 1] !== k ? ' rr' : '') + (r < N - 1 && pz.region[i + N] !== k ? ' rb' : '') + '" data-i="' + i + '" style="--rc:var(--r' + k + ')">' +
+        (firstOf[k] === i ? '<span class="rl" aria-hidden="true">' + String.fromCharCode(65 + k) + '</span>' : '') + '<span class="gl"></span></button>';
+    }
+    ctx.board.innerHTML = '<div class="qb" role="group" aria-label="Queens board" style="grid-template-columns:repeat(' + N + ',1fr)">' + html + '</div>';
+    var els = ctx.board.querySelectorAll('.q');
+    function paint() {
+      var queens = []; for (var k = 0; k < st.length; k++) if (st[k] === 2) queens.push(k);
+      var bad = Puzzles.queenConflicts(N, pz.region, queens);
+      for (var j = 0; j < st.length; j++) {
+        var base = els[j].className.replace(/ ?bad/g, '');
+        els[j].className = base + (bad[j] ? ' bad' : '');
+        els[j].querySelector('.gl').innerHTML = st[j] === 2 ? CROWN : st[j] === 1 ? CROSS : '';
+        els[j].setAttribute('aria-label', 'Row ' + (Math.floor(j / N) + 1) + ', column ' + (j % N + 1) + ', region ' + String.fromCharCode(65 + pz.region[j]) + ', ' + (st[j] === 2 ? 'queen' + (bad[j] ? ', breaks a rule' : '') : st[j] === 1 ? 'crossed' : 'empty'));
+      }
+      document.getElementById('q-count').textContent = 'Queens placed: ' + queens.length + ' of ' + N;
+      if (!done && queens.length === N && !Object.keys(bad).length) { done = true; won('Brilliant!'); }
+    }
+    ctx.board.onclick = function (e) {
+      touch();
+      var c = e.target.closest('.q'); if (!c || done) return;
+      var k = +c.dataset.i; st[k] = (st[k] + 1) % 3; say(''); paint();
+    };
+    ctx.btns.onclick = function (e) {
+      var b = e.target.closest('[data-a]'); if (!b) return; touch();
+      if (b.dataset.a === 'new') { mountQueens(); return; }
+      if (done) return;
+      if (b.dataset.a === 'clear') { st = st.map(function () { return 0; }); say(''); paint(); return; }
+      var rows = []; for (var r = 0; r < N; r++) if (st[r * N + pz.solution[r]] !== 2) rows.push(r);
+      if (!rows.length) { say('Every queen is already in the right place.', 'ok'); return; }
+      var row = rows[Math.floor(Math.random() * rows.length)];
+      for (var c = 0; c < N; c++) if (st[row * N + c] === 2) st[row * N + c] = 0;
+      st[row * N + pz.solution[row]] = 2; say('Hint: one queen is now in the right place.'); paint();
+    };
+    paint();
+  }
+
+  /* ================= Wend ================= */
+  function mountWend() {
+    reset();
+    var R = wSize, pz = Puzzles.newWend(R);
+    ctx.info.innerHTML = '<label for="w-size">Grid size</label><select id="w-size">' + [4, 5].map(function (n) { return '<option value="' + n + '"' + (n === R ? ' selected' : '') + '>' + n + ' × ' + n + '</option>'; }).join('') + '</select>' +
+      '<p style="margin:10px 0 0">Find <b>' + (pz ? pz.words.length : 0) + ' words</b> that use every letter once.</p><p id="w-left" style="margin:4px 0 0"></p>';
+    ctx.info.onchange = function (e) { if (e.target.id === 'w-size') { wSize = +e.target.value; mountWend(); } };
+    ctx.btns.innerHTML = '<button type="button" class="btn small" data-a="check">Check word</button><button type="button" class="tbtn" data-a="clearsel">Clear letters</button>' +
+      '<button type="button" class="tbtn" data-a="undo">Undo word</button><button type="button" class="tbtn" data-a="hint">Hint</button><button type="button" class="tbtn" data-a="new">New puzzle</button>';
+    if (!pz) { say('Sorry, we could not make a puzzle. Please press New puzzle.', 'err'); return; }
+    var used = {}, found = [], sel = [], hintCell = -1, done = false, drag = null, i, html = '';
+    for (i = 0; i < R * R; i++) html += '<button type="button" class="w" data-i="' + i + '"></button>';
+    ctx.board.innerHTML = '<div class="wcur" id="w-cur" aria-live="polite"></div><div class="wb" style="grid-template-columns:repeat(' + R + ',1fr)" role="group" aria-label="Letter grid">' + html + '</div>' +
+      '<ul class="wfound" id="w-found" aria-label="Words found"></ul>';
+    var wb = ctx.board.querySelector('.wb'), els = wb.querySelectorAll('.w');
+    function adj(a, b) { var d = Math.abs(a - b); return d === R || (d === 1 && Math.floor(a / R) === Math.floor(b / R)); }
+    function wordOf(path) { return path.map(function (c) { return pz.letters[c]; }).join(''); }
+    function paint() {
+      var left = 0;
+      for (var k = 0; k < R * R; k++) {
+        var u = used[k] !== undefined, s = sel.indexOf(k);
+        els[k].className = 'w' + (u ? ' used' : '') + (s >= 0 ? ' sel' : '') + (k === hintCell ? ' hint' : '');
+        if (u) els[k].style.setProperty('--rc', 'var(--r' + (used[k] % 8) + ')'); else els[k].style.removeProperty('--rc');
+        els[k].innerHTML = esc(pz.letters[k]) + (s >= 0 ? '<span class="ord" aria-hidden="true">' + (s + 1) + '</span>' : '');
+        els[k].setAttribute('aria-label', 'Letter ' + pz.letters[k] + ', row ' + (Math.floor(k / R) + 1) + ', column ' + (k % R + 1) + (u ? ', used' : s >= 0 ? ', selected ' + (s + 1) : ''));
+        if (!u) left++;
+      }
+      document.getElementById('w-cur').textContent = sel.length ? wordOf(sel) : '';
+      document.getElementById('w-left').textContent = 'Letters left: ' + left;
+      document.getElementById('w-found').innerHTML = found.map(function (f, n) { return '<li style="--rc:var(--r' + (n % 8) + ')">' + esc(f.word) + '</li>'; }).join('');
+      if (!done && left === 0) { done = true; won('Every letter used!'); }
+    }
+    function press(k) {            // tap, or the start of a drag
+      if (used[k] !== undefined || done) return;
+      hintCell = -1;
+      var at = sel.indexOf(k), last = sel[sel.length - 1];
+      if (!sel.length) sel = [k];
+      else if (k === last) { /* a tap with no drag removes it, on release */ }
+      else if (at >= 0) sel = sel.slice(0, at + 1);
+      else if (adj(last, k)) sel.push(k);
+      else sel = [k];
+      say(''); paint();
+    }
+    function over(k) {             // while dragging
+      if (used[k] !== undefined || done || !sel.length) return;
+      var last = sel[sel.length - 1];
+      if (k === last) return;
+      drag.moved = true;
+      if (sel.length >= 2 && k === sel[sel.length - 2]) sel.pop();
+      else if (sel.indexOf(k) < 0 && adj(last, k)) sel.push(k);
+      else return;
+      paint();
+    }
+    wb.onpointerdown = function (e) {
+      var b = e.target.closest('.w'); if (!b || done) return;
+      e.preventDefault(); touch();
+      var k = +b.dataset.i;
+      drag = { moved: false, wasLast: sel.length > 0 && sel[sel.length - 1] === k };
+      try { wb.setPointerCapture(e.pointerId); } catch (x) { /* fine without */ }
+      press(k);
+    };
+    wb.onpointermove = function (e) {
+      if (!drag) return;
+      var el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest && el.closest('.w');
+      if (b && wb.contains(b)) over(+b.dataset.i);
+    };
+    wb.onpointerup = wb.onpointercancel = function () {
+      if (drag && drag.wasLast && !drag.moved && sel.length) { sel.pop(); paint(); }   // tapping the last letter again takes it off
+      drag = null;
+    };
+    wb.onkeydown = function (e) {
+      var b = e.target.closest('.w');
+      if (e.key === 'Escape') { sel = []; hintCell = -1; paint(); return; }
+      if (!b || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); touch();
+      var k = +b.dataset.i;
+      if (sel.length && sel[sel.length - 1] === k) { sel.pop(); paint(); } else press(k);
+    };
+    ctx.btns.onclick = function (e) {
+      var b = e.target.closest('[data-a]'); if (!b) return; touch();
+      var a = b.dataset.a;
+      if (a === 'new') { mountWend(); return; }
+      if (done) return;
+      hintCell = -1;
+      if (a === 'clearsel') { sel = []; say(''); paint(); return; }
+      if (a === 'undo') {
+        var f = found.pop();
+        if (!f) { say('No words to undo yet.'); return; }
+        f.cells.forEach(function (c) { delete used[c]; });
+        sel = []; say('Took back "' + f.word.toUpperCase() + '".'); paint(); return;
+      }
+      if (a === 'hint') {
+        var free = pz.words.filter(function (w) { return w.cells.every(function (c) { return used[c] === undefined; }); });
+        if (!free.length) { say('Some of the words you found do not fit the puzzle. Try Undo word.', 'err'); return; }
+        var w = free[Math.floor(Math.random() * free.length)];
+        hintCell = w.cells[0]; sel = []; say('Hint: a ' + w.word.length + '-letter word starts at the dashed letter.'); paint(); return;
+      }
+      /* check word */
+      var word = wordOf(sel);
+      if (sel.length < 3) { say('A word needs at least 3 letters. Tap or drag across touching letters.', 'err'); return; }
+      if (Puzzles.isWord(word)) {
+        found.push({ word: word, cells: sel.slice() });
+        sel.forEach(function (c) { used[c] = found.length - 1; });
+        sel = []; say('Found "' + word.toUpperCase() + '".', 'ok');
+      } else {
+        sel = []; say('"' + word.toUpperCase() + '" is not one of our words. Try another path.', 'err');
+      }
+      paint();
+    };
+    paint();
+  }
+
+  /* ---------- routing ---------- */
+  function draw() {
+    stopTimer();
+    var k = route();
+    if (k) viewGame(k); else body.innerHTML = viewList();
+  }
+  window.addEventListener('hashchange', function () { if (!AppSession.isEnded()) { draw(); window.scrollTo(0, 0); } });
+  draw();
+});
+</script>
+</body>
+</html>

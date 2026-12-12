@@ -113,15 +113,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:
 footer b { color:var(--navy); }
 
 
-.tools { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); max-width:900px; }
-li.tcard { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:12px; }
-li.tcard:hover { border-color:var(--amber); }
-a.tool { display:flex; flex-direction:column; gap:8px; flex:1; padding:20px 22px 12px; text-decoration:none; color:inherit; border-radius:12px 12px 0 0; }
-a.tool:focus-visible { outline:2px solid var(--amber); outline-offset:-2px; }
-.tfoot { padding:0 22px 16px; }
-.viewcode { background:transparent; border:1px solid var(--border); color:var(--navy); border-radius:8px; padding:5px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
-.viewcode:hover { background:var(--border); }
-.viewcode:focus-visible, .cw-x:focus-visible, .cw-btn:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.tbtn:focus-visible, .btn:focus-visible, .cw-x:focus-visible, .cw-btn:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
 dialog.cw { width:min(920px,calc(100% - 24px)); max-height:calc(100% - 24px); padding:0; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
 dialog.cw[open] { display:flex; flex-direction:column; }
 dialog.cw::backdrop { background:rgba(0,0,0,0.65); }
@@ -137,19 +129,32 @@ dialog.cw::backdrop { background:rgba(0,0,0,0.65); }
 .cw-note { margin:0; padding:10px 16px; font-size:13.5px; color:var(--sub); border-bottom:1px solid var(--border); }
 .cw-code { margin:0; padding:14px 16px; overflow:auto; flex:1; min-height:160px; background:var(--panel); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.5; tab-size:4; white-space:pre; color:var(--text); }
 .cw-status { padding:8px 16px; font-size:13px; color:var(--sub); border-top:1px solid var(--border); min-height:1.2em; }
-a.tool p { margin:0; color:var(--sub); font-size:14.5px; }
-.go { align-self:flex-start; font-weight:600; color:var(--navy); border-bottom:2px solid var(--amber); font-size:14px; margin-top:4px; }
 .tag { display:inline-block; align-self:flex-start; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
 
 /* tools made by brAIght (from the admin "New tool") */
-.lcard { display:flex; flex-direction:column; gap:8px; height:100%; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px 22px; }
-.lcard h3 { margin:2px 0 0; }
+/* one tool per row, the same layout as My Learning */
+.lgrid { list-style:none; margin:0; padding:0; display:grid; gap:0; grid-template-columns:minmax(0,1fr); }
+.lgrid > li { border-bottom:1px solid var(--border); }
+.lgrid > li:first-child { border-top:1px solid var(--border); }
+.lcard { display:grid; grid-template-columns:200px minmax(0,1fr) auto; grid-template-areas:"thumb main actions"; gap:6px 22px; align-items:start; padding:18px 6px; }
+.lc-thumb { grid-area:thumb; position:relative; width:200px; aspect-ratio:16/10; border-radius:8px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--navy); overflow:hidden; }
+.lc-thumb svg { width:46%; height:46%; opacity:.82; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.lc-thumb.t-python { background:linear-gradient(135deg,rgba(122,148,113,.34),rgba(122,148,113,.08)); }
+.lc-thumb.t-genai { background:linear-gradient(135deg,rgba(200,155,92,.36),rgba(200,155,92,.08)); }
+.lc-thumb.t-data { background:linear-gradient(135deg,rgba(43,74,107,.30),rgba(43,74,107,.07)); }
+.lc-thumb.t-other { background:linear-gradient(135deg,rgba(135,147,163,.32),rgba(135,147,163,.08)); }
+.lc-dur { position:absolute; right:6px; bottom:6px; background:rgba(23,50,79,.82); color:#fff; font-size:12.5px; font-weight:600; padding:1px 7px; border-radius:4px; }
+.lc-main { grid-area:main; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.lcard h3 { font-size:17px; margin:2px 0 0; }
+.lc-desc { margin:0; color:var(--sub); font-size:14.5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.lc-actions { grid-area:actions; display:flex; flex-direction:column; gap:8px; align-items:stretch; justify-self:end; min-width:164px; }
+.lc-actions .btn, .lc-actions .tbtn { text-align:center; white-space:nowrap; }
+@media (max-width:820px) { .lcard { grid-template-columns:160px minmax(0,1fr); grid-template-areas:"thumb main" "actions actions"; } .lc-thumb { width:160px; } .lc-actions { flex-direction:row; flex-wrap:wrap; justify-self:start; min-width:0; } }
+@media (max-width:560px) { .lcard { grid-template-columns:minmax(0,1fr); grid-template-areas:"thumb" "main" "actions"; } .lc-thumb { width:100%; max-width:200px; } }
 .lc-meta { font-size:13px; color:var(--sub); }
-.lc-desc { margin:0; color:var(--sub); font-size:14.5px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; flex:1; }
 .lc-chips { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 .chip { font-size:11.5px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
 .chip.brand { color:var(--navy); border-color:var(--amber); background:rgba(200,155,92,0.2); }
-.lc-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px; }
 .btn.small { padding:7px 14px; font-size:14px; }
 .tbtn { background:transparent; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
 .tbtn:hover { background:var(--border); }
@@ -283,7 +288,36 @@ UserPage.start(function (user, root) {
   function byId(id) { for (var i = 0; i < tools.length; i++) if (String(tools[i].id) === String(id)) return tools[i]; return null; }
   function safeHttps(u) { return typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u); }
 
-  /* ---------- list ---------- */
+  /* ---------- list: one tool per row, like My Learning ---------- */
+  var ICONS = {                     // picture tile for each topic of a tool made in the admin page
+    python: '<path d="M18 17l-9 11 9 11M38 17l9 11-9 11M31 12l-6 32"/>',
+    genai: '<path d="M26 8l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M44 8v8M40 12h8"/>',
+    data: '<path d="M10 46V10M10 46h38"/><path d="M18 38V30M28 38V20M38 38V26"/>',
+    other: '<path d="M10 12h15a5 5 0 0 1 5 5v27a4 4 0 0 0-4-4H10zM48 12H33a5 5 0 0 0-5 5v27a4 4 0 0 1 4-4h16z"/>'
+  };
+  var BUILTIN = [
+    { key: 'daily_phrases', href: 'DailyPhraseTranslator.html', tag: 'Language', tone: 'genai', title: 'Daily phrase translator', cta: 'Open translator',
+      desc: 'Pick a language and see 25 everyday English sentences next to their translation.',
+      icon: '<path d="M8 12h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H20l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path d="M40 22h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-7-6h-8"/>' },
+    { key: 'safe_ai_checker', href: 'SafeAIChecker.html', tag: 'Safety', tone: 'python', title: 'Safe AI checker', cta: 'Open checker',
+      desc: 'Type a sentence you plan to send to an AI chatbot and see if it is safe to send.',
+      icon: '<path d="M28 6l16 6v12c0 12-7 20-16 24C19 44 12 36 12 24V12z"/><path d="M20 27l6 6 11-13"/>' },
+    { key: 'password_safety', href: 'SafePasswords.html', tag: 'Safety', tone: 'data', title: 'Safe passwords', cta: 'Open safe passwords',
+      desc: 'Build a strong password from random pieces and learn the do’s and don’ts.',
+      icon: '<rect x="12" y="24" width="32" height="22" rx="4"/><path d="M18 24v-6a10 10 0 0 1 20 0v6"/><circle cx="28" cy="35" r="3"/>' }
+  ];
+  function builtinRow(b) {
+    return '<li><article class="lcard"><div class="lc-thumb t-' + b.tone + '" aria-hidden="true"><svg viewBox="0 0 56 56">' + b.icon + '</svg></div>' +
+      '<div class="lc-main"><div class="lc-chips"><span class="chip brand">brAIght</span><span class="chip">' + esc(b.tag) + '</span></div>' +
+      '<h3>' + esc(b.title) + '</h3><p class="lc-desc">' + esc(b.desc) + '</p></div>' +
+      '<div class="lc-actions"><a class="btn small" href="' + esc(b.href) + '">' + esc(b.cta) + '</a>' +
+      '<button type="button" class="tbtn" data-code="' + esc(b.key) + '" aria-label="View code for ' + esc(b.title) + '">View code</button></div></article></li>';
+  }
+  function thumb(t) {
+    var k = ICONS[t.topic] ? t.topic : 'other';
+    return '<div class="lc-thumb t-' + k + '" aria-hidden="true"><svg viewBox="0 0 56 56">' + ICONS[k] + '</svg>' +
+      (t.duration ? '<span class="lc-dur">' + esc(t.duration) + '</span>' : '') + '</div>';
+  }
   function toolCard(t) {
     var meta = [t.duration, t.price].filter(Boolean).map(esc).join(' · ');
     var bar = '';
@@ -295,26 +329,17 @@ UserPage.start(function (user, root) {
     var action = t.lessonCount > 0
       ? '<a class="btn small" href="#tool-' + esc(t.id) + '">' + (t.doneCount > 0 ? 'Continue' : 'Open tool') + '</a>'
       : '<span class="chip">Lessons coming soon</span>';
-    return '<li><article class="lcard"><div class="lc-chips"><span class="chip brand">brAIght</span>' +
+    return '<li><article class="lcard">' + thumb(t) +
+      '<div class="lc-main"><div class="lc-chips"><span class="chip brand">brAIght</span>' +
       '<span class="chip">' + esc(TOPICS[t.topic] || t.topic) + '</span><span class="chip">' + esc(LEVELS[t.level] || t.level) + '</span></div>' +
       '<h3>' + esc(t.title) + '</h3>' + (meta ? '<div class="lc-meta">' + meta + '</div>' : '') +
-      (t.description ? '<p class="lc-desc">' + esc(t.description) + '</p>' : '') + bar +
+      (t.description ? '<p class="lc-desc">' + esc(t.description) + '</p>' : '') + bar + '</div>' +
       '<div class="lc-actions">' + action + '</div></article></li>';
   }
   function viewList() {
     return '<div class="hero"><div class="kicker">My Tools</div><h1>Your tools</h1>' +
       '<p class="lede">Handy tools to use alongside your program.</p></div>' +
-      '<section class="block"><ul class="tools">' +
-      '<li class="tcard"><a class="tool" href="DailyPhraseTranslator.html"><span class="tag">Language</span><h3>Daily phrase translator</h3>' +
-      '<p>Pick a language and see 25 everyday English sentences next to their translation.</p><span class="go">Open the translator</span></a>' +
-      '<div class="tfoot"><button type="button" class="viewcode" data-code="daily_phrases" aria-label="View code for Daily phrase translator">View code</button></div></li>' +
-      '<li class="tcard"><a class="tool" href="SafeAIChecker.html"><span class="tag">Safety</span><h3>Safe AI checker</h3>' +
-      '<p>Type a sentence you plan to send to an AI chatbot and see if it is safe to send.</p><span class="go">Open the checker</span></a>' +
-      '<div class="tfoot"><button type="button" class="viewcode" data-code="safe_ai_checker" aria-label="View code for Safe AI checker">View code</button></div></li>' +
-      '<li class="tcard"><a class="tool" href="SafePasswords.html"><span class="tag">Safety</span><h3>Safe passwords</h3>' +
-      '<p>Build a strong password from random pieces and learn the do&rsquo;s and don&rsquo;ts.</p><span class="go">Open safe passwords</span></a>' +
-      '<div class="tfoot"><button type="button" class="viewcode" data-code="password_safety" aria-label="View code for Safe passwords">View code</button></div></li>' +
-      tools.map(toolCard).join('') + '</ul></section>';
+      '<section class="block"><ul class="lgrid">' + BUILTIN.map(builtinRow).join('') + tools.map(toolCard).join('') + '</ul></section>';
   }
 
   /* ---------- tool view (same player as My Learning) ---------- */

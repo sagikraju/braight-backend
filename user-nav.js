@@ -16,10 +16,11 @@
   }
 
   // "My Workspace" goes to the page for this user's type.
-  var home = 'Workspace.html';
+  var home = 'Workspace.html', userType = '';
   try {
     var u = JSON.parse(sessionStorage.getItem('braight_user') || 'null');
     var t = String((u && u.userType) || '').toLowerCase().replace(/\s+/g, '');
+    userType = t;
     if (t === 'student') home = 'StudentWorkspace.html';
     else if (t === 'jobseeker') home = 'JobseekerWorkspace.html';
   } catch (e) { /* keep the fallback */ }
@@ -31,8 +32,9 @@
     { label: 'My Payments', href: 'MyPayments.html' },
     { label: 'My Subscriptions', href: 'MySubscriptions.html' },
     { label: 'My Documents', href: 'MyDocuments.html' },
-    { label: 'My Tools', href: 'MyTools.html', match: ['dailyphrasetranslator.html', 'safeaichecker.html', 'safepasswords.html'] }
-  ];
+    { label: 'My Tools', href: 'MyTools.html', match: ['dailyphrasetranslator.html', 'safeaichecker.html', 'safepasswords.html'] },
+    { label: 'My Games', href: 'MyGames.html', only: 'student' }      // students only
+  ].filter(function (l) { return !l.only || l.only === userType; });
 
   var current = (location.pathname.split('/').pop() || '').toLowerCase();
 
