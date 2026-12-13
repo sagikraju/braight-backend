@@ -204,6 +204,18 @@ def health():
         return jsonify({"status": "error"}), 500
 
 
+def password_problem(pw):
+    """Password rules (keep in step with passwordProblem() in NewUser, ResetPassword and SetPassword).
+    Returns an error message, or None if the password is strong enough."""
+    if len(pw) < 8:
+        return "Password must be at least 8 characters."
+    if not re.search(r"[A-Z]", pw):
+        return "Password must include at least one uppercase letter (A to Z)."
+    if not re.search(r"[^A-Za-z0-9\s]", pw):
+        return "Password must include at least one special character, for example ! @ # $ %."
+    return None
+
+
 @app.route("/api/signup", methods=["POST"])
 def signup():
     data = request.get_json(silent=True) or {}
@@ -217,8 +229,9 @@ def signup():
         return jsonify({"error": "All fields are required."}), 400
     if user_type not in ALLOWED_SIGNUP_TYPES:
         return jsonify({"error": "User type must be Student or Jobseeker."}), 400
-    if len(password) < 8:
-        return jsonify({"error": "Password must be at least 8 characters."}), 400
+    problem = password_problem(password)
+    if problem:
+        return jsonify({"error": problem}), 400
 
     password_hash = generate_password_hash(password)
     try:
@@ -1161,8 +1174,9 @@ def change_password():
 
     if not username or not old_password or not new_password:
         return jsonify({"error": "All fields are required."}), 400
-    if len(new_password) < 8:
-        return jsonify({"error": "New password must be at least 8 characters."}), 400
+    problem = password_problem(new_password)
+    if problem:
+        return jsonify({"error": problem.replace("Password", "New password", 1)}), 400
     if new_password == old_password:
         return jsonify({"error": "New password must be different from the current one."}), 400
 
@@ -1345,10 +1359,13 @@ def reset_password():
     new_password = data.get("newPassword")
     if not isinstance(token, str) or not token.strip() or len(token) > 200:
         return jsonify({"error": "This reset link is not valid."}), 400
-    if not isinstance(new_password, str) or len(new_password) < 8:
+    if not isinstance(new_password, str):
         return jsonify({"error": "Password must be at least 8 characters."}), 400
     if len(new_password) > 200:
         return jsonify({"error": "Password is too long."}), 400
+    problem = password_problem(new_password)
+    if problem:
+        return jsonify({"error": problem}), 400
 
     try:
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:

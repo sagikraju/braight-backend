@@ -144,6 +144,11 @@ nav a.active, .nav a.active, header a.active {
           <div class="form-group">
             <label for="password">Password</label>
             <input type="password" id="password" name="password" autocomplete="new-password" required>
+            <p class="hint">Use at least 8 characters, with at least one uppercase letter and one special character (for example ! @ # $ %).</p>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" required>
           </div>
           <div class="form-group">
             <label for="user-type">User Type</label>
@@ -175,11 +180,24 @@ nav a.active, .nav a.active, header a.active {
 // your laptop's LAN IP instead, e.g. http://192.168.1.23:5000
 const API_BASE = "https://braight-backend.onrender.com";
 
+function passwordProblem(p) {
+  if (p.length < 8) return 'Password must be at least 8 characters.';
+  if (!/[A-Z]/.test(p)) return 'Password must include at least one uppercase letter (A to Z).';
+  if (!/[^A-Za-z0-9\s]/.test(p)) return 'Password must include at least one special character, for example ! @ # $ %.';
+  return '';
+}
+
 document.getElementById('signup-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   const errorBox = document.getElementById('signup-error');
   const submitBtn = document.getElementById('signup-submit');
   errorBox.style.display = 'none';
+  const pw = document.getElementById('password').value;
+  const problem = passwordProblem(pw);
+  if (problem) { errorBox.textContent = problem; errorBox.style.display = 'block'; document.getElementById('password').focus(); return; }
+  if (pw !== document.getElementById('confirm-password').value) {
+    errorBox.textContent = 'The two passwords do not match.'; errorBox.style.display = 'block'; document.getElementById('confirm-password').focus(); return;
+  }
   submitBtn.disabled = true;
   submitBtn.textContent = 'Creating account\u2026';
 
