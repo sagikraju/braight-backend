@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{visibility:hidden}</style>
 <title>Sign Up — brAIght</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -89,6 +90,23 @@ nav a.active, .nav a.active, header a.active {
   text-underline-offset: 6px !important;
 }
 </style>
+<script>
+// Direct-access guard: this page opens only when reached from Login.html.
+// (Reload is allowed through a per-tab flag.) Anything else is sent to the login page.
+(function(){
+  var KEY='braight_gate_newuser', ok=false;
+  try {
+    if (sessionStorage.getItem(KEY)==='1') ok=true;
+    else if (document.referrer) {
+      var r=new URL(document.referrer);
+      var p=r.pathname.split('/').pop().toLowerCase().replace(/\.html$/,'');
+      if (r.origin===location.origin && p==='login') { ok=true; sessionStorage.setItem(KEY,'1'); }
+    }
+  } catch(e) {}
+  if (!ok) { location.replace('Login.html'); return; }
+  document.documentElement.style.visibility='visible';
+})();
+</script>
 </head>
 <body>
 <header>
