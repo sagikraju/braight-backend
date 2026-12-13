@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About us — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --mk1:#7A9471; --mk2:#C89B5C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --mk1:#9CB79A; --mk2:#D9B77C;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --mk1:#9CB79A; --mk2:#D9B77C;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+.brand.active, header a.brand.active { text-decoration:none !important; }
+nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; }
+nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+nav a.on { color:var(--navy); border-bottom-color:var(--amber); }
+
+.page { display:none; }
+.page.active { display:block; }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(32px,5.2vw,50px); line-height:1.1; }
+h2 { font-size:clamp(22px,3vw,30px); line-height:1.18; margin-bottom:6px; }
+h3 { font-size:17px; line-height:1.3; margin:0; }
+.lede { font-size:clamp(16px,2vw,19px); color:var(--sub); max-width:60ch; margin:16px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+
+.hero { padding:56px 0 40px; }
+.tag { font-family:'Source Serif 4',Georgia,serif; font-style:italic; color:var(--navy-soft); font-size:clamp(16px,2.1vw,20px); margin-top:12px; }
+
+section.block { padding:40px 0; border-top:1px solid var(--border); }
+
+.grid { display:grid; gap:18px; }
+.cols-2 { grid-template-columns:1fr 1fr; }
+.cols-3 { grid-template-columns:repeat(3,1fr); }
+.cols-4 { grid-template-columns:repeat(4,1fr); }
+.cols-5 { grid-template-columns:repeat(5,1fr); }
+.cols-6 { grid-template-columns:repeat(6,1fr); }
+
+.card {
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:22px 18px; text-align:center; text-decoration:none; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  min-height:150px;
+}
+.card:hover { border-color:var(--moss); }
+.card .icon { width:34px; height:34px; color:var(--icon); }
+.card .icon svg { width:100%; height:100%; display:block; }
+.card .glabel { font-size:11.5px; letter-spacing:0.06em; color:var(--label); font-weight:600; text-transform:uppercase; }
+.card .gtitle { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); font-size:16.5px; line-height:1.28; }
+
+.path-card { text-align:left; align-items:flex-start; gap:8px; padding:26px 22px; }
+.path-card .dot { width:12px; height:12px; border-radius:50%; background:var(--moss); margin-bottom:6px; }
+.path-card:nth-child(2) .dot { background:var(--amber); }
+.path-card:nth-child(3) .dot { background:var(--navy-soft); }
+.path-card p { margin:4px 0 10px; color:var(--sub); font-size:15px; }
+.go { font-weight:600; color:var(--navy); border-bottom:2px solid var(--amber); font-size:14px; }
+
+.field { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+.field .lab { color:var(--label); font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; margin-bottom:4px; }
+.field p { margin:0; color:var(--text); font-size:15px; }
+
+ul.points { list-style:none; padding:0; margin:0; max-width:64ch; }
+ul.points li { position:relative; padding-left:22px; margin-bottom:12px; color:var(--text); }
+ul.points li::before { content:""; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:var(--amber); }
+
+.cta { background:var(--navy); color:#F3F6FA; border-radius:14px; padding:38px 32px; margin:8px 0 56px; }
+.cta h2 { color:#F3F6FA; }
+.cta p { color:#C7D4E3; max-width:56ch; margin:0 0 20px; }
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:8px; }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+@media (max-width:860px) {
+  .cols-6, .cols-5, .cols-4, .cols-3, .cols-2 { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:520px) {
+  .cols-6, .cols-5, .cols-4, .cols-3, .cols-2 { grid-template-columns:1fr; }
+}
+
+
+/* about */
+.founder { display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+.avatar { width:96px; height:96px; border-radius:50%; background:var(--navy); color:#F3F6FA; display:flex; align-items:center; justify-content:center; font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:34px; flex:none; }
+.role { color:var(--moss); font-weight:600; margin-top:6px; }
+.job { padding:18px 0; border-top:1px solid var(--border); }
+.job:first-of-type { border-top:0; }
+.job .when { color:var(--label); font-size:13px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; }
+.job h3 { margin:2px 0 2px; }
+.job .org { color:var(--sub); font-size:15px; margin-bottom:8px; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.tags span { border:1px solid var(--border); background:var(--panel); border-radius:999px; padding:5px 13px; font-size:14px; color:var(--text); }
+</style>
+
+<style id="dynamic-active-tab">
+nav a.active, .nav a.active, header a.active {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 6px !important;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <a href="Login.html">Login</a>
+      <a href="AboutUs.html">About us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">About us</div>
+      <h1>Why brAIght exists</h1>
+      <p class="lede">brAIght helps teens learn to use generative AI the right way: check what it says, spot bias, protect their privacy, and learn with it instead of copying from it.</p>
+    </div>
+
+    <section class="block">
+      <div class="kicker">Founder</div>
+      <div class="founder">
+        <div class="avatar" aria-hidden="true">KR</div>
+        <div>
+          <h2 style="margin-bottom:0">Krishna Raju</h2>
+          <div class="role">Founder, brAIght</div>
+          <div class="lede" style="margin-top:8px">Hyderabad, India. Currently Team Lead, Database, Data Engineering and AI.</div>
+        </div>
+      </div>
+      <p class="lede" style="margin-top:22px">Krishna brings more than 22 years of experience across database management, business intelligence and analytics in the energy, investment banking and insurance domains. He has built data pipelines and dashboards for senior leadership, applied generative AI to data quality and reporting, and spent years mentoring analysts and teams. brAIght grew out of the belief that teens should learn to use AI safely and well, with the same care for checking facts and protecting data that good practitioners apply at work.</p>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Experience</div>
+      <h2>Over two decades in data and AI</h2>
+
+      <div class="job">
+        <div class="when">Feb 2021 to present</div>
+        <h3>Team Lead, Database, Data Engineering and AI</h3>
+        <div class="org">Cloudfront Technologies, Hyderabad</div>
+        <ul class="points">
+          <li>Builds scalable data pipelines on Snowflake and DBT, with automated testing and version-controlled deployments.</li>
+          <li>Migrated and integrated Oracle and SQL Server data into Snowflake for business and finance reporting.</li>
+          <li>Led an Oracle performance optimization team that improved SQL and PL/SQL query performance by 60%.</li>
+          <li>Designed Python data visualizations for a US Energy Sector Data Insights initiative.</li>
+          <li>Mentors Data and AI analyst teams on Python, SQL and PL/SQL.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Jul 2007 to Oct 2020</div>
+        <h3>Lead Data Management Analyst</h3>
+        <div class="org">Wells Fargo India Solutions, Hyderabad (grew from Software Engineer to Senior Software Engineer to Lead)</div>
+        <ul class="points">
+          <li>Led data domain governance and reporting across multiple business domains.</li>
+          <li>Delivered interactive dashboards and KPI reports for senior leadership, with automated SSIS ETL workflows.</li>
+          <li>Built AI-powered data quality frameworks with generative AI to detect anomalies and standardize unstructured data.</li>
+          <li>Used generative AI to automate insights, summaries and narrative reporting for BI dashboards.</li>
+          <li>Mentored junior analysts; received multiple Team Spotlight and Manager Spotlight awards.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Aug 2005 to Jun 2007</div>
+        <h3>Senior Software Engineer</h3>
+        <div class="org">HCL Technologies, Bengaluru</div>
+        <ul class="points">
+          <li>Built SQL and PL/SQL business intelligence solutions for an investment banking platform.</li>
+          <li>Met strict client timelines and SLAs, and led knowledge transfer during a platform transition.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="when">Mar 2004 to Jul 2005</div>
+        <h3>Software Trainee, then Software Engineer</h3>
+        <div class="org">Packetware Technologies India, Hyderabad</div>
+        <ul class="points">
+          <li>Developed Oracle and MySQL telecom applications, with PL/SQL and ETL solutions and database performance tuning.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">Skills and education</div>
+      <h2>What Krishna works with</h2>
+      <div class="tags">
+        <span>Python</span><span>SQL and PL/SQL</span><span>Snowflake</span><span>DBT</span><span>Power BI</span><span>SSIS</span><span>Generative AI</span><span>Data governance</span><span>Team mentoring</span>
+      </div>
+      <p class="lede" style="margin-top:20px">Education: MBA, Osmania University, Hyderabad.</p>
+    </section>
+
+    <div class="cta">
+      <h2>Talk to us</h2>
+      <p>Schools and students, freshers and job seekers: tell us what you are looking for and we will reply.</p>
+      <a class="btn" href="mailto:info@braight.in">info@braight.in</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div><a href="mailto:info@braight.in" style="color:inherit;text-decoration:none">info@braight.in</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  const path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  document.querySelectorAll('nav a, .nav a, header a').forEach(a=>{
+    const href=(a.getAttribute('href')||'').split('#')[0].split('?')[0].toLowerCase();
+    if(!href || href.startsWith('http')) return;
+    const target=href.split('/').pop()||'index.html';
+    const rawHref=a.getAttribute('href')||'';
+    const hashPart=rawHref.indexOf('#')>-1?rawHref.slice(rawHref.indexOf('#')):'';
+    if(hashPart){const on=(path==='index.html'||path==='')&&location.hash===hashPart;a.classList.toggle('active',on);a.setAttribute('aria-current',on?'page':'false');return;}
+    const isHome=false;
+    const isMatch=target===path;
+    a.classList.toggle('active',isHome||isMatch);
+    a.setAttribute('aria-current',(isHome||isMatch)?'page':'false');
+  });
+})();
+</script>
+
+</body>
+</html>
