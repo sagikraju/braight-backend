@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Learning is Fun — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34; --mk1:#7A9471; --mk2:#C89B5C;
+  --r0:#F2C5B8; --r1:#F7E1A6; --r2:#BFD8B8; --r3:#B7D0E8; --r4:#D9C3E6; --r5:#F3BBD2; --r6:#BDE3DF; --r7:#D8D2C4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+    --r0:#7A4A40; --r1:#6E5F2E; --r2:#3F5E3F; --r3:#36526E; --r4:#5B4470; --r5:#70405A; --r6:#2F6360; --r7:#55524A;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+  --r0:#7A4A40; --r1:#6E5F2E; --r2:#3F5E3F; --r3:#36526E; --r4:#5B4470; --r5:#70405A; --r6:#2F6360; --r7:#55524A;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
+header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+header nav a:hover { color:var(--navy); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.logout-btn:hover { background:var(--border); }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(28px,4.4vw,40px); line-height:1.12; }
+h2 { font-size:clamp(20px,2.6vw,24px); line-height:1.2; }
+h3 { font-size:17px; line-height:1.3; }
+.lede { font-size:clamp(16px,2vw,18px); color:var(--sub); max-width:64ch; margin:14px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+.hero { padding:44px 0 24px; }
+.block { padding:26px 0; border-top:1px solid var(--border); }
+
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:10px 20px; border-radius:8px; font-family:inherit; font-size:15px; border:none; cursor:pointer; }
+.btn[disabled] { opacity:0.6; cursor:default; }
+.btn.small { padding:7px 14px; font-size:14px; }
+.btn:focus-visible, .tbtn:focus-visible, .back:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.tbtn { background:transparent; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.tbtn:hover { background:var(--border); }
+.tbtn[disabled] { opacity:0.55; cursor:default; }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+/* Learning is Fun */
+.fz-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.starchip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:var(--panel); border-radius:999px; padding:5px 14px; font-weight:600; color:var(--navy); font-size:14px; }
+.starchip .s { color:var(--amber); font-size:16px; }
+.back { display:inline-block; margin:0 0 14px; color:var(--sub); text-decoration:none; font-weight:600; font-size:14.5px; background:none; border:none; padding:0; cursor:pointer; font-family:inherit; }
+.back:hover { color:var(--navy); text-decoration:underline; }
+.fz-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); margin-top:22px; }
+.fz-card { display:flex; flex-direction:column; gap:10px; text-decoration:none; border:1px solid var(--border); border-radius:14px; padding:20px; color:var(--text); position:relative; overflow:hidden; transition:transform .12s, box-shadow .12s; }
+.fz-card:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(23,50,79,.12); }
+.fz-card:focus-visible, .acard:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.fz-card .ic { width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.55); color:var(--navy); }
+.fz-card .ic svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.fz-card p { margin:0; color:var(--sub); font-size:15px; }
+.fz-card .cnt { font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--label); }
+.z-math { background:linear-gradient(135deg,rgba(122,148,113,.34),rgba(122,148,113,.07)); }
+.z-sci  { background:linear-gradient(135deg,rgba(200,155,92,.36),rgba(200,155,92,.07)); }
+.z-tech { background:linear-gradient(135deg,rgba(43,74,107,.30),rgba(43,74,107,.06)); }
+.z-study{ background:linear-gradient(135deg,rgba(162,90,140,.26),rgba(162,90,140,.06)); }
+.acards { list-style:none; margin:20px 0 0; padding:0; border-top:1px solid var(--border); }
+.acards li { border-bottom:1px solid var(--border); }
+.acard { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 18px; align-items:center; padding:16px 6px; text-decoration:none; color:inherit; }
+.acard:hover h3 { text-decoration:underline; }
+.acard p { margin:3px 0 0; color:var(--sub); font-size:15px; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.chip { font-size:12px; font-weight:600; border:1px solid var(--border); border-radius:999px; padding:1px 10px; color:var(--sub); background:var(--panel); }
+.go { font-weight:700; color:var(--navy); white-space:nowrap; }
+.how { margin:12px 0 0; padding-left:20px; color:var(--sub); font-size:15px; max-width:70ch; }
+.stage { margin-top:22px; border:1px solid var(--border); border-radius:14px; padding:22px; background:var(--panel); }
+.stage > :first-child { margin-top:0; } .stage > :last-child { margin-bottom:0; }
+.meta { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; color:var(--sub); font-size:14px; font-weight:600; margin-bottom:12px; }
+.qq { font:700 clamp(20px,3.4vw,26px)/1.35 'Source Serif 4',Georgia,serif; color:var(--navy); margin:6px 0 18px; overflow-wrap:anywhere; }
+.qq.small { font-size:clamp(16px,2.4vw,19px); font-family:'Source Sans 3',Arial,sans-serif; font-weight:600; }
+.opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+.opt { background:var(--bg); border:2px solid var(--border); color:var(--text); border-radius:10px; padding:12px 14px; font:inherit; font-size:16.5px; font-weight:600; cursor:pointer; text-align:left; min-height:48px; }
+.opt:hover:not([disabled]) { border-color:var(--navy-soft); }
+.opt[disabled] { cursor:default; }
+.opt.right { border-color:var(--ok); background:rgba(47,107,52,.14); }
+.opt.wrong { border-color:var(--danger); background:rgba(162,59,59,.13); }
+.opt:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+.fb { margin:16px 0 0; padding:12px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg); font-size:15.5px; }
+.fb.ok { border-color:var(--ok); } .fb.no { border-color:var(--danger); }
+.fb b.ok { color:var(--ok); } .fb b.no { color:var(--danger); }
+.row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0; }
+.big { font:700 clamp(34px,8vw,56px)/1.1 'Source Serif 4',Georgia,serif; color:var(--navy); letter-spacing:.04em; }
+.inp { padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; font-size:16px; max-width:100%; }
+.inp:focus-visible { outline:2px solid var(--amber); outline-offset:1px; }
+textarea.inp { width:100%; min-height:90px; resize:vertical; }
+label.lb { font-weight:600; color:var(--navy); font-size:14.5px; }
+.steps { margin:12px 0; padding-left:22px; } .steps li { margin:6px 0; }
+.note { font-size:14px; color:var(--sub); margin:12px 0 0; }
+.callbox { border-left:4px solid var(--amber); background:var(--bg); border-radius:0 8px 8px 0; padding:10px 14px; margin:14px 0; font-size:15px; }
+.callbox.warn { border-left-color:var(--danger); }
+.flip { width:100%; min-height:200px; border:2px solid var(--border); background:var(--bg); border-radius:14px; padding:22px; font:inherit; color:var(--text); text-align:left; cursor:pointer; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+.flip:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+.flip .hint { color:var(--label); font-size:13.5px; font-weight:600; }
+.flip .ans { color:var(--text); font-size:17px; }
+.sw { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+.sw button { width:62px; border:2px solid var(--border); background:var(--bg); color:var(--navy); border-radius:10px; padding:8px 0; font:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.sw button .v { font:700 26px 'Source Serif 4',Georgia,serif; } .sw button .w { font-size:12px; color:var(--sub); }
+.sw button.on { background:var(--amber); border-color:var(--amber); color:#17324F; } .sw button.on .w { color:#17324F; }
+.sw button:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+table.fz { border-collapse:collapse; width:100%; max-width:560px; margin:10px 0; font-size:15px; }
+table.fz th, table.fz td { border:1px solid var(--border); padding:6px 10px; text-align:left; } table.fz th { background:var(--bg); color:var(--navy); }
+table.fz td.mono { font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.08em; }
+.ring { width:180px; height:180px; position:relative; margin:6px auto; }
+.ring svg { width:100%; height:100%; transform:rotate(-90deg); } .ring circle { fill:none; stroke-width:10; }
+.ring .bg { stroke:var(--border); } .ring .fg { stroke:var(--amber); stroke-linecap:round; transition:stroke-dashoffset .25s linear; }
+.ring .t { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:700 34px 'Source Serif 4',Georgia,serif; color:var(--navy); }
+.det { border:1px solid var(--border); border-radius:10px; background:var(--bg); margin:10px 0; }
+.det summary { cursor:pointer; padding:12px 16px; font-weight:700; color:var(--navy); font-size:16.5px; }
+.det summary:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.det .inner { padding:0 16px 14px; } .det .inner h4 { margin:12px 0 4px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--label); }
+.det .inner ul, .det .inner ol { margin:4px 0; padding-left:20px; }
+.tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.tbtn.on { background:var(--navy); color:var(--bg); border-color:var(--navy); }
+.sent { font:700 clamp(18px,3vw,24px)/1.4 'Source Serif 4',Georgia,serif; color:var(--navy); margin:12px 0; }
+.sent .l { color:var(--amber); }
+@media (max-width:560px){ .acard { grid-template-columns:minmax(0,1fr); } .stage { padding:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<div class="user-layout">
+  <aside id="user-nav"></aside>
+  <main id="app">
+    <div class="wrap"><p class="lede">Loading…</p></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><a href="mailto:info@braight.in" style="color:inherit;text-decoration:none">info@braight.in</a></div>
+  </div>
+</footer>
+
+<script src="user-nav.js?v=4"></script>
+<script src="admin-session.js?v=3"></script>
+<script src="user-page.js?v=1"></script>
+<script>
+function esc(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function nl(s) { return esc(s).replace(/\n/g, '<br>'); }
+function rnd(n) { return Math.floor(Math.random() * n); }
+function pick(a) { return a[rnd(a.length)]; }
+function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+var stars = 0;
+try { stars = parseInt(sessionStorage.getItem('braight_fun_stars') || '0', 10) || 0; } catch (e) {}
+function addStars(n) {
+  stars += n;
+  try { sessionStorage.setItem('braight_fun_stars', String(stars)); } catch (e) {}
+  var s = document.getElementById('fz-stars'); if (s) s.textContent = stars;
+}
+
+/* One quiz engine for every multiple-choice activity. cfg.make() returns [{q, o:[..], a:index, why}] */
+function runQuiz(box, cfg) {
+  var items = cfg.make(), i = 0, score = 0;
+  function show() {
+    if (i >= items.length) return done();
+    var it = items[i], order = range(it.o.length);
+    if (!cfg.keepOrder) shuffle(order);
+    var h = '<div class="meta"><span>Question ' + (i + 1) + ' of ' + items.length + '</span><span>Score: ' + score + '</span></div>';
+    h += '<div class="qq' + (cfg.small ? ' small' : '') + '">' + nl(it.q) + '</div><div class="opts" role="group" aria-label="Answers">';
+    order.forEach(function (k) { h += '<button type="button" class="opt" data-k="' + k + '">' + esc(it.o[k]) + '</button>'; });
+    h += '</div><div class="fb-slot" aria-live="polite"></div>';
+    box.innerHTML = h;
+    var btns = box.querySelectorAll('.opt');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.getAttribute('data-k'), good = (k === it.a);
+        Array.prototype.forEach.call(btns, function (x) {
+          x.disabled = true;
+          if (+x.getAttribute('data-k') === it.a) x.classList.add('right');
+        });
+        if (good) score++; else b.classList.add('wrong');
+        var last = (i === items.length - 1);
+        box.querySelector('.fb-slot').innerHTML = '<div class="fb ' + (good ? 'ok' : 'no') + '"><b class="' + (good ? 'ok' : 'no') + '">' + (good ? 'Correct!' : 'Not quite.') + '</b> ' +
+          (good ? '' : 'The answer is <b>' + esc(it.o[it.a]) + '</b>. ') + esc(it.why || '') + '</div>' +
+          '<div class="row"><button type="button" class="btn small" id="qnext">' + (last ? 'See my score' : 'Next question') + '</button></div>';
+        var nx = box.querySelector('#qnext'); nx.focus();
+        nx.addEventListener('click', function () { i++; show(); });
+      });
+    });
+  }
+  function done() {
+    addStars(score);
+    var n = items.length, msg = score === n ? 'Perfect score! Brilliant!' : score >= n * 0.7 ? 'Great work!' : score >= n * 0.4 ? 'Good try. Play again to beat your score.' : 'Everyone starts somewhere. Try again!';
+    box.innerHTML = '<div class="meta"><span>Finished</span></div><div class="qq">You got ' + score + ' out of ' + n + '</div><p>' + msg + ' You earned <b>' + score + '</b> star' + (score === 1 ? '' : 's') + '.</p>' +
+      '<div class="row"><button type="button" class="btn small" id="again">Play again</button></div>';
+    box.querySelector('#again').addEventListener('click', function () { items = cfg.make(); i = 0; score = 0; show(); });
+    box.querySelector('#again').focus();
+  }
+  show();
+}
+
+/* ---------- generators ---------- */
+function mkOpts(c) {
+  var cand = shuffle([c + 1, c - 1, c + 2, c - 2, c + 10, c - 10, c + 5, c - 5, c + 3, c - 3, c * 2]), out = [c];
+  cand.forEach(function (x) { if (out.length < 4 && out.indexOf(x) < 0 && (c < 0 || x >= 0)) out.push(x); });
+  var f = 1; while (out.length < 4) { if (out.indexOf(c + 7 * f) < 0) out.push(c + 7 * f); f++; }
+  return out.map(String);
+}
+var QF = [
+  function () { var a = 11 + rnd(9), b = 3 + rnd(7), t = a - a % 10; return { q: a + ' × ' + b + ' = ?', c: a * b, why: 'Split it: (' + t + ' × ' + b + ') + (' + (a % 10) + ' × ' + b + ') = ' + (a * b) + '.' }; },
+  function () { var p = pick([5, 10, 20, 25, 50]), n = pick([40, 60, 80, 100, 120, 160, 200, 240, 400]), c = p * n / 100; return { q: p + '% of ' + n + ' = ?', c: c, why: p + '% of ' + n + ' = ' + n + ' × ' + p + '/100 = ' + c + '.' }; },
+  function () { var n = 11 + rnd(10); return { q: n + '² = ?', c: n * n, why: n + '² means ' + n + ' × ' + n + ' = ' + (n * n) + '.' }; },
+  function () { var n = 4 + rnd(12); return { q: '√' + (n * n) + ' = ?', c: n, why: n + ' × ' + n + ' = ' + (n * n) + ', so the square root of ' + (n * n) + ' is ' + n + '.' }; },
+  function () { var a = 3 + rnd(15), b = a + 1 + rnd(12); return { q: a + ' − ' + b + ' = ?', c: a - b, why: 'Going down ' + b + ' from ' + a + ' passes zero and lands on ' + (a - b) + '.' }; },
+  function () { var x = 2 + rnd(11), m = 2 + rnd(6), k = 1 + rnd(15); return { q: 'Find x:  ' + m + 'x + ' + k + ' = ' + (m * x + k), c: x, why: 'Subtract ' + k + ': ' + m + 'x = ' + (m * x) + '. Divide by ' + m + ': x = ' + x + '.' }; }
+];
+function makeQuickFire() {
+  var order = shuffle(range(QF.length)).concat(shuffle(range(QF.length)).slice(0, 4));
+  return order.map(function (k) { var g = QF[k](); return { q: g.q, o: mkOpts(g.c), a: 0, why: g.why }; });
+}
+function seqTerms(s, f, n) { var a = [s]; for (var i = 1; i < n; i++) a.push(f(a[i - 1], i)); return a; }
+var PT = [
+  function () { var s = 2 + rnd(19), d = 2 + rnd(8), t = seqTerms(s, function (p) { return p + d; }, 6); return { t: t, why: 'Add ' + d + ' each time.' }; },
+  function () { var s = 60 + rnd(40), d = 3 + rnd(7), t = seqTerms(s, function (p) { return p - d; }, 6); return { t: t, why: 'Subtract ' + d + ' each time.' }; },
+  function () { var r = pick([2, 3]), s = r === 2 ? 1 + rnd(5) : 1 + rnd(3), t = seqTerms(s, function (p) { return p * r; }, 6); return { t: t, why: 'Multiply by ' + r + ' each time.' }; },
+  function () { var n = 1 + rnd(8), t = range(6).map(function (k) { return (n + k) * (n + k); }); return { t: t, why: 'These are square numbers: ' + (n) + '², ' + (n + 1) + '², ' + (n + 2) + '² and so on.' }; },
+  function () { var n = 1 + rnd(5), t = range(6).map(function (k) { var m = n + k; return m * (m + 1) / 2; }); return { t: t, why: 'These are triangular numbers. The gap grows by 1 each time (+' + (n + 1) + ', +' + (n + 2) + ', +' + (n + 3) + '...).' }; },
+  function () { var a = 1 + rnd(5), b = 1 + rnd(5), t = [a, b]; while (t.length < 6) t.push(t[t.length - 1] + t[t.length - 2]); return { t: t, why: 'Each number is the sum of the two before it (like the Fibonacci sequence).' }; },
+  function () { var s = 5 + rnd(10), u = 5 + rnd(5), d = 2 + rnd(3), t = [s]; while (t.length < 6) t.push(t.length % 2 ? t[t.length - 1] + u : t[t.length - 1] - d); return { t: t, why: 'The pattern goes +' + u + ', −' + d + ', +' + u + ', −' + d + ' and repeats.' }; }
+];
+function makePatterns() {
+  var order = shuffle(range(PT.length)), res = [];
+  order.concat(shuffle(range(PT.length)).slice(0, 1)).forEach(function (k) {
+    var g = PT[k](), shown = g.t.slice(0, 5), c = g.t[5];
+    res.push({ q: 'What comes next?\n' + shown.join(',  ') + ',  ?', o: mkOpts(c), a: 0, why: g.why + ' So the next number is ' + c + '.' });
+  });
+  return res;
+}
+function fixedQuiz(src, labels) {
+  return function () {
+    return shuffle(src.slice()).map(function (x) {
+      return { q: x.q, o: x.o || labels, a: x.a, why: x.why };
+    });
+  };
+}
+
+/* ---------- static content ---------- */
+var WHY = [
+ {q:'Why is the sky blue?', a:'Sunlight is a mix of all colours. Air scatters the short blue waves far more than the long red ones, so blue light reaches your eyes from every part of the sky. At sunset the light crosses much more air, the blue is scattered away, and the reds and oranges are left.'},
+ {q:'Why does ice float on water?', a:'When water freezes, its molecules lock into an open, six-sided pattern that takes up more room. That makes ice about 9% less dense than liquid water, so it floats. This is rare: most solids sink in their own liquid.'},
+ {q:'Why do we get goosebumps?', a:'Tiny muscles at the base of each hair pull the hair upright. For our furry ancestors this trapped a warm layer of air and made them look bigger. We still do it when we are cold, scared or moved by music.'},
+ {q:'Why is the sea salty?', a:'Rain slowly dissolves tiny amounts of salts from rocks, and rivers carry them to the sea. Sea water evaporates, but the salt stays behind. Over millions of years the salt builds up. Rivers have salts too, just far too little to taste.'},
+ {q:'Why do we need leap years?', a:'Earth takes about 365.24 days to go round the Sun, not exactly 365. The extra 0.24 of a day adds up to about one day every four years, so we add 29 February. Without it, the calendar would slowly drift away from the seasons.'},
+ {q:'Why do we see lightning before we hear thunder?', a:'Light travels about 300,000 km every second. Sound travels only about 343 metres per second in air. Count the seconds between the flash and the bang, then divide by 3. That is roughly how many kilometres away the lightning is.'},
+ {q:'Why does the Moon have phases?', a:'The Moon makes no light of its own. The Sun always lights half of it. As the Moon goes around Earth (a full cycle takes about 29.5 days), we see different amounts of that lit half.'},
+ {q:'Why do onions make us cry?', a:'Cutting an onion breaks its cells and starts a chemical reaction that makes a gas. The gas reaches your eyes, and your eyes make tears to wash it away. A chilled onion releases the gas more slowly.'},
+ {q:'Why does a straw look bent in a glass of water?', a:'Light travels at different speeds in water and in air, so it changes direction when it passes from one to the other. This is called refraction. Your brain draws the straw where the light seems to come from.'},
+ {q:'Why do we need sleep?', a:'While you sleep, your brain sorts and stores what you learned, and your body repairs itself. Most teens need about 8 to 10 hours a night. Sleeping well before an exam often helps more than studying late.'},
+ {q:'Why does a rainbow have seven colours?', a:'It does not, really. A rainbow is a smooth band of colours that blend into each other. The number seven is a tradition: Isaac Newton picked it, partly because seven felt like a special number. VIBGYOR is the way many of us remember it.'},
+ {q:'Why does a phone get warm when it charges?', a:'Electric current always loses a little energy as heat when it flows through wires and chips. Charging fast, or using the phone while it charges, makes more heat. Heat is also bad for batteries, so avoid leaving a phone under a pillow while it charges.'}
+];
+
+var EXPS = [
+ {t:'Rainbow density jar', time:'10 minutes', mat:['Tall clear glass or jar','Honey (about 3 tablespoons)','Water with a few drops of food colour','Cooking oil','A spoon'],
+  steps:['Pour the honey into the glass first.','Hold the spoon upside down just above the honey. Slowly pour the coloured water over the back of the spoon so it lands gently.','Do the same with the oil.'],
+  see:'Three layers: honey at the bottom, coloured water in the middle and oil on top.',
+  why:'Density is how much stuff is packed into a space. Honey is denser than water, and water is denser than oil, so the heaviest liquid sinks and the lightest floats. Pouring slowly stops them from mixing.'},
+ {t:'Floating paper clip', time:'5 minutes', mat:['Bowl of water','A small paper clip','A small piece of tissue paper','A drop of dish soap'],
+  steps:['Lay the tissue on the water and gently put the paper clip on top of the tissue.','Wait. The tissue soaks up water and sinks, and the clip is left on the surface.','Now touch the water with a tiny drop of dish soap, away from the clip.'],
+  see:'The clip floats, even though steel is much denser than water. After the soap, it sinks.',
+  why:'Water molecules pull on each other and make a stretchy "skin" on the surface. This is surface tension, and it can hold up a light clip. Soap weakens the pull, so the skin breaks.'},
+ {t:'Red cabbage colour detective', time:'30 minutes (with an adult)', mat:['Red cabbage (a few leaves)','Hot water: an adult must handle this','Clear cups','Lemon juice, baking soda mixed in water, plain water'],
+  steps:['Ask an adult to soak chopped cabbage in hot water for 15 minutes, then pour off the purple liquid.','Pour a little of the liquid into three cups.','Add lemon juice to the first, baking soda water to the second, and nothing to the third.'],
+  see:'Lemon turns it pink or red. Plain water stays purple. Baking soda turns it blue or green.',
+  why:'Red cabbage has a pigment that changes colour with acids and bases. Acids like lemon juice turn it red, bases like baking soda turn it blue-green. Chemists call this a pH indicator. Never taste your experiments.'},
+ {t:'Balloon blow-up', time:'10 minutes', mat:['Empty plastic bottle','Balloon','Baking soda (2 teaspoons)','Vinegar (about 1/4 cup)','A funnel or paper cone'],
+  steps:['Use the funnel to put baking soda into the balloon.','Pour the vinegar into the bottle.','Stretch the balloon over the bottle mouth, then lift the balloon so the soda drops in.'],
+  see:'It fizzes and the balloon slowly inflates by itself.',
+  why:'Vinegar (an acid) and baking soda (a base) react and make carbon dioxide gas. The gas needs space, so it pushes the balloon out.'},
+ {t:'Dancing raisins', time:'15 minutes', mat:['Clear glass','Fizzy drink (soda or sparkling water)','A few raisins'],
+  steps:['Fill the glass with the fizzy drink.','Drop in 5 or 6 raisins.','Watch for a few minutes.'],
+  see:'Raisins sink, then rise, then sink again, over and over.',
+  why:'Tiny gas bubbles stick to the rough raisins and lift them up. At the surface the bubbles pop, the raisins get heavy again, and they sink. Don\'t drink anything that has had the raisins in it.'},
+ {t:'Make a rainbow', time:'10 minutes', mat:['Clear glass of water','White paper','Sunlight through a window, or a torch'],
+  steps:['Stand the glass on a table edge, so that sunlight (or a torch beam) passes through it.','Hold the paper on the floor or wall on the other side.','Move the paper and the glass until a band of colour appears.'],
+  see:'A small rainbow on the paper.',
+  why:'Water bends light, and it bends each colour by a slightly different amount. That splits white light into its colours. Never look straight at the Sun.'}
+];
+
+var MYTH = [
+ {q:'We only use 10% of our brain.', a:0, why:'Brain scans show we use nearly all of our brain, though not every part at once.'},
+ {q:'Lightning never strikes the same place twice.', a:0, why:'It often does. Tall buildings can be struck many times a year.'},
+ {q:'Bats are blind.', a:0, why:'Bats can see. Many also use echolocation, which means making sounds and listening to the echoes.'},
+ {q:'Sound cannot travel through empty space.', a:1, why:'Sound needs something to travel through, like air or water. Space is almost empty, so there is nothing to carry it.'},
+ {q:'The Great Wall of China can be seen from space with the naked eye.', a:0, why:'It is long but very narrow, and astronauts have said they could not see it without help.'},
+ {q:'Different parts of the tongue taste different flavours: sweet at the tip, bitter at the back.', a:0, why:'Every part of the tongue can taste all the basic flavours. The "tongue map" is a mistake that was copied into books.'},
+ {q:'A day on Venus is longer than its year.', a:1, why:'Venus spins very slowly. One turn takes about 243 Earth days, but it goes around the Sun in about 225 Earth days.'},
+ {q:'Goldfish only remember things for 3 seconds.', a:0, why:'Goldfish can remember things for months, and can even learn to respond to feeding times.'},
+ {q:'Honey can last for a very long time if it is stored properly.', a:1, why:'Honey has very little water and is acidic, so most germs cannot grow in it. Sealed honey has been found in ancient tombs.'},
+ {q:'Cracking your knuckles gives you arthritis.', a:0, why:'Studies have not found a link. The popping sound comes from gas bubbles in the joint fluid.'}
+];
+var SAFE = [
+ {q:'Your full name, your school and your class, so the AI can "help you better".', a:1, why:'Personal details stay private. A homework helper never needs to know who or where you are.'},
+ {q:'A paragraph from your science notes, with the request "Quiz me on this".', a:0, why:'Notes about a subject are fine. It is a great way to practise.'},
+ {q:'A photo of your school ID card.', a:1, why:'An ID card has your name, photo and school details. Never share photos of documents.'},
+ {q:'The password of your gaming account, so it can tell you if it is strong.', a:1, why:'Never type a real password into an AI tool. Use a password checker that works only on your device, like the Safe passwords tool in My Tools.'},
+ {q:'"Explain photosynthesis in simple words, with an example."', a:0, why:'General questions about a topic are the safest and most useful way to use AI.'},
+ {q:'A secret that a friend told you, to ask what you should do.', a:1, why:'It is your friend\'s private information. Talk to a trusted adult instead.'},
+ {q:'Your home address, so it can suggest things to do nearby.', a:1, why:'Home addresses stay private. If you need local ideas, ask a parent, or mention only a general area, like a big city.'},
+ {q:'An essay you wrote about pollution (with no personal details), asking "Which parts can I make clearer?"', a:0, why:'This is a good use. You did the writing, and the AI helps you improve it.'},
+ {q:'The one-time password (OTP) that came to your phone.', a:1, why:'An OTP is a key to an account. Never share it with anyone or anything, not even someone claiming to be from a bank.'}
+];
+var PROMPTS = [
+ {q:'Which prompt will give the better answer?\n\nPrompt A: Tell me about space.\n\nPrompt B: Explain black holes in 5 simple sentences for a Grade 7 student, with one everyday comparison.', a:1, why:'B says the topic, the length, who it is for and what style to use. The more clearly you describe what you need, the more useful the answer.'},
+ {q:'Which prompt helps you learn?\n\nPrompt A: Write my essay on water pollution.\n\nPrompt B: Here is my essay on water pollution. Point out 3 things I can improve, but do not rewrite it.', a:1, why:'B keeps the work yours and teaches you something. Handing in an essay you did not write is cheating, and you learn nothing.'},
+ {q:'Which prompt makes studying more active?\n\nPrompt A: Quiz me on fractions with 5 questions, from easy to hard. Wait for my answer before you show the solution.\n\nPrompt B: Fractions.', a:0, why:'Active recall (testing yourself) is one of the best ways to learn. A also tells the AI how to behave.'},
+ {q:'Which prompt is smarter?\n\nPrompt A: Is it true that we use only 10% of our brain?\n\nPrompt B: Is it true that we use only 10% of our brain? Tell me how I can check the answer using two reliable sources.', a:1, why:'AI can be confidently wrong. Asking how to check helps you verify the answer yourself.'},
+ {q:'Which prompt gets better help with a maths mistake?\n\nPrompt A: Solve 3x + 5 = 20.\n\nPrompt B: I solved 3x + 5 = 20 and got x = 25/3. Where did I go wrong? Give me a hint, not the full answer.', a:1, why:'B shows your thinking and asks for a hint. You learn the idea and keep the "aha!" for yourself. (The right answer is x = 5.)'}
+];
+var TECH = [
+ {q:'What does AI stand for?', o:['Automatic Internet','Artificial Intelligence','Advanced Input','Active Information'], a:1, why:'AI is Artificial Intelligence: computer systems that can do tasks which normally need human thinking, like understanding language.'},
+ {q:'Computers store everything as which two digits?', o:['1 and 2','0 and 1','5 and 10','A and B'], a:1, why:'Computers use binary, only 0s and 1s. Each 0 or 1 is called a bit. A group of 8 bits is a byte.'},
+ {q:'In programming, what is a "bug"?', o:['A tiny insect inside the computer','A mistake in the code','A type of virus','A fast computer'], a:1, why:'A bug is a mistake that makes a program behave wrongly. Finding and fixing it is called debugging.'},
+ {q:'Which is the strongest password?', o:['password123','Rahul2012','12345678','Blue-Tiger-Rocket-Cloud-47!'], a:3, why:'Long passwords made of several random words and symbols are hard to guess. Names, birth years and simple numbers are easy to guess.'},
+ {q:'How does an AI chatbot learn to write?', o:['It looks up every answer in a book in real time','It learns patterns from huge amounts of text','A person types each answer','It copies your phone'], a:1, why:'Chatbots learn patterns from enormous amounts of text. That is also why they can sound sure of themselves even when they are wrong.'},
+ {q:'What is "phishing"?', o:['A fishing game','A fake message that tries to trick you into sharing private information','A way to speed up the internet','A kind of antivirus'], a:1, why:'Phishing messages pretend to be a bank, a game or a friend. Do not click strange links or share OTPs and passwords.'},
+ {q:'What can AI chatbots sometimes do?', o:['Never make mistakes','Give wrong answers in a confident voice','Read your mind','Always know today\'s news'], a:1, why:'AI can make confident mistakes, so check important facts with a reliable source or a teacher.'},
+ {q:'What does Wi-Fi do?', o:['Makes websites faster','Stores your files','Connects devices to a network without wires','Protects you from viruses'], a:2, why:'Wi-Fi is a wireless link between your device and a router. The router connects you to the internet.'}
+];
+var BANK = {A:['Awesome','Amazing','Ants','Acrobats'],B:['Bold','Bouncy','Bananas','Bears'],C:['Clever','Cool','Cats','Comets'],D:['Dancing','Daring','Dolphins','Dragons'],E:['Eager','Epic','Elephants','Explorers'],F:['Funny','Fast','Frogs','Falcons'],G:['Giant','Graceful','Giraffes','Gadgets'],H:['Happy','Hungry','Hippos','Heroes'],I:['Icy','Inventive','Igloos','Insects'],J:['Jolly','Jumping','Jellyfish','Jugglers'],K:['Kind','Keen','Kangaroos','Kites'],L:['Lazy','Lucky','Lions','Llamas'],M:['Mighty','Magical','Monkeys','Mangoes'],N:['Nimble','Noisy','Ninjas','Noodles'],O:['Odd','Orange','Owls','Octopuses'],P:['Playful','Proud','Penguins','Pandas'],Q:['Quick','Quiet','Quokkas','Quizzes'],R:['Rapid','Regal','Robots','Rockets'],S:['Silly','Sleepy','Sharks','Snails'],T:['Tiny','Tricky','Tigers','Turtles'],U:['Unusual','Upbeat','Unicorns','Umbrellas'],V:['Vivid','Valiant','Vultures','Volcanoes'],W:['Wild','Wise','Whales','Wizards'],X:['X-rays','Xylophones','Xtreme','Xerus'],Y:['Yellow','Yawning','Yaks','Yetis'],Z:['Zany','Zippy','Zebras','Zeppelins']};
+var RIDDLES = [
+ {q:'A farmer has 17 sheep. All but 9 run away. How many sheep are left?', hint:'Read "all but 9" slowly.', a:'9. "All but 9" means 9 stayed.'},
+ {q:'Two coins add up to ₹15. One of them is not a ₹10 coin. What are the two coins?', hint:'"One of them is not a ₹10 coin" does not say the other is not one.', a:'A ₹10 coin and a ₹5 coin. The ₹5 is the one that is not a ₹10 coin; the other one is.'},
+ {q:'A bat and a ball cost ₹110 together. The bat costs ₹100 more than the ball. How much is the ball?', hint:'It is not ₹10. Check: then the bat would cost ₹110 and the total would be ₹120.', a:'₹5. Let the ball be x. Then the bat is x + 100, so 2x + 100 = 110, 2x = 10 and x = 5. The bat is ₹105.'},
+ {q:'Which is heavier: 1 kg of cotton or 1 kg of iron?', hint:'Look at the numbers.', a:'They weigh the same. Both are 1 kg. The cotton just takes up much more space.'},
+ {q:'How many times can you subtract 5 from 25?', hint:'After you subtract once, what are you subtracting from?', a:'Once. After that you are subtracting 5 from 20, not from 25. (Some people say 5 times: 25 − 5 − 5 − 5 − 5 − 5 = 0. That is a different question.)'},
+ {q:'Two doors: one leads to freedom, one to a trap. Two guards: one always tells the truth, one always lies. You don\'t know which is which. You may ask one question to one guard. What do you ask?', hint:'Ask about what the other guard would say.', a:'Ask either guard: "Which door would the other guard say is safe?" Then pick the other door. The truth-teller reports the liar\'s lie, and the liar lies about the truth-teller\'s answer, so either way you hear the wrong door.'},
+ {q:'Five friends meet. Each one shakes hands exactly once with every other friend. How many handshakes are there?', hint:'Each of the 5 shakes hands with 4 others. But a handshake involves two people.', a:'10. Each friend shakes 4 hands: 5 × 4 = 20. Each handshake was counted twice, so 20 ÷ 2 = 10.'}
+];
+var TIPS = [
+ {t:'Test yourself (active recall)', b:'Close the book and try to write down or say what you remember. Struggling a bit to remember is what makes the memory stronger. Re-reading feels easy, but it does not work as well.'},
+ {t:'Space it out', b:'Review something a day later, then three days, then a week. Many short sessions beat one long night before the exam. Try the Revision Planner to set your dates.'},
+ {t:'Teach it', b:'Explain the idea to a family member, a friend, or even a toy. If you get stuck, that is exactly the part you need to study again.'},
+ {t:'Short sprints and real breaks', b:'Study for 15 to 25 minutes with your phone out of reach, then take a 5 minute break to stretch or drink water. Use the Focus Sprint Timer.'},
+ {t:'Mix up the topics', b:'Instead of 20 questions of the same type, mix different kinds of problems. It feels harder, but it trains your brain to pick the right method.'},
+ {t:'Draw it and link it', b:'Turn notes into a quick sketch, a mind map or a story. Connect a new idea to something you already know, such as a place at home or a song.'},
+ {t:'Sleep, water and movement', b:'Sleep is when your brain stores what you learned. A short walk and a glass of water also help you think more clearly.'},
+ {t:'Don\'t just highlight', b:'Highlighting makes you feel busy, but it does not help much by itself. Turn the highlighted parts into questions and test yourself instead.'}
+];
+
+/* ---------- activities: each mount(box) may return a cleanup function ---------- */
+function mountQuick(box) { runQuiz(box, { make: makeQuickFire }); }
+function mountPattern(box) { runQuiz(box, { make: makePatterns }); }
+function mountMyth(box) { runQuiz(box, { make: fixedQuiz(MYTH, ['Myth', 'Fact']), keepOrder: true }); }
+function mountSafe(box) { runQuiz(box, { make: fixedQuiz(SAFE, ['OK to share', 'Keep private']), keepOrder: true, small: true }); }
+function mountPrompt(box) { runQuiz(box, { make: fixedQuiz(PROMPTS, ['Prompt A', 'Prompt B']), keepOrder: true, small: true }); }
+function mountTech(box) { runQuiz(box, { make: fixedQuiz(TECH) }); }
+
+function mountMagic(box) {
+  var mode = 1;
+  function draw() {
+    var h = '<div class="tabs"><button type="button" class="tbtn' + (mode === 1 ? ' on' : '') + '" data-m="1">Trick 1: the always-5 trick</button><button type="button" class="tbtn' + (mode === 2 ? ' on' : '') + '" data-m="2">Trick 2: the 1089 trick</button></div>';
+    if (mode === 1) {
+      h += '<p>Think of any whole number. Type it in and I will do the steps with it. Watch what happens.</p>' +
+        '<div class="row"><label class="lb" for="mn">Your number</label><input class="inp" id="mn" type="number" inputmode="numeric" min="1" max="9999" step="1" value=""><button type="button" class="btn small" id="mgo">Do the trick</button></div>';
+    } else {
+      h += '<p>Pick a 3-digit number whose first and last digits are different, like 724 or 931. Type it in.</p>' +
+        '<div class="row"><label class="lb" for="mn">3-digit number</label><input class="inp" id="mn" type="number" inputmode="numeric" min="100" max="999" step="1" value=""><button type="button" class="btn small" id="mgo">Do the trick</button></div>';
+    }
+    h += '<div id="mout" aria-live="polite"></div>';
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-m]'), function (b) { b.addEventListener('click', function () { mode = +b.getAttribute('data-m'); draw(); }); });
+    var inp = box.querySelector('#mn');
+    box.querySelector('#mgo').addEventListener('click', go);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  }
+  function go() {
+    var out = box.querySelector('#mout'), raw = box.querySelector('#mn').value.trim(), n = Number(raw);
+    if (mode === 1) {
+      if (!raw || !isFinite(n) || n % 1 !== 0 || n < 1 || n > 9999) { out.innerHTML = '<p class="fb no">Type a whole number from 1 to 9999.</p>'; return; }
+      out.innerHTML = '<ol class="steps"><li>You thought of <b>' + n + '</b>.</li><li>Double it: <b>' + (2 * n) + '</b>.</li><li>Add 10: <b>' + (2 * n + 10) + '</b>.</li><li>Halve it: <b>' + (n + 5) + '</b>.</li><li>Subtract your first number (' + n + '): <b>' + 5 + '</b>!</li></ol>' +
+        '<div class="callbox"><b>Why it works.</b> Call your number <b>n</b>. Doubling gives 2n. Adding 10 gives 2n + 10. Halving gives n + 5. Taking away n leaves just 5. Your number cancels out, so the answer is always 5. That is algebra at work.</div>';
+    } else {
+      if (!raw || !isFinite(n) || n % 1 !== 0 || n < 100 || n > 999) { out.innerHTML = '<p class="fb no">Type a 3-digit number from 100 to 999.</p>'; return; }
+      var s = String(n), rev = function (x) { return x.split('').reverse().join(''); };
+      if (s[0] === s[2]) { out.innerHTML = '<p class="fb no">The first and last digits must be different. Try 724 or 931.</p>'; return; }
+      var r1 = rev(s), big = Math.max(n, +r1), small = Math.min(n, +r1), d = String(big - small);
+      while (d.length < 3) d = '0' + d;
+      var r2 = rev(d), sum = +d + +r2;
+      out.innerHTML = '<ol class="steps"><li>Your number: <b>' + s + '</b>. Reverse it: <b>' + r1 + '</b>.</li><li>Subtract the smaller from the bigger: ' + big + ' − ' + small + ' = <b>' + d + '</b> (write it with 3 digits).</li><li>Reverse that answer: <b>' + r2 + '</b>.</li><li>Add the last two numbers: ' + d + ' + ' + r2 + ' = <b>' + sum + '</b>!</li></ol>' +
+        '<div class="callbox"><b>Why it works.</b> Subtracting a number from its reverse always gives a multiple of 99 (that is 99, 198, 297 ... 891). Written with 3 digits, the middle digit is always 9, and the first and last digits add up to 9. Reverse it and add, and you always get 1089.</div>';
+    }
+    addStars(1);
+  }
+  draw();
+}
+
+function mountRiddles(box) {
+  var h = '<p class="note" style="margin-top:0">Think first. Use the hint if you are stuck, then check the answer.</p>';
+  RIDDLES.forEach(function (r, i) {
+    h += '<div class="det" style="padding:14px 16px"><div class="qq small" style="margin:0 0 8px">' + (i + 1) + '. ' + esc(r.q) + '</div>' +
+      '<div class="row" style="margin:6px 0"><button type="button" class="tbtn" data-h="' + i + '">Hint</button><button type="button" class="tbtn" data-a="' + i + '">Show answer</button></div>' +
+      '<div class="fb" data-hh="' + i + '" hidden>Hint: ' + esc(r.hint) + '</div><div class="fb ok" data-aa="' + i + '" hidden style="margin-top:8px"><b class="ok">Answer.</b> ' + esc(r.a) + '</div></div>';
+  });
+  box.innerHTML = h;
+  var seen = {};
+  Array.prototype.forEach.call(box.querySelectorAll('[data-h]'), function (b) { b.addEventListener('click', function () { var e = box.querySelector('[data-hh="' + b.getAttribute('data-h') + '"]'); e.hidden = !e.hidden; }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-a]'), function (b) { b.addEventListener('click', function () {
+    var k = b.getAttribute('data-a'), e = box.querySelector('[data-aa="' + k + '"]'); e.hidden = !e.hidden;
+    if (!e.hidden && !seen[k]) { seen[k] = 1; addStars(1); }
+  }); });
+}
+
+function mountWhy(box) {
+  var order = shuffle(range(WHY.length)), pos = 0, open = false;
+  function draw() {
+    var w = WHY[order[pos]];
+    box.innerHTML = '<div class="meta"><span>Card ' + (pos + 1) + ' of ' + WHY.length + '</span><span>Tap the card to flip it</span></div>' +
+      '<button type="button" class="flip" id="fc" aria-expanded="' + open + '"><span class="qq" style="margin:0">' + esc(w.q) + '</span>' +
+      (open ? '<span class="ans">' + esc(w.a) + '</span>' : '<span class="hint">Think of your answer first, then tap to see the real one.</span>') + '</button>' +
+      '<div class="row"><button type="button" class="tbtn" id="prev"' + (pos === 0 ? ' disabled' : '') + '>Previous</button><button type="button" class="btn small" id="next">' + (pos === WHY.length - 1 ? 'Shuffle again' : 'Next card') + '</button></div>';
+    var fc = box.querySelector('#fc');
+    fc.addEventListener('click', function () { if (!open) addStars(1); open = !open; draw(); box.querySelector('#fc').focus(); });
+    box.querySelector('#prev').addEventListener('click', function () { if (pos > 0) { pos--; open = false; draw(); } });
+    box.querySelector('#next').addEventListener('click', function () { if (pos === WHY.length - 1) { order = shuffle(order); pos = 0; } else pos++; open = false; draw(); });
+  }
+  draw();
+}
+
+function mountExp(box) {
+  var h = '<div class="callbox warn"><b>Safety first.</b> Do these with a parent or another adult nearby. Never taste or drink your experiments. Ask an adult to handle anything hot or sharp. Wash your hands afterwards and clean up.</div>';
+  EXPS.forEach(function (e) {
+    h += '<details class="det"><summary>' + esc(e.t) + ' <span class="chip">' + esc(e.time) + '</span></summary><div class="inner"><h4>You need</h4><ul>' + e.mat.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+      '<h4>Do this</h4><ol>' + e.steps.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><h4>What you will see</h4><p style="margin:4px 0">' + esc(e.see) + '</p><h4>Why it happens</h4><p style="margin:4px 0">' + esc(e.why) + '</p></div></details>';
+  });
+  box.innerHTML = h;
+}
+
+function mountBinary(box) {
+  var W = [128, 64, 32, 16, 8, 4, 2, 1], bits = [0, 1, 0, 0, 0, 0, 0, 1];
+  box.innerHTML = '<h3>1. Flip the switches</h3><p>A computer stores a letter as a pattern of eight 0s and 1s. Tap a switch to turn it on (1) or off (0).</p><div class="sw" id="sw"></div><p class="sent" id="swo" aria-live="polite"></p>' +
+    '<h3 style="margin-top:26px">2. Write your name in binary</h3><div class="row"><label class="lb" for="bt">Type a word</label><input class="inp" id="bt" maxlength="12" value="Hi" autocomplete="off"></div><div id="bto"></div>' +
+    '<p class="note">This is the ASCII code, a standard that gives every keyboard letter, digit and symbol a number. (Emoji and other languages use bigger codes, so they are skipped here.)</p>';
+  function val() { return bits.reduce(function (s, b, i) { return s + b * W[i]; }, 0); }
+  function drawSw() {
+    var sw = box.querySelector('#sw');
+    sw.innerHTML = W.map(function (w, i) { return '<button type="button" class="' + (bits[i] ? 'on' : '') + '" data-i="' + i + '" aria-pressed="' + (bits[i] ? 'true' : 'false') + '" aria-label="Switch worth ' + w + '"><span class="v">' + bits[i] + '</span><span class="w">' + w + '</span></button>'; }).join('');
+    Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); bits[i] = bits[i] ? 0 : 1; drawSw(); box.querySelector('[data-i="' + i + '"]').focus(); }); });
+    var v = val();
+    box.querySelector('#swo').innerHTML = bits.join('') + ' = <span class="l">' + v + '</span>' + (v >= 33 && v <= 126 ? ' = the character <span class="l">' + esc(String.fromCharCode(v)) + '</span>' : ' (not a printable character)');
+  }
+  function drawTxt() {
+    var raw = box.querySelector('#bt').value, chars = raw.split('').filter(function (c) { var k = c.charCodeAt(0); return k >= 32 && k <= 126; });
+    box.querySelector('#bto').innerHTML = chars.length ? '<table class="fz"><tr><th>Character</th><th>Code</th><th>Binary</th></tr>' + chars.map(function (c) { var k = c.charCodeAt(0); return '<tr><td>' + (c === ' ' ? '(space)' : esc(c)) + '</td><td>' + k + '</td><td class="mono">' + ('00000000' + k.toString(2)).slice(-8) + '</td></tr>'; }).join('') + '</table>' : '<p class="note">Type something above.</p>';
+  }
+  box.querySelector('#bt').addEventListener('input', drawTxt);
+  drawSw(); drawTxt();
+  var starred = false;
+  box.addEventListener('click', function () { if (!starred) { starred = true; addStars(1); } }, { once: true });
+}
+
+function mountCipher(box) {
+  box.innerHTML = '<p>The Caesar cipher is one of the oldest secret codes. Every letter moves forward by a fixed number of places in the alphabet.</p>' +
+    '<div class="row"><label class="lb" for="cm">Mode</label><select class="inp" id="cm"><option value="e">Scramble (encrypt)</option><option value="d">Unscramble (decrypt)</option></select><label class="lb" for="cs">Shift</label><input type="range" id="cs" min="1" max="25" value="3"><b id="csv">3</b></div>' +
+    '<label class="lb" for="ci">Your text</label><textarea class="inp" id="ci" maxlength="300">Learning is fun</textarea><p class="lb" style="margin:10px 0 2px">Result</p><div class="sent" id="co" aria-live="polite"></div><div id="cmap" class="note"></div>' +
+    '<div class="callbox"><b>Is it safe?</b> No. There are only 25 possible shifts, so anyone can crack it in minutes. It is a fun puzzle, not real protection. Real apps use far stronger encryption, and you should never trust a secret to a simple cipher.</div>';
+  var done = false;
+  function run() {
+    var k = +box.querySelector('#cs').value, dec = box.querySelector('#cm').value === 'd', s = dec ? 26 - k : k;
+    box.querySelector('#csv').textContent = k;
+    var t = box.querySelector('#ci').value.replace(/[A-Za-z]/g, function (c) { var b = c <= 'Z' ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + s) % 26 + b); });
+    box.querySelector('#co').textContent = t || ' ';
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', sh = A.slice(s) + A.slice(0, s);
+    box.querySelector('#cmap').innerHTML = 'Plain: <span style="font-family:monospace;letter-spacing:.12em">' + A + '</span><br>Code: &nbsp;<span style="font-family:monospace;letter-spacing:.12em">' + sh + '</span>';
+    if (!done && t) { done = true; addStars(1); }
+  }
+  ['#cs', '#cm', '#ci'].forEach(function (s) { box.querySelector(s).addEventListener('input', run); });
+  run();
+}
+
+function mountFocus(box) {
+  var sprintMin = 15, breakMin = 3, mode = 'sprint', total = sprintMin * 60, remain = total, end = 0, run = false, timer = null, msg = '';
+  var C = 2 * Math.PI * 54;
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function draw() {
+    box.innerHTML = '<div class="row"><label class="lb" for="fs">Sprint</label><select class="inp" id="fs">' + [10, 15, 25].map(function (m) { return '<option value="' + m + '"' + (m === sprintMin ? ' selected' : '') + '>' + m + ' min</option>'; }).join('') +
+      '</select><label class="lb" for="fb">Break</label><select class="inp" id="fb">' + [3, 5].map(function (m) { return '<option value="' + m + '"' + (m === breakMin ? ' selected' : '') + '>' + m + ' min</option>'; }).join('') + '</select></div>' +
+      '<p class="meta" style="justify-content:center;margin:8px 0"><span id="fmode"></span></p><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="fring" cx="60" cy="60" r="54" stroke-dasharray="' + C + '"/></svg><div class="t" id="ftime" role="timer"></div></div>' +
+      '<div class="row" style="justify-content:center"><button type="button" class="btn small" id="fgo"></button><button type="button" class="tbtn" id="frs">Reset</button></div><p class="note" id="fmsg" style="text-align:center" aria-live="polite"></p>' +
+      '<p class="note" style="text-align:center">Tip: put your phone in another room and keep water nearby. Each finished sprint earns a star.</p>';
+    box.querySelector('#fs').addEventListener('change', function (e) { sprintMin = +e.target.value; reset(); });
+    box.querySelector('#fb').addEventListener('change', function (e) { breakMin = +e.target.value; reset(); });
+    box.querySelector('#fgo').addEventListener('click', toggle);
+    box.querySelector('#frs').addEventListener('click', reset);
+    upd();
+  }
+  function upd() {
+    box.querySelector('#ftime').textContent = fmt(remain);
+    box.querySelector('#fring').style.strokeDashoffset = String(C * (1 - remain / total));
+    box.querySelector('#fmode').textContent = mode === 'sprint' ? 'Focus sprint' : 'Break time';
+    box.querySelector('#fgo').textContent = run ? 'Pause' : (remain === total ? 'Start' : 'Resume');
+    box.querySelector('#fmsg').textContent = msg;
+  }
+  function tick() {
+    remain = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (remain <= 0) {
+      run = false; clearInterval(timer); timer = null;
+      if (mode === 'sprint') { addStars(1); msg = 'Sprint done! You earned a star. Take a ' + breakMin + ' minute break.'; mode = 'break'; total = breakMin * 60; }
+      else { msg = 'Break over. Ready for another sprint?'; mode = 'sprint'; total = sprintMin * 60; }
+      remain = total;
+    }
+    upd();
+  }
+  function toggle() {
+    if (run) { run = false; clearInterval(timer); timer = null; tick0(); }
+    else { run = true; msg = ''; end = Date.now() + remain * 1000; timer = setInterval(tick, 250); }
+    upd();
+  }
+  function tick0() { remain = Math.max(1, Math.ceil((end - Date.now()) / 1000)); }
+  function reset() { run = false; clearInterval(timer); timer = null; mode = 'sprint'; total = sprintMin * 60; remain = total; msg = ''; draw(); }
+  draw();
+  return function () { clearInterval(timer); };
+}
+
+function mountMemory(box) {
+  var level = 3, timer = null, best = 0;
+  function rndDigits(n) { var s = ''; for (var i = 0; i < n; i++) s += rnd(10); return s; }
+  function start() {
+    var s = rndDigits(level), ms = 1000 + level * 600;
+    box.innerHTML = '<div class="meta"><span>Level ' + level + '</span><span>Best: ' + best + '</span></div><p>Memorise the digits. They will disappear!</p><div class="big" id="dg" aria-live="polite">' + s + '</div>';
+    timer = setTimeout(function () {
+      box.innerHTML = '<div class="meta"><span>Level ' + level + '</span><span>Best: ' + best + '</span></div><p>Type the ' + level + ' digits you saw.</p><div class="row"><input class="inp" id="mi" inputmode="numeric" maxlength="' + level + '" autocomplete="off" aria-label="Digits you saw"><button type="button" class="btn small" id="mk">Check</button></div><div id="mf" aria-live="polite"></div>';
+      var inp = box.querySelector('#mi'); inp.focus();
+      function check() {
+        var v = inp.value.replace(/\D/g, '');
+        if (v.length !== level) { box.querySelector('#mf').innerHTML = '<p class="fb no">Type all ' + level + ' digits.</p>'; return; }
+        if (v === s) {
+          best = Math.max(best, level); addStars(1);
+          if (level >= 12) { box.innerHTML = '<div class="qq">Amazing! You reached level 12!</div><p>That is a memory champion score.</p><div class="row"><button type="button" class="btn small" id="mr">Play again</button></div>'; box.querySelector('#mr').addEventListener('click', function () { level = 3; start(); }); return; }
+          level++; box.querySelector('#mf').innerHTML = '<p class="fb ok"><b class="ok">Correct!</b> Next level...</p>'; timer = setTimeout(start, 900);
+        } else {
+          box.querySelector('#mf').innerHTML = '<div class="fb no"><b class="no">Not quite.</b> The digits were <b>' + s + '</b>. You reached level ' + level + '.</div><div class="row"><button type="button" class="btn small" id="mr">Try again</button></div><p class="note">Trick: group the digits, like 4-7-2 or 38-91, and say each group in your head.</p>';
+          box.querySelector('#mr').addEventListener('click', function () { level = 3; start(); });
+        }
+      }
+      box.querySelector('#mk').addEventListener('click', check);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+    }, ms);
+  }
+  start();
+  return function () { clearTimeout(timer); };
+}
+
+function mountPlanner(box) {
+  box.innerHTML = '<p>We forget things quickly, but each time you review, the memory lasts longer. Pick your exam day and get a simple review schedule.</p>' +
+    '<div class="row"><label class="lb" for="pt">Topic (optional)</label><input class="inp" id="pt" maxlength="50" placeholder="e.g. Fractions"><label class="lb" for="pd">Exam date</label><input class="inp" type="date" id="pd"><button type="button" class="btn small" id="pg">Make my plan</button></div><div id="po" aria-live="polite"></div>';
+  function day(d, off) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + off); }
+  function fmtD(d) { return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }
+  box.querySelector('#pg').addEventListener('click', function () {
+    var out = box.querySelector('#po'), v = box.querySelector('#pd').value, topic = box.querySelector('#pt').value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { out.innerHTML = '<p class="fb no">Please choose your exam date.</p>'; return; }
+    var p = v.split('-').map(Number), exam = new Date(p[0], p[1] - 1, p[2]), now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var gap = Math.round((exam - today) / 86400000);
+    if (gap < 1) { out.innerHTML = '<p class="fb no">Choose a date after today.</p>'; return; }
+    if (gap > 400) { out.innerHTML = '<p class="fb no">That is more than a year away. Choose a closer date.</p>'; return; }
+    var rows = [{ o: 0, w: 'First study session: learn it and make short notes or questions.' }], what = ['Quiz yourself without notes (5 to 10 minutes).', 'Quiz yourself again. Fix anything you forgot.', 'Mix this topic with others and test yourself.', 'Quick check: can you explain it out loud?', 'Short final recap of weak spots.'];
+    [1, 3, 7, 14, 30].forEach(function (o, k) { if (o < gap) rows.push({ o: o, w: what[Math.min(k, 4)] }); });
+    if (gap > 1 && !rows.some(function (r) { return r.o === gap - 1; })) rows.push({ o: gap - 1, w: 'Last light review, then rest well and sleep early.' });
+    rows.sort(function (a, b) { return a.o - b.o; });
+    out.innerHTML = '<p><b>' + (topic ? esc(topic) + ': ' : '') + esc(String(rows.length)) + ' sessions before your exam on ' + esc(fmtD(exam)) + '</b> (' + gap + ' day' + (gap === 1 ? '' : 's') + ' to go)</p><table class="fz"><tr><th>When</th><th>What to do</th></tr>' +
+      rows.map(function (r) { return '<tr><td>' + esc(r.o === 0 ? 'Today' : fmtD(day(today, r.o))) + '</td><td>' + esc(r.w) + '</td></tr>'; }).join('') + '</table><p class="note">Sessions can be short: 10 to 15 minutes is enough. This is a guide, so move days around to fit your timetable.</p>';
+    addStars(1);
+  });
+}
+
+function mountMnemonic(box) {
+  box.innerHTML = '<p>A mnemonic is a memory trick. Take the first letter of every word you need to remember, then make a silly sentence. Silly is easier to remember!</p>' +
+    '<label class="lb" for="mw">Words to remember (separate with commas)</label><input class="inp" id="mw" style="width:100%;margin:6px 0" maxlength="200" value="Violet, Indigo, Blue, Green, Yellow, Orange, Red"><div class="row"><button type="button" class="btn small" id="mg">Make a mnemonic</button><button type="button" class="tbtn" id="ms">Shuffle silly words</button></div><div id="mo" aria-live="polite"></div>' +
+    '<div class="callbox"><b>Real examples.</b> VIBGYOR is the first letters of the rainbow colours. The order of the planets from the Sun is often remembered with a sentence. Tip: your own sentence works best, so change the silly words until it makes you smile.</div>';
+  var made = false;
+  function gen() {
+    var out = box.querySelector('#mo'), items = box.querySelector('#mw').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 12);
+    if (!items.length) { out.innerHTML = '<p class="fb no">Type at least one word.</p>'; return; }
+    var letters = items.map(function (w) { return w.charAt(0).toUpperCase(); });
+    var sent = letters.map(function (L) { var b = BANK[L]; return b ? '<span class="l">' + esc(L) + '</span>' + esc(pick(b).slice(1)) : esc(L); });
+    out.innerHTML = '<p style="margin-bottom:4px">Code word: <b class="big" style="font-size:28px">' + esc(letters.join('')) + '</b></p><p class="lb" style="margin:8px 0 0">Silly sentence</p><div class="sent">' + sent.join(' ') + '</div><table class="fz"><tr><th>Letter</th><th>Remember</th></tr>' + items.map(function (w, i) { return '<tr><td>' + esc(letters[i]) + '</td><td>' + esc(w) + '</td></tr>'; }).join('') + '</table>';
+    if (!made) { made = true; addStars(1); }
+  }
+  box.querySelector('#mg').addEventListener('click', gen);
+  box.querySelector('#ms').addEventListener('click', gen);
+}
+
+function mountTips(box) {
+  box.innerHTML = '<p class="note" style="margin-top:0">Eight simple ideas that work. Open one, then try it today.</p>' + TIPS.map(function (t) { return '<details class="det"><summary>' + esc(t.t) + '</summary><div class="inner"><p style="margin:6px 0">' + esc(t.b) + '</p></div></details>'; }).join('');
+}
+
+var ICON = {
+  math: '<path d="M12 28h32M28 12v32"/><path d="M10 50h8M38 50h8"/>',
+  sci: '<path d="M22 8h12M25 8v14L12 46a4 4 0 0 0 3.6 6h24.8A4 4 0 0 0 44 46L31 22V8"/><path d="M18 38h20"/>',
+  tech: '<rect x="14" y="14" width="28" height="28" rx="4"/><path d="M22 14V8M34 14V8M22 48v-6M34 48v-6M14 22H8M14 34H8M48 22h-6M48 34h-6"/><path d="M22 30l4 4 8-8"/>',
+  study: '<circle cx="28" cy="30" r="17"/><path d="M28 20v10l7 5"/><path d="M20 8h16"/>'
+};
+var ACTS = {
+  quick:    { title: 'Quick Fire Maths', desc: '10 fast mental-maths questions: tables, percentages, squares, negatives and equations.', chips: ['Maths', '10 questions'], how: ['Pick the right answer for each question.', 'Try it in your head first, then use paper if you need it.'], mount: mountQuick },
+  pattern:  { title: 'Pattern Spotter', desc: 'Find the next number in the sequence: adding, multiplying, squares and more.', chips: ['Maths', 'Logic'], how: ['Look for what changes between the numbers.', 'Check your idea on every pair before you answer.'], mount: mountPattern },
+  magic:    { title: 'Number Magic', desc: 'Two number tricks that always work, and the algebra that explains why.', chips: ['Maths', 'Algebra'], how: ['Type in a number and watch the steps.', 'Read the "why it works" box.'], mount: mountMagic },
+  riddles:  { title: 'Logic Riddles', desc: 'Seven brain-teasers with hints. Can you get them before you peek?', chips: ['Logic', 'Thinking'], how: ['Read the riddle slowly. The words matter.', 'Use the hint, then show the answer.'], mount: mountRiddles },
+  why:      { title: 'Why?! Cards', desc: 'Twelve "why" questions, from the blue sky to goosebumps. Guess first, then flip the card.', chips: ['Science', 'Curiosity'], how: ['Read the question and think of your own answer.', 'Tap the card to see the real answer.'], mount: mountWhy },
+  exp:      { title: 'Try It at Home', desc: 'Six safe experiments you can do with kitchen items, with the science explained.', chips: ['Science', 'Experiments'], how: ['Open an experiment and gather the things you need.', 'Always do these with an adult nearby.'], mount: mountExp },
+  myth:     { title: 'Myth or Fact?', desc: 'Ten surprising statements. Are they true or just a popular myth?', chips: ['Science', 'Quiz'], how: ['Choose Myth or Fact.', 'Read the explanation after each answer.'], mount: mountMyth },
+  binary:   { title: 'Binary Name Badge', desc: 'See how computers write letters as 0s and 1s, and flip the switches yourself.', chips: ['Tech', 'Computers'], how: ['Tap the eight switches to build a byte.', 'Type your name to see it in binary.'], mount: mountBinary },
+  cipher:   { title: 'Secret Code Maker', desc: 'Scramble and unscramble messages with the Caesar cipher.', chips: ['Tech', 'Codes'], how: ['Move the shift slider.', 'Send a coded message to a friend, and tell them the shift.'], mount: mountCipher },
+  safe:     { title: 'Safe or Not Safe?', desc: 'Is it OK to share this with an AI chatbot? Decide, then see why.', chips: ['AI', 'Safety'], how: ['Read each situation.', 'Choose "OK to share" or "Keep private".'], mount: mountSafe },
+  prompt:   { title: 'Prompt Makeover', desc: 'Pick the better way to ask an AI, and learn what makes a prompt great.', chips: ['AI', 'Prompts'], how: ['Compare the two prompts.', 'Read why one works better.'], mount: mountPrompt },
+  tech:     { title: 'Tech Quick Quiz', desc: 'Eight questions on AI, binary, passwords and staying safe online.', chips: ['Tech', 'Quiz'], how: ['Choose the best answer.', 'Read the explanation.'], mount: mountTech },
+  focus:    { title: 'Focus Sprint Timer', desc: 'Study in short bursts with real breaks. Finish a sprint, earn a star.', chips: ['Study skills', 'Focus'], how: ['Choose a sprint and a break length.', 'Press Start and focus on only one thing.'], mount: mountFocus },
+  memory:   { title: 'Memory Flash', desc: 'Memorise a string of digits before it vanishes. How high can you go?', chips: ['Study skills', 'Memory'], how: ['Watch the digits.', 'Type them from memory. Each level adds one more digit.'], mount: mountMemory },
+  planner:  { title: 'Revision Planner', desc: 'Pick your exam date and get a spaced-out review schedule.', chips: ['Study skills', 'Planning'], how: ['Choose your exam date.', 'Follow the plan and tick the days off in your notebook.'], mount: mountPlanner },
+  mnemonic: { title: 'Mnemonic Maker', desc: 'Turn a list of words into a code word and a funny sentence you will never forget.', chips: ['Study skills', 'Memory'], how: ['Type your list, separated by commas.', 'Press Shuffle until the sentence makes you laugh.'], mount: mountMnemonic },
+  tips:     { title: 'Study Hacks', desc: 'Eight proven tricks to learn faster and remember longer.', chips: ['Study skills', 'Read'], how: ['Open each hack.', 'Pick one to try today.'], mount: mountTips }
+};
+var ZONES = [
+  { key: 'math', title: 'Maths & logic', cls: 'z-math', blurb: 'Number tricks, patterns, riddles and speed rounds.', acts: ['quick', 'pattern', 'magic', 'riddles'] },
+  { key: 'science', title: 'Science: why and how', cls: 'z-sci', blurb: 'Curious "why?" questions, safe kitchen experiments and myth-busting.', acts: ['why', 'exp', 'myth'] },
+  { key: 'tech', title: 'AI & tech', cls: 'z-tech', blurb: 'Binary, secret codes, and how to use AI safely and smartly.', acts: ['binary', 'cipher', 'safe', 'prompt', 'tech'] },
+  { key: 'study', title: 'Study skills', cls: 'z-study', blurb: 'Focus, memory tricks and a revision plan that really works.', acts: ['focus', 'memory', 'planner', 'mnemonic', 'tips'] }
+];
+ZONES.forEach(function (z) { z.icon = ICON[z.key === 'science' ? 'sci' : z.key]; });
+
+UserPage.start(function (user, root) {
+  root.innerHTML = '<div class="wrap"><div id="fz"></div></div>';
+  var host = document.getElementById('fz'), cleanup = null;
+  function chip() { return '<span class="starchip" title="Stars you earn while playing. They reset when you close the tab."><span class="s">★</span> <b id="fz-stars">' + stars + '</b> stars this visit</span>'; }
+  function home() {
+    host.innerHTML = '<section class="hero"><div class="fz-top"><div class="kicker">Learning is fun</div>' + chip() + '</div><h1>Play. Think. Learn.</h1><p class="lede">Puzzles, experiments, secret codes and brain games made for curious Grade 7 and 8 students. Pick a zone and start. You earn stars along the way!</p>' +
+      '<div class="fz-grid">' + ZONES.map(function (z) { return '<a class="fz-card ' + z.cls + '" href="#' + z.key + '"><span class="ic"><svg viewBox="0 0 56 56" aria-hidden="true">' + z.icon + '</svg></span><h2>' + esc(z.title) + '</h2><p>' + esc(z.blurb) + '</p><span class="cnt">' + z.acts.length + ' activities</span></a>'; }).join('') + '</div>' +
+      '<p class="note">Nothing you do here is saved or sent anywhere. It is just for fun and learning.</p></section>';
+  }
+  function zone(z) {
+    host.innerHTML = '<section class="hero"><a class="back" href="#">← All zones</a><div class="fz-top"><div class="kicker">Learning is fun</div>' + chip() + '</div><h1>' + esc(z.title) + '</h1><p class="lede">' + esc(z.blurb) + '</p><ul class="acards">' +
+      z.acts.map(function (k) { var a = ACTS[k]; return '<li><a class="acard" href="#' + z.key + '/' + k + '"><div><h3>' + esc(a.title) + '</h3><p>' + esc(a.desc) + '</p><div class="chips">' + a.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div></div><span class="go">Play →</span></a></li>'; }).join('') + '</ul></section>';
+  }
+  function act(z, k) {
+    var a = ACTS[k];
+    host.innerHTML = '<section class="hero"><a class="back" href="#' + z.key + '">← ' + esc(z.title) + '</a><div class="fz-top"><div class="kicker">' + esc(z.title) + '</div>' + chip() + '</div><h1>' + esc(a.title) + '</h1><p class="lede" style="margin-top:8px">' + esc(a.desc) + '</p><ul class="how">' + a.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul><div class="stage" id="stage"></div></section>';
+    cleanup = a.mount(document.getElementById('stage')) || null;
+  }
+  function route() {
+    if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    var p = location.hash.replace(/^#\/?/, '').split('/'), z = null;
+    ZONES.forEach(function (x) { if (x.key === p[0]) z = x; });
+    if (!z) home(); else if (p[1] && ACTS[p[1]] && z.acts.indexOf(p[1]) >= 0) act(z, p[1]); else zone(z);
+    window.scrollTo(0, 0);
+    var h1 = host.querySelector('h1'); if (h1) { h1.setAttribute('tabindex', '-1'); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+});
+
+</script>
+</body>
+</html>
