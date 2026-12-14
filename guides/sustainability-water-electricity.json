@@ -1,0 +1,892 @@
+{
+ "slug": "sustainability-water-electricity",
+ "title": "Sustainability: Conserving Water and Saving Electricity",
+ "subtitle": "A practical course for students in Classes 6 to 9: where water and electricity come from, how to measure your own use, the habits and fixes that save the most, and a home and school audit with a four-week plan.",
+ "level": "Classes 6 to 9",
+ "readMinutes": 25,
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "Welcome",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every glass of water you drink and every light you switch on comes from somewhere, and both are limited. This course shows you how to **conserve water** and **save electricity** at home, at school and in your neighbourhood, using simple maths, real measurements and habits that actually work."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Who it is for:** students in Classes 6 to 9, and anyone who wants to cut waste and bills at home.",
+      "**What you will learn:** where water and electricity come from, how to measure your own use, the habits and fixes that save the most, and how to run a home and school audit.",
+      "**How long:** about 25 minutes to read. The projects and the four-week plan take a little longer, because you will measure things yourself."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "About this course",
+     "text": "This is brAIght's own course. The figures are rounded and typical, because every home, tap and tariff is different. Where a number comes from an official body, we say so. Always check the label on your own appliances and the details on your own bill."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Why water and electricity matter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Water and electricity look very different, but they have something in common: **using less is the cheapest way to have enough.** Saving a litre or a unit is easier and faster than finding or making a new one."
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Water",
+      "Electricity"
+     ],
+     "rows": [
+      [
+       "Where it comes from",
+       "Rain, rivers, lakes and groundwater, cleaned and pumped to your tap",
+       "Power stations (in India, mostly burning coal, plus hydro, solar, wind and nuclear), sent through wires"
+      ],
+      [
+       "Why it is limited",
+       "Only a small share of Earth's water is fresh and easy to reach",
+       "Making power takes fuel and money, and burning fuel adds carbon dioxide to the air"
+      ],
+      [
+       "How we measure it",
+       "Litres (and cubic metres: 1 cubic metre = 1,000 litres)",
+       "Units, called kilowatt-hours (kWh)"
+      ],
+      [
+       "What saving does",
+       "Eases pressure on rivers and groundwater, and lowers the bill where water is metered",
+       "Lowers your bill and cuts the pollution made at power stations"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Where this fits in the big picture"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**UN Sustainable Development Goal 6** is clean water and sanitation for everyone.",
+      "**Goal 7** is affordable and clean energy.",
+      "**Goals 12 and 13** are about using resources responsibly and acting on climate change.",
+      "**Mission LiFE** (Lifestyle for Environment) was launched by India in October 2022. Its seven themes include save water and save energy, and its idea is simple: everyday choices by ordinary people add up."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "The one-line summary",
+     "text": "Measure it, waste less of it, and use the efficient option when you buy something new."
+    }
+   ]
+  },
+  {
+   "id": "water-supply",
+   "title": "How much water do we really have?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 97% of Earth's water is salty ocean water. Of the roughly 3% that is fresh, most is frozen in glaciers and ice caps or lies deep underground. Only a tiny part is in rivers, lakes and easy-to-reach groundwater, and that is the part all of us share."
+    },
+    {
+     "type": "p",
+     "text": "Government of India figures (from a Central Water Commission study) put the average yearly water available per person at about **1,486 cubic metres in 2021**, falling to about **1,367 cubic metres by 2031** as the population grows. The Ministry of Jal Shakti uses two markers:"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Water available per person per year",
+      "What it is called"
+     ],
+     "rows": [
+      [
+       "Less than 1,700 cubic metres",
+       "Water stressed"
+      ],
+      [
+       "Less than 1,000 cubic metres",
+       "Water scarce"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "India is not yet below the scarcity line on average, but it is already below the stress line, and some regions are much worse off than the average. The average also hides the fact that rain falls mostly in a few months, so water has to be stored and used carefully through the dry season."
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "Read the numbers carefully",
+     "text": "1,486 cubic metres is the water available in rivers and underground, shared by everyone, for farms, factories and homes. It is not the amount that reaches your tap."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "1,486 cubic metres is how many litres?",
+       "a": "1 cubic metre = 1,000 litres, so 1,486 × 1,000 = **1,486,000 litres** per person per year."
+      },
+      {
+       "q": "Is India water stressed, water scarce, or neither, on the 2021 average?",
+       "a": "1,486 is below 1,700 but above 1,000, so India is **water stressed** (not yet water scarce)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water-home",
+   "title": "Where water goes at home",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You cannot save what you have not measured. A few everyday jobs use more water than people expect, and the same job can use very different amounts depending on how you do it."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Job",
+      "Water-wasting way",
+      "Water-saving way"
+     ],
+     "rows": [
+      [
+       "Brushing teeth",
+       "Tap running the whole time",
+       "Wet the brush, close the tap, rinse with a mug"
+      ],
+      [
+       "Bathing",
+       "Long shower or tap running into a full bucket that overflows",
+       "A bucket bath with a mug, or a short shower"
+      ],
+      [
+       "Washing hands",
+       "Tap on while you scrub",
+       "Wet, close the tap, scrub, rinse"
+      ],
+      [
+       "Washing vegetables and dishes",
+       "Under a running tap",
+       "In a basin or a bowl, then reuse the water for plants"
+      ],
+      [
+       "Washing clothes",
+       "Small loads, extra rinse cycles",
+       "Full loads, the right water level"
+      ],
+      [
+       "Toilet flushing",
+       "Old single-flush cistern",
+       "Dual-flush (two buttons), and fix any leak"
+      ],
+      [
+       "Cleaning the floor and the car",
+       "Hose pipe",
+       "A bucket and a cloth"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Measure your own tap",
+     "text": "Hold a bucket under your tap fully open for 10 seconds, measure the litres, then multiply by 6 to get litres per minute. Taps differ a lot, usually somewhere around 6 to 12 litres a minute. Now you can work out how much a running tap really costs you."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "A tap runs at 6 litres a minute. You brush for 2 minutes with the tap running. How much water is that?",
+       "a": "6 × 2 = **12 litres**. With the tap closed and one mug of rinse water (about half a litre), you use about 1 litre. That is roughly 11 litres saved each brush."
+      },
+      {
+       "q": "If four people in a home brush twice a day, how much is saved in a day by closing the tap?",
+       "a": "4 people × 2 brushes × about 11 litres = about **88 litres a day**, or roughly 32,000 litres in a year. Small habits add up."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Saving water never means drinking less",
+     "text": "Drink as much as you need and keep clean. The aim is to stop wasting water, not to go without it."
+    }
+   ]
+  },
+  {
+   "id": "leaks",
+   "title": "Find and fix the leaks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A leak runs day and night, so it wastes far more than a tap you forget now and then. The good news is that leaks are easy to find once you look for them."
+    },
+    {
+     "type": "h3",
+     "text": "The maths of a drip"
+    },
+    {
+     "type": "p",
+     "text": "A drop of water is about 0.05 millilitres (roughly 20 drops make 1 millilitre). Real drops vary, so treat this as an estimate."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "A tap drips once every second. How much water is wasted in a day and in a year?",
+       "a": "In a day: 60 × 60 × 24 = 86,400 drops. 86,400 × 0.05 mL = 4,320 mL, which is about **4.3 litres a day**. In a year: 4.3 × 365 ≈ **1,577 litres**, enough to fill about 79 buckets of 20 litres. A faster drip or a thin stream wastes much more."
+      },
+      {
+       "q": "A leaking tap wastes 4.3 litres a day. A school has 20 such taps. How much is that in a month of 30 days?",
+       "a": "20 × 4.3 × 30 = **2,580 litres a month**, from drips nobody noticed."
+      }
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Find leaks at home"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Tap check.** Look at every tap, shower and hose pipe. Does anything drip after you close it? Tell an adult, or tighten the tap gently yourself.",
+      "**Toilet dye test.** Put a few drops of food colour in the cistern and do not flush. If colour shows up in the bowl after 15 minutes, the cistern leaks.",
+      "**Meter test.** If your home has a water meter, note the reading, use no water for an hour or two, and read it again. If it moved, there is a leak.",
+      "**Report it.** Tell a parent, the building manager or the school caretaker, and ask for it to be fixed quickly."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Fixtures that help",
+     "text": "The government think tank NITI Aayog says water-efficient taps and showers (with aerators or flow restrictors) can cut water use by 30 to 40%. When a tap or showerhead is replaced, ask for an efficient one."
+    }
+   ]
+  },
+  {
+   "id": "reuse",
+   "title": "Reuse, recycle and catch the rain",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some water can be used twice. The rule is simple: use the **cleaner** water first, then use the leftover for jobs that do not need drinking-quality water."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Source",
+      "Good second use",
+      "Do not"
+     ],
+     "rows": [
+      [
+       "Water used to rinse vegetables or rice",
+       "Water plants",
+       "Use it for drinking or cooking"
+      ],
+      [
+       "Reject water from an RO water purifier",
+       "Mopping, flushing and cleaning",
+       "Drink it or put it on plants, because it is saltier"
+      ],
+      [
+       "Leftover drinking water in glasses and bottles",
+       "Water the plants",
+       "Pour it down the drain"
+      ],
+      [
+       "Final rinse water from washing clothes",
+       "Flushing or washing the floor",
+       "Use water with strong soap on plants without checking first"
+      ],
+      [
+       "Rain from a roof",
+       "Store in a tank or send to a recharge pit so it soaks into the ground",
+       "Let it all run into the drain"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Rainwater harvesting"
+    },
+    {
+     "type": "p",
+     "text": "India gets most of its rain in a few months. Rainwater harvesting catches the rain from roofs and open ground, either storing it in a tank for later or guiding it into the soil to refill groundwater. India's government runs a campaign called **Jal Shakti Abhiyan: Catch the Rain** around this idea, with the slogan to catch the rain where it falls and when it falls. Many cities ask for rainwater harvesting pits in new buildings, so ask whether yours has one."
+    },
+    {
+     "type": "h3",
+     "text": "In the garden and at school"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Water plants early in the morning or in the evening, so less water evaporates.",
+      "Put mulch (dry leaves) on the soil to hold moisture.",
+      "Choose plants that suit your local climate, and use a watering can instead of a hose.",
+      "Ask the school to check taps in the toilets and near the water coolers once a month."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Keep reused water out of drinking glasses",
+     "text": "Water that has been used for washing is for plants and cleaning only. Label containers, keep them away from small children and pets, and never use reused water for drinking or cooking."
+    }
+   ]
+  },
+  {
+   "id": "hidden-water",
+   "title": "The hidden water in everything",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The water you use at the tap is only a small part of your water footprint. Growing food, making clothes and building phones all take water too, and this hidden water is far bigger."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "The Food and Agriculture Organization of the United Nations says farming uses about **70%** of the freshwater people take from rivers, lakes and underground.",
+      "Wasting food wastes the water that was used to grow it. Throwing away a plate of food throws away that water.",
+      "Using clothes, books and gadgets for longer saves the water and energy it took to make new ones."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Quick wins with hidden water",
+     "text": "Take only the food you will eat. Finish what is on your plate. Pass on clothes and books you have outgrown. Repair before you replace."
+    }
+   ]
+  },
+  {
+   "id": "electricity-basics",
+   "title": "Electricity basics: watts, units and bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Electricity is measured with two words you will see on appliances and on bills."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Watt (W)** is how much power an appliance uses while it is on. A 9 W bulb uses 9 watts.",
+      "**Kilowatt-hour (kWh)** is how much energy is used over time. 1 kWh is 1,000 watts used for one hour. The meter and the bill count kilowatt-hours, and call each one a **unit**."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "The formula to remember",
+     "text": "Units used = Watts × Hours ÷ 1,000. Example: a 60 W bulb on for 5 hours uses 60 × 5 ÷ 1,000 = 0.3 units."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Appliance (typical)",
+      "Power while on (roughly)"
+     ],
+     "rows": [
+      [
+       "LED bulb",
+       "7 to 12 W"
+      ],
+      [
+       "LED tube light",
+       "18 to 22 W"
+      ],
+      [
+       "Ordinary ceiling fan",
+       "70 to 80 W"
+      ],
+      [
+       "Efficient BLDC ceiling fan",
+       "25 to 35 W"
+      ],
+      [
+       "LED TV",
+       "50 to 120 W"
+      ],
+      [
+       "Laptop and its charger",
+       "40 to 65 W"
+      ],
+      [
+       "Phone charger",
+       "5 to 20 W"
+      ],
+      [
+       "Iron",
+       "750 to 1,000 W"
+      ],
+      [
+       "Geyser (water heater)",
+       "1,500 to 3,000 W"
+      ],
+      [
+       "1.5-ton air conditioner (cooling)",
+       "1,200 to 1,800 W"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These are typical ranges, not promises. Look at the label on your own appliance for the real figure, and remember that a fridge and an AC switch their compressor on and off, so they do not run at full power all the time."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "A 1,500 W geyser runs for 20 minutes. How many units is that?",
+       "a": "20 minutes = 1/3 hour. 1,500 × (1/3) ÷ 1,000 = **0.5 units**."
+      },
+      {
+       "q": "A 70 W fan runs for 10 hours. How many units does it use?",
+       "a": "70 × 10 ÷ 1,000 = **0.7 units**. A 30 W BLDC fan used the same way uses 0.3 units, less than half."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "title": "Work out the savings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now put the formula to work. This is the maths behind the most popular swap in homes: an old bulb for an LED."
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Old 60 W bulb",
+      "LED 9 W bulb"
+     ],
+     "rows": [
+      [
+       "Units a day (5 hours)",
+       "0.3",
+       "0.045"
+      ],
+      [
+       "Units in a year",
+       "109.5",
+       "16.4"
+      ],
+      [
+       "Cost a year at Rs 7 a unit",
+       "about Rs 767",
+       "about Rs 115"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The LED saves about **93 units a year**, or roughly **Rs 650**, from a single bulb, and LEDs last many times longer. (The Rs 7 a unit is only an example. Tariffs vary by state and by how many units you use, so use the rate on your own bill.)"
+    },
+    {
+     "type": "h3",
+     "text": "Air conditioners"
+    },
+    {
+     "type": "p",
+     "text": "The Bureau of Energy Efficiency (BEE), India's energy-saving agency, says that every 1 degree Celsius you raise the air conditioner setting saves up to about **6%** of its electricity, and that **24 degrees Celsius** is a comfortable setting for most people. Going from 20 to 24 degrees can save about 24%."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Suppose an AC uses 10 units a day at 20 degrees Celsius. How many units a day does it save at 24 degrees, using the 24% figure? Over a 120-day hot season?",
+       "a": "24% of 10 = **2.4 units a day**. Over 120 days: 2.4 × 120 = **288 units**, about Rs 2,000 at Rs 7 a unit."
+      }
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "Try it in Python"
+    },
+    {
+     "type": "p",
+     "text": "A short program does the same sums for any appliance. Change the numbers and run it."
+    },
+    {
+     "type": "code",
+     "lang": "python",
+     "text": "# How many units (kWh) does an appliance use?\ndef units_used(watts, hours_per_day, days=1):\n    return watts * hours_per_day * days / 1000\n\nprice = 7  # rupees per unit - an example only, use your own bill\n\nold = units_used(60, 5, 365)   # 60 W bulb, 5 hours a day, one year\nnew = units_used(9, 5, 365)    # 9 W LED bulb\nsaved = old - new\n\nprint(\"Old bulb :\", round(old, 1), \"units\")\nprint(\"LED bulb :\", round(new, 1), \"units\")\nprint(\"Saved    :\", round(saved, 1), \"units, about Rs\", round(saved * price))\n\n# And water: litres wasted by a dripping tap in a year\ndef litres_per_year(drops_per_second, ml_per_drop=0.05):\n    return drops_per_second * ml_per_drop * 60 * 60 * 24 * 365 / 1000\n\nprint(\"Dripping tap:\", round(litres_per_year(1)), \"litres a year\")",
+     "run": false
+    }
+   ]
+  },
+  {
+   "id": "habits",
+   "title": "Habits that save electricity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The cheapest unit is the one you never use. Most of these habits cost nothing."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Habit",
+      "Why it works"
+     ],
+     "rows": [
+      [
+       "Switch off lights, fans and screens when you leave the room",
+       "An appliance that is on uses power whether or not anyone is there"
+      ],
+      [
+       "Use daylight: open curtains and sit near a window to study",
+       "Free light, and no power used"
+      ],
+      [
+       "Switch to LED bulbs and tubes",
+       "They use about 75 to 85% less electricity than old incandescent bulbs for the same light"
+      ],
+      [
+       "Use a fan with the AC and set the AC to 24 degrees Celsius or higher",
+       "Moving air feels cooler, so you can raise the setting. BEE says each degree saves up to about 6%"
+      ],
+      [
+       "Keep the fridge door closed, do not put hot food in, and keep the door seal clean",
+       "The fridge works harder when warm air gets in"
+      ],
+      [
+       "Unplug chargers and switch off at the socket when you are not using them",
+       "Many devices use a little power even when they look off (standby)"
+      ],
+      [
+       "Run the washing machine with a full load",
+       "One full load uses less than two half loads"
+      ],
+      [
+       "Use the geyser on a timer or for a short time, and a solar water heater if you can",
+       "Heating water is one of the biggest uses at home"
+      ],
+      [
+       "Choose a BEE star label of 4 or 5 when you buy an appliance",
+       "More stars means it does the same job with less electricity"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "About standby power",
+     "text": "TVs, set-top boxes, chargers and computers can keep drawing a little power when they are switched off with the remote. Each one is small, but together they add up: some studies estimate standby at up to about 10% of a home's electricity. A power strip with a switch makes it easy to turn off a whole group at once."
+    },
+    {
+     "type": "h3",
+     "text": "Know the BEE star label"
+    },
+    {
+     "type": "p",
+     "text": "BEE runs a star-rating programme for appliances such as air conditioners, refrigerators, fans and water heaters. The label shows from 1 to 5 stars. The more stars, the less electricity the appliance needs for the same job. An efficient appliance often costs more to buy, but it usually costs less over its whole life, so ask about the running cost, not only the price."
+    }
+   ]
+  },
+  {
+   "id": "myths",
+   "title": "Myths and facts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Myth",
+      "Fact"
+     ],
+     "rows": [
+      [
+       "A fan cools the room",
+       "A fan moves air over your skin, which makes you feel cooler. It does not lower the room temperature, so switch it off when you leave the room."
+      ],
+      [
+       "Setting the AC to 18 degrees cools the room faster",
+       "Usually not. An AC cools at about the same rate whatever the setting. A lower setting just makes the compressor run for longer, so it uses more electricity."
+      ],
+      [
+       "Turning an LED light off for a minute wastes more power than leaving it on",
+       "No. Modern LEDs do not use a big surge when switched on. Switch them off whenever you leave."
+      ],
+      [
+       "A phone charger uses nothing when no phone is plugged in",
+       "It uses a small amount. It is little, but it adds up across many chargers and many days."
+      ],
+      [
+       "Water is renewable, so wasting a little does not matter",
+       "Rain does refill our water, but only at a certain pace, and clean, treated water takes energy and money to supply. Wasting it still has a cost."
+      ],
+      [
+       "Saving water and electricity is only for adults",
+       "Students often change a home's habits fastest, because they notice, ask questions and remind everyone."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Stay safe while you save",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Electrical safety comes first",
+     "text": "Never open an appliance, never touch a plug or switch with wet hands, and never climb up to change a bulb or fix wiring. Ask an adult, and for repairs ask a qualified electrician. Always use a plug in good condition."
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Hot water safety",
+     "text": "Do not touch geysers and hot taps without an adult's help, and keep the geyser switched off when it is not needed."
+    }
+   ]
+  },
+  {
+   "id": "audit",
+   "title": "Be a data detective: your home audit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The best way to learn is to measure. A home audit takes about a week and tells you exactly where your home uses the most. Here is how to do it."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "**Pick your measures.** For electricity, use the meter reading in units. For water, use a bucket and timer to measure taps, or the water meter if you have one.",
+      "**Take a daily reading.** Write down the electricity meter reading at the same time each day for 7 days. Today's reading minus yesterday's gives yesterday's use.",
+      "**List the big users.** Walk through each room and write the appliance, its watts (from the label) and the hours it is used. Work out its daily units with the formula.",
+      "**Chart it.** Put your numbers into a spreadsheet and draw a simple bar chart. Which day was highest? Which appliance uses the most?",
+      "**Set a goal.** For example, cut 10% in two weeks, then try again and see whether you reached it.",
+      "**Report back.** Share the results at home, and teach one habit to a family member."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Date",
+      "Meter reading (units)",
+      "Units used that day",
+      "Water used (litres, estimate)",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Day 1 (example)",
+       "4,512",
+       "-",
+       "-",
+       "First reading, so no daily figure yet"
+      ],
+      [
+       "Day 2 (example)",
+       "4,519",
+       "7",
+       "about 40",
+       "Hot day, AC used in the evening"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Grow it over time",
+     "text": "After a few years of monthly bills, you can put them in a spreadsheet and open it in the Excel insights tool in My Tools. It shows growth from year to year, the highest and lowest years and unusual values, in plain words."
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "Using AI to help? Keep your details private",
+     "text": "An AI assistant can suggest energy-saving ideas or help you plan a chart, but check what it says against official sources such as BEE and the Ministry of Jal Shakti, because it can be confidently wrong. Never type your home address, bill number, meter or consumer number, phone number or photos of your bill into any AI tool."
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "title": "Take it to school and the community",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "**School audit:** count taps, check for leaks, and look at which lights and fans are on in empty rooms. Make a short report for the teacher.",
+      "**Eco club:** start a switch-off monitor team that checks classrooms at break time, and a water monitor team for taps.",
+      "**Posters and a pledge:** write a class pledge with three water habits and three electricity habits, then check how many people kept it.",
+      "**Mission LiFE 21-day challenge:** the government's challenge asks you to take one small environment-friendly action each day for 21 days, until it becomes a habit.",
+      "**Special days:** World Water Day is on 22 March, and National Energy Conservation Day is on 14 December. They are good days for a school event."
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "Share your numbers, not just your slogans",
+     "text": "A poster that says we saved 120 units in a month is more convincing than one that only says save electricity. Numbers show that it worked."
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Your projects",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Project",
+      "What you do",
+      "What you show"
+     ],
+     "rows": [
+      [
+       "Water detective",
+       "Measure how much water 5 jobs use in your home, find any leaks, and work out the saving from one habit change",
+       "A table and a chart of your water use, plus the leak you fixed"
+      ],
+      [
+       "Unit hunter",
+       "Find the three appliances that use the most electricity in your home and work out their daily units",
+       "A bar chart and a list of three changes you will make"
+      ],
+      [
+       "Class challenge",
+       "Run a two-week saving challenge in your class or school and compare before and after",
+       "A before-and-after chart and a short presentation"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "title": "How to show your work",
+     "text": "State what you measured, how you measured it, your results in a table or chart, what you changed, and what you would do next. Say honestly where your numbers are estimates."
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "title": "A four-week plan",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Week",
+      "Focus",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "1",
+       "Water",
+       "Measure your taps, do the leak checks and the toilet dye test, and change two water habits"
+      ],
+      [
+       "2",
+       "Water, part 2",
+       "Start reusing water for plants, check rainwater and school taps, and work out your water saving"
+      ],
+      [
+       "3",
+       "Electricity",
+       "Take 7 days of meter readings, list your top appliances and calculate their units"
+      ],
+      [
+       "4",
+       "Act and share",
+       "Pick three electricity habits, set a goal, and present your results to your family or class"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Questions students ask",
+   "blocks": [
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "Does saving water or electricity really make a difference when I am only one person?",
+       "a": "Yes, for two reasons. Your habits repeat every day, so small savings become large ones. And habits spread: when you change what you do at home, others often follow."
+      },
+      {
+       "q": "Is it better to take a bucket bath or a shower?",
+       "a": "It depends on how long the shower is and how much water the showerhead delivers. A bucket bath with a mug is easy to measure and usually uses less than a long shower. A short shower with an efficient head can use a similar amount. Measure yours to find out."
+      },
+      {
+       "q": "Are LED bulbs worth the higher price?",
+       "a": "Yes. They use roughly 75 to 85% less electricity than old bulbs and last many times longer, so they usually repay their price quickly."
+      },
+      {
+       "q": "Should I leave the AC on all day at a high setting or switch it off when I leave?",
+       "a": "Switch it off when you leave the room for a long time. For short breaks, a setting of 24 degrees or higher with a fan is a good balance."
+      },
+      {
+       "q": "Where does my electricity actually come from?",
+       "a": "In India, most electricity still comes from burning coal, along with hydro, solar, wind, gas and nuclear power. Using less electricity means less fuel burned and less carbon dioxide released."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "next-steps",
+   "title": "Check yourself and what next",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Try these without looking back, then open each answer to check."
+    },
+    {
+     "type": "qa",
+     "items": [
+      {
+       "q": "A 20 W LED tube light is on for 6 hours. How many units does it use?",
+       "a": "20 × 6 ÷ 1,000 = **0.12 units**."
+      },
+      {
+       "q": "Name two things you can do to stop a dripping tap wasting water.",
+       "a": "Tell an adult and get it fixed, and put a bucket under it and use the water for plants until it is mended. Checking taps regularly finds the next leak early."
+      },
+      {
+       "q": "Your family's AC is set to 21 degrees. About how much could you save by moving it to 24 degrees?",
+       "a": "Each degree saves up to about 6%, so 3 degrees is roughly **18%** (BEE says 20 to 24 degrees saves about 24%)."
+      },
+      {
+       "q": "Why is a dripping tap or a leaking cistern worse than a tap you leave open for a few seconds now and then?",
+       "a": "It runs all day and all night, every day, until it is fixed."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "tip",
+     "title": "What to do next",
+     "text": "Pick one water habit and one electricity habit, and keep them for 21 days. Then measure the difference."
+    },
+    {
+     "type": "h3",
+     "text": "Where to learn more (official sources)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Bureau of Energy Efficiency (BEE), Ministry of Power: energy-saving tips and the star label programme.",
+      "Ministry of Jal Shakti and the Central Water Commission: water data and the Catch the Rain campaign.",
+      "Mission LiFE (MyGov.in and the Ministry of Environment, Forest and Climate Change): the 21-day challenge and the seven LiFE themes.",
+      "Your own electricity and water bills: the best data for your own home."
+     ]
+    }
+   ]
+  }
+ ]
+}
