@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Excel insights — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --danger:#A23B3B; --ok:#2F6B34; --mk1:#7A9471; --mk2:#C89B5C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --danger:#E7A8A8; --ok:#A9D6AE; --mk1:#9CB79A; --mk2:#D9B77C;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
+header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+header nav a:hover { color:var(--navy); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.logout-btn:hover { background:var(--border); }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(28px,4.4vw,40px); line-height:1.12; }
+h2 { font-size:clamp(20px,2.6vw,24px); line-height:1.2; }
+h3 { font-size:17px; line-height:1.3; }
+.lede { font-size:clamp(16px,2vw,18px); color:var(--sub); max-width:64ch; margin:14px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+.hero { padding:44px 0 24px; }
+.block { padding:26px 0; border-top:1px solid var(--border); }
+
+.card { display:flex; flex-direction:column; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px 24px; max-width:640px; }
+.card.soon { border-style:dashed; background:transparent; }
+.card p { margin:0; color:var(--sub); }
+.tag { align-self:flex-start; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+.noted { margin:16px 0 0; font-size:14px; color:var(--ok); min-height:1.4em; }
+
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:10px 20px; border-radius:8px; font-family:inherit; font-size:15px; border:none; cursor:pointer; }
+.btn[disabled] { opacity:0.6; cursor:default; }
+.btn-small { padding:5px 12px; font-size:13.5px; border-radius:6px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); }
+.btn-small:hover { background:var(--border); }
+.btn-small.danger { color:var(--danger); }
+.btn-small[disabled] { opacity:0.5; cursor:default; }
+
+.msg { display:none; padding:10px 12px; border-radius:8px; font-size:14px; margin:0 0 14px; max-width:640px; }
+.msg.error { background:#FBEAEA; border:1px solid #E3B8B8; color:#A23B3B; }
+.msg.ok { background:#EAF4EA; border:1px solid #B9D8B9; color:#2F6B34; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .msg.error { background:#3A1F22; border-color:#6B3236; color:#E7A8A8; }
+  :root:not([data-theme="light"]) .msg.ok { background:#1E3023; border-color:#35573A; color:#A9D6AE; }
+}
+:root[data-theme="dark"] .msg.error { background:#3A1F22; border-color:#6B3236; color:#E7A8A8; }
+:root[data-theme="dark"] .msg.ok { background:#1E3023; border-color:#35573A; color:#A9D6AE; }
+
+.upload-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px 22px; max-width:760px; }
+.upload-row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+.field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.field label { font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); }
+.field select, .field input[type=file] { max-width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:14.5px; }
+.hint { font-size:13px; color:var(--sub); margin:12px 0 0; }
+.doc-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; max-width:900px; }
+.doc { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 16px; }
+.doc-name { font-weight:600; color:var(--navy); overflow-wrap:anywhere; }
+.doc-meta { font-size:13px; color:var(--sub); }
+.doc-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.gate { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; justify-content:center; align-items:center; padding:16px; }
+.gate.show { display:flex; }
+.gate-box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:28px; max-width:420px; width:100%; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+.gate-box h3 { font-size:20px; margin:0 0 12px; }
+.gate-box p { color:var(--sub); margin:0 0 20px; font-size:15px; }
+.viewer { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; justify-content:center; align-items:center; padding:16px; }
+.viewer.show { display:flex; }
+.viewer-panel { background:var(--bg); border:1px solid var(--border); border-radius:12px; width:100%; max-width:920px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.25); }
+.viewer-head { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }
+.viewer-title { font-weight:600; color:var(--navy); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.viewer-head .doc-actions { flex-shrink:0; }
+.viewer-body { overflow:auto; padding:18px 22px; min-height:120px; }
+.viewer-body img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.docx-view { font-family:Georgia,'Source Serif 4',serif; color:var(--text); line-height:1.6; overflow-wrap:anywhere; }
+.docx-view p { margin:0 0 10px; white-space:pre-wrap; }
+.docx-view h1,.docx-view h2,.docx-view h3 { margin:16px 0 8px; }
+.docx-view table { border-collapse:collapse; margin:8px 0 14px; max-width:100%; }
+.docx-view td { border:1px solid var(--border); padding:5px 9px; vertical-align:top; }
+.docx-note { font-size:13px; color:var(--sub); margin:0 0 14px; font-family:'Source Sans 3',Arial,sans-serif; }
+.empty { color:var(--sub); border:1px dashed var(--border); border-radius:12px; padding:22px; max-width:640px; }
+@media (max-width:560px) { .doc { grid-template-columns:minmax(0,1fr); } .doc-actions { justify-content:flex-start; } }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+
+.back { display:inline-block; margin-bottom:14px; font-size:14px; color:var(--sub); text-decoration:none; border-bottom:2px solid transparent; }
+.back:hover { color:var(--navy); border-bottom-color:var(--amber); }
+
+.ei-drop { border:1px dashed var(--border); border-radius:12px; padding:14px 16px; background:var(--panel); }
+.ei-drop.over { border-color:var(--moss); background:var(--bg); }
+.ei-row { display:flex; flex-wrap:wrap; gap:12px 14px; align-items:flex-end; }
+.ei-fname { color:var(--sub); align-self:center; overflow-wrap:anywhere; }
+.ei-save { margin-left:auto; align-self:center; }
+.ei-priv { font-size:13.5px; color:var(--sub); margin:10px 0 0; }
+.ei-opts { display:flex; flex-wrap:wrap; gap:12px 14px; align-items:flex-end; margin:16px 0 0; }
+.ei-f { display:flex; flex-direction:column; gap:5px; }
+.ei-f[hidden], .ei-opts[hidden], .ei-panel[hidden] { display:none; }
+.ei-f label { font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--label); }
+.ei-f select { min-width:140px; max-width:260px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:15px; }
+.ei-f select:focus-visible, .ei-tabs button:focus-visible { outline:2px solid var(--amber); outline-offset:1px; }
+.btn-small { padding:9px 16px; font-size:14.5px; border-radius:8px; font-weight:600; background:transparent; color:var(--navy); border:1px solid var(--border); font-family:inherit; cursor:pointer; }
+.btn-small:hover:not([disabled]) { background:var(--border); }
+.btn-small[disabled] { opacity:0.5; cursor:default; }
+.ei-tabs { display:flex; flex-wrap:wrap; gap:4px; margin:22px 0 0; border-bottom:1px solid var(--border); }
+.ei-tabs button { background:transparent; border:0; border-bottom:2px solid transparent; color:var(--sub); font-family:inherit; font-size:15px; font-weight:600; padding:9px 14px; cursor:pointer; margin-bottom:-1px; }
+.ei-tabs button:hover { color:var(--navy); }
+.ei-tabs button[aria-selected="true"] { color:var(--navy); border-bottom-color:var(--amber); }
+.ei-panels { margin-top:16px; }
+.ei-panel h3 { font-size:17px; margin:18px 0 6px; }
+.ei-panel h3:first-child { margin-top:0; }
+.ei-panel ul { margin:0; padding-left:20px; max-width:80ch; }
+.ei-panel li { margin-bottom:5px; }
+.ei-empty { color:var(--sub); }
+.ei-chart { position:relative; max-width:100%; }
+.ei-chart svg { display:block; max-width:100%; }
+.ei-tip { position:absolute; z-index:3; pointer-events:none; white-space:pre-line; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:13px; box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+.ei-tip[hidden], .ei-ring[hidden] { display:none; }
+.ei-ring { position:absolute; width:14px; height:14px; border-radius:50%; border:2px solid var(--navy); pointer-events:none; }
+.ei-tbl { overflow:auto; max-height:520px; border:1px solid var(--border); border-radius:12px; }
+.ei-tbl table { border-collapse:collapse; font-size:14px; min-width:100%; }
+.ei-tbl th, .ei-tbl td { text-align:left; padding:7px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.ei-tbl th { position:sticky; top:0; background:var(--panel); font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); }
+.ei-note { font-size:13px; color:var(--sub); margin:8px 12px; }
+.ei-status { margin:16px 0 0; font-size:14px; color:var(--sub); min-height:1.4em; }
+@media (max-width:560px) { .ei-save { margin-left:0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<div class="user-layout">
+  <aside id="user-nav"></aside>
+  <main id="app">
+    <div class="wrap"><p class="lede">Loading…</p></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><a href="mailto:info@braight.in" style="color:inherit;text-decoration:none">info@braight.in</a></div>
+  </div>
+</footer>
+
+<script src="user-nav.js?v=4"></script>
+<script src="admin-session.js?v=3"></script>
+<script src="user-page.js?v=1"></script>
+<script src="xlsx.full.min.js"></script>
+<script>
+/* Excel insights - analysis engine. A JavaScript port of excel_insights.py (same rules, same wording). */
+var EI = (function () {
+  var NONE = '(none)';
+  var SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  var OTHER_GREY = '#9a9a9a', UP = '#257de0', DOWN = '#ec4647', MAX_GROUPS = 5;
+
+  /* ---------- small helpers ---------- */
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function isNil(v) { return v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v)); }
+  function nonNil(a) { var o = []; for (var i = 0; i < a.length; i++) if (!isNil(a[i])) o.push(a[i]); return o; }
+  function sum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+  function mean(a) { return a.length ? sum(a) / a.length : NaN; }
+  function sortedNums(a) { return a.slice().sort(function (x, y) { return x - y; }); }
+  function median(a) { var s = sortedNums(a), n = s.length; if (!n) return NaN; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+  function quantile(a, q) { var s = sortedNums(a), n = s.length; if (!n) return NaN; var p = (n - 1) * q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi] - s[lo]) * (p - lo); }
+  function uniq(a) { var m = {}, c = 0; for (var i = 0; i < a.length; i++) { var k = typeof a[i] + ':' + (a[i] instanceof Date ? a[i].getTime() : a[i]); if (!m[k]) { m[k] = 1; c++; } } return c; }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function toFix(v, d) {                              // like Python's format(): exact ties round to even
+    var a = Math.abs(v), neg = v < 0, str = a.toFixed(d);
+    var ex = a.toFixed(Math.min(100, d + 40)), tail = ex.slice(ex.length - 40);
+    if (/^50*$/.test(tail)) {                             // exactly halfway: JS rounds up, Python rounds to even
+      var down = ex.slice(0, ex.length - 40), last = down.replace('.', '').slice(-1);
+      if (+last % 2 === 0) str = down.replace(/\.$/, '');
+    }
+    return (neg ? '-' : '') + str;
+  }
+  function fixed(v, d) {
+    var s = toFix(Math.abs(v), d), p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (v < 0 ? '-' : '') + p.join('.');
+  }
+  var LIMITS = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+  function fmt(v, dec) {
+    dec = dec == null ? 1 : dec;
+    if (v == null || !isFinite(v)) return '-';
+    var a = Math.abs(v);
+    for (var i = 0; i < 3; i++) if (a >= LIMITS[i][0]) return fixed(v / LIMITS[i][0], dec) + LIMITS[i][1];
+    if (Number.isInteger(v)) return fixed(v + 0, 0);
+    return fixed(v, a < 10 ? 2 : dec);
+  }
+  function tickFmt(v) {
+    var a = Math.abs(v);
+    for (var i = 0; i < 3; i++) if (a >= LIMITS[i][0]) { var x = v / LIMITS[i][0]; return (Number.isInteger(x) ? fixed(x, 0) : fixed(x, 1)) + LIMITS[i][1]; }
+    return Number.isInteger(v) ? fixed(v, 0) : fixed(v, 1);
+  }
+  function pct(v) {
+    if (v == null || !isFinite(v)) return '-';
+    return (v < 0 ? '-' : '+') + toFix(Math.abs(v), 1) + '%';
+  }
+
+  /* ---------- dates ---------- */
+  var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  function mk(y, m, d) {
+    if (m < 0 || m > 11 || d < 1 || d > 31) return null;
+    var dt = new Date(y, m, d);
+    return dt.getMonth() === m ? dt : null;
+  }
+  function year4(y) { y = +y; return y < 100 ? (y < 70 ? 2000 + y : 1900 + y) : y; }
+  function monIdx(s) { var k = String(s).slice(0, 3).toLowerCase(); return k in MON ? MON[k] : -1; }
+  function parseDateStr(s) {
+    s = String(s).trim();
+    var m;
+    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T].*)?$/.exec(s))) return mk(+m[1], +m[2] - 1, +m[3]);
+    if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})(?:[ T].*)?$/.exec(s))) {
+      var d = +m[1], mo = +m[2];
+      if (mo > 12 && d <= 12) { var t = d; d = mo; mo = t; }
+      return mk(year4(m[3]), mo - 1, d);
+    }
+    if ((m = /^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s,]+(\d{2,4})$/.exec(s))) { var i = monIdx(m[2]); return i < 0 ? null : mk(year4(m[3]), i, +m[1]); }
+    if ((m = /^([A-Za-z]{3,9})[-\s]+(\d{1,2}),?\s+(\d{4})$/.exec(s))) { var j = monIdx(m[1]); return j < 0 ? null : mk(+m[3], j, +m[2]); }
+    if ((m = /^([A-Za-z]{3,9})[-\s,]+(\d{2,4})$/.exec(s))) { var k = monIdx(m[1]); return k < 0 ? null : mk(year4(m[2]), k, 1); }
+    return null;
+  }
+  var MON_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ---------- CSV ---------- */
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var first = text.split(/\r?\n/, 1)[0], best = ',', bc = -1;
+    [',', ';', '\t', '|'].forEach(function (d) { var c = first.split(d).length; if (c > bc) { bc = c; best = d; } });
+    var rows = [], row = [], cur = '', q = false, i = 0, n = text.length, quoted = false;
+    function endCell() {
+      var v;
+      if (quoted) v = cur;
+      else { var t = cur.trim(); v = t === '' ? null : (/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? parseFloat(t) : cur); }
+      row.push(v); cur = ''; quoted = false;
+    }
+    while (i < n) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch;
+      } else if (ch === '"' && cur === '') { q = true; quoted = true; }
+      else if (ch === best) endCell();
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; endCell(); rows.push(row); row = []; }
+      else cur += ch;
+      i++;
+    }
+    if (cur !== '' || row.length) { endCell(); rows.push(row); }
+    return rows;
+  }
+
+  /* ---------- loading and cleaning ---------- */
+  function headerLabel(v) {
+    if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(v);
+    if (v instanceof Date) return v.getFullYear() + '-' + (v.getMonth() + 1) + '-' + v.getDate();
+    return String(v);
+  }
+  function normCell(v) {
+    if (v === undefined || v === null || v === '') return null;
+    if (v instanceof Date) { if (isNaN(v.getTime())) return null; return new Date(Math.round(v.getTime() / 60000) * 60000); }
+    if (typeof v === 'number' && !isFinite(v)) return null;
+    return v;
+  }
+  /* aoa (array of rows) -> {names, cols, n}, like pandas.read_excel (first row is the header) */
+  function frameFromRows(aoa) {
+    var width = 0, i, j;
+    for (i = 0; i < aoa.length; i++) if (aoa[i].length > width) width = aoa[i].length;
+    var df = { names: [], cols: {}, n: 0 };
+    if (!aoa.length || !width) return df;
+    var seen = {};
+    for (j = 0; j < width; j++) {
+      var h = normCell(aoa[0][j]);
+      var nm = h == null ? 'Unnamed: ' + j : headerLabel(h);
+      if (seen[nm] != null) { seen[nm]++; nm = nm + '.' + seen[nm]; } else seen[nm] = 0;
+      df.names.push(nm); df.cols[nm] = [];
+    }
+    for (i = 1; i < aoa.length; i++) for (j = 0; j < width; j++) df.cols[df.names[j]].push(normCell(aoa[i][j]));
+    df.n = Math.max(0, aoa.length - 1);
+    return df;
+  }
+  function takeRows(df, keep) {            // keep: array of row indexes
+    var o = { names: df.names.slice(), cols: {}, n: keep.length };
+    df.names.forEach(function (c) { var s = df.cols[c], t = new Array(keep.length); for (var i = 0; i < keep.length; i++) t[i] = s[keep[i]]; o.cols[c] = t; });
+    return o;
+  }
+  function dropEmpty(df) {
+    var keepRows = [], i;
+    for (i = 0; i < df.n; i++) { var any = false; for (var j = 0; j < df.names.length; j++) if (!isNil(df.cols[df.names[j]][i])) { any = true; break; } if (any) keepRows.push(i); }
+    var o = takeRows(df, keepRows);
+    var names = o.names.filter(function (c) { return nonNil(o.cols[c]).length > 0; });
+    var r = { names: names, cols: {}, n: o.n };
+    names.forEach(function (c) { r.cols[c] = o.cols[c]; });
+    return r;
+  }
+  function fixHeader(df) {
+    var unnamed = df.names.filter(function (c) { return c.indexOf('Unnamed') === 0; }).length;
+    if (unnamed <= df.names.length / 2) return df;
+    var lim = Math.min(10, df.n);
+    for (var i = 0; i < lim; i++) {
+      var row = df.names.map(function (c) { return df.cols[c][i]; });
+      var vals = nonNil(row), filled = vals.length, texty = 0;
+      vals.forEach(function (v) { if (typeof v === 'string' || (typeof v === 'number' && v >= 1900 && v <= 2100)) texty++; });
+      if (filled >= Math.max(2, 0.6 * df.names.length) && texty >= 0.8 * filled) {
+        var names = [], seen = {};
+        row.forEach(function (v, j) { var nm = isNil(v) ? 'Column ' + (j + 1) : headerLabel(v).trim(); if (seen[nm] != null) { seen[nm]++; nm = nm + '.' + seen[nm]; } else seen[nm] = 0; names.push(nm); });
+        var o = { names: names, cols: {}, n: df.n - i - 1 };
+        names.forEach(function (nm, j) { o.cols[nm] = df.cols[df.names[j]].slice(i + 1); });
+        return o;
+      }
+    }
+    return df;
+  }
+  function colKind(v) {
+    var nn = nonNil(v);
+    if (!nn.length) return 'empty';
+    if (nn.every(isNum)) return 'num';
+    if (nn.every(function (x) { return x instanceof Date; })) return 'date';
+    return 'obj';
+  }
+  var NUMTXT = /^[₹$€£]?\s?-?[\d,]+(\.\d+)?\s?%?$/;
+  function clean(df0) {
+    var df = fixHeader(dropEmpty(df0));
+    var names = df.names.map(function (c) { return c.trim(); }), cols = {}, seen = {}, i;
+    var out = { names: [], cols: {}, n: df.n };
+    df.names.forEach(function (old, j) {
+      var nm = names[j];
+      if (seen[nm] != null) { seen[nm]++; nm = nm + '.' + seen[nm]; } else seen[nm] = 0;
+      out.names.push(nm); out.cols[nm] = df.cols[old];
+    });
+    out.names.forEach(function (c) {
+      var v = out.cols[c];
+      if (colKind(v) !== 'obj') return;
+      var strs = nonNil(v).map(function (x) { return typeof x === 'string' ? x.trim() : (typeof x === 'number' ? String(x) : String(x)); });
+      var ok = strs.filter(function (s) { return NUMTXT.test(s); }).length / strs.length;
+      if (strs.length && ok > 0.9) {
+        out.cols[c] = v.map(function (x) {
+          if (isNil(x)) return null;
+          if (typeof x === 'number') return x;
+          var n = parseFloat(String(x).replace(/[₹$€£,%\s]/g, ''));
+          return isFinite(n) ? n : null;
+        });
+      } else {
+        out.cols[c] = v.map(function (x) { return typeof x === 'boolean' ? (x ? 'True' : 'False') : x; });
+      }
+    });
+    return out;
+  }
+
+  /* ---------- what kind of data is it ---------- */
+  var YEAR_NAME = /\b(year|yr|fy|fiscal|financial year)\b/i;
+  var YEAR_HEADER = /^(?:fy\s*|cy\s*)?((?:19|20)\d{2})(?:\s*[-\/]\s*\d{2,4})?$/i;
+  function yearOfHeader(c) {
+    var m = YEAR_HEADER.exec(String(c).trim());
+    return m ? parseInt(m[1], 10) : null;
+  }
+  function isYearColumn(name, vals) {
+    var s = nonNil(vals);
+    if (!s.length || !s.every(isNum)) return false;
+    var whole = s.every(function (x) { return x === Math.round(x); });
+    var inRange = s.every(function (x) { return x >= 1900 && x <= 2100; });
+    var named = YEAR_NAME.test(String(name));
+    return whole && inRange && (named || (uniq(s) >= 2 && String(name).toLowerCase().indexOf('id') < 0));
+  }
+  var DATE_LIKE = /\d{1,4}[-\/.]\d{1,2}|[A-Za-z]{3}[- ]\d{2,4}/;
+  function isDateColumn(vals) {
+    var k = colKind(vals);
+    if (k === 'date') return true;
+    if (k !== 'obj') return false;
+    var sample = nonNil(vals).map(String).slice(0, 200);
+    if (!sample.length) return false;
+    if (sample.filter(function (s) { return DATE_LIKE.test(s); }).length / sample.length <= 0.8) return false;
+    return sample.filter(function (s) { return parseDateStr(s) !== null; }).length / sample.length > 0.8;
+  }
+  var NUM_NAME = /amount|sales|price|cost|count|qty|quantity|units|total|value|revenue/;
+
+  function profile(df) {
+    var info = { wide: false, time_col: null, granularity: null, partial_years: {} };
+    var data = { names: df.names.slice(), cols: {}, n: df.n }, i, j;
+    df.names.forEach(function (c) { data.cols[c] = df.cols[c].slice(); });
+
+    var yearCols = df.names.filter(function (c) { return yearOfHeader(c) !== null; });
+    if (yearCols.length >= 3) {                                   // years as column headers -> long
+      var idCols = df.names.filter(function (c) { return yearCols.indexOf(c) < 0; });
+      var long = { names: idCols.concat(['Year', 'Value']), cols: {}, n: df.n * yearCols.length };
+      long.names.forEach(function (c) { long.cols[c] = []; });
+      yearCols.forEach(function (yc) {
+        for (i = 0; i < df.n; i++) {
+          idCols.forEach(function (c) { long.cols[c].push(df.cols[c][i]); });
+          long.cols.Year.push(yearOfHeader(yc));
+          var raw = df.cols[yc][i], num = isNum(raw) ? raw : parseFloat(String(raw == null ? '' : raw).replace(/,/g, ''));
+          long.cols.Value.push(isFinite(num) ? num : null);
+        }
+      });
+      data = long; info.wide = true; info.time_col = 'Year'; info.granularity = 'yearly';
+    } else {
+      for (j = 0; j < data.names.length; j++) {
+        var c = data.names[j];
+        if (isYearColumn(c, data.cols[c])) { info.time_col = c; info.granularity = 'yearly'; break; }
+      }
+      if (!info.time_col) {
+        for (j = 0; j < data.names.length; j++) {
+          var dc = data.names[j];
+          if (isDateColumn(data.cols[dc])) {
+            data.cols[dc] = data.cols[dc].map(function (x) { return isNil(x) ? null : (x instanceof Date ? x : parseDateStr(x)); });
+            info.time_col = dc;
+            var ts = nonNil(data.cols[dc]).map(function (d) { return d.getTime(); }).sort(function (a, b) { return a - b; });
+            var diffs = []; for (i = 1; i < ts.length; i++) diffs.push(Math.floor((ts[i] - ts[i - 1]) / 86400000));
+            var gaps = diffs.length ? median(diffs) : NaN;
+            info.granularity = gaps <= 2 ? 'daily' : gaps <= 10 ? 'weekly' : gaps <= 45 ? 'monthly' : gaps <= 120 ? 'quarterly' : 'yearly';
+            var perYear = {};
+            nonNil(data.cols[dc]).forEach(function (d) { var y = d.getFullYear(); (perYear[y] = perYear[y] || []).push(d); });
+            var months = {}, full = 0;
+            Object.keys(perYear).forEach(function (y) { var s = {}; perYear[y].forEach(function (d) { s[d.getMonth()] = 1; }); months[y] = Object.keys(s).length; if (months[y] > full) full = months[y]; });
+            Object.keys(months).forEach(function (y) {
+              if (months[y] < full && full >= 6) {
+                var arr = perYear[y].slice().sort(function (a, b) { return a - b; });
+                info.partial_years[y] = MON_NAMES[arr[0].getMonth()] + '-' + MON_NAMES[arr[arr.length - 1].getMonth()];
+              }
+            });
+            break;
+          }
+        }
+      }
+    }
+
+    var numeric = [], categorical = [], text = [];
+    data.names.forEach(function (c) {
+      if (c === info.time_col) return;
+      var s = data.cols[c], kind = colKind(s);
+      if (kind === 'empty') {
+        return;                                                   // all blank: nothing to show
+      }
+      if (kind === 'num') {
+        var name = String(c).toLowerCase(), nn = nonNil(s);
+        var whole = nn.every(function (x) { return x === Math.round(x); });
+        var mono = true; for (var k = 1; k < nn.length; k++) if (nn[k] < nn[k - 1]) { mono = false; break; }
+        var looksId = name.split(/\s+/).indexOf('id') >= 0 || /_id$/.test(name) || ['id', 'sr no', 's.no', 'sno'].indexOf(name) >= 0 ||
+          (uniq(nn) === nn.length && whole && mono && nn.length > 5);
+        var fewWhole = nn.length > 20 && uniq(nn) <= 8 && whole && !NUM_NAME.test(name);
+        if (looksId) text.push(c);
+        else if (fewWhole) { data.cols[c] = s.map(function (x) { return isNil(x) ? null : String(Math.round(x)); }); categorical.push(c); }
+        else numeric.push(c);
+      } else if (kind === 'date') {
+        return;
+      } else {
+        var nn2 = nonNil(s), n = uniq(nn2);
+        if (n === 0) return;
+        (n <= Math.max(30, 0.5 * nn2.length) && n < nn2.length ? categorical : text).push(c);
+      }
+    });
+    if (info.wide) numeric = ['Value'];
+    info.numeric = numeric; info.categorical = categorical; info.text = text;
+
+    if (info.time_col) {
+      var t = data.cols[info.time_col];
+      data.cols._year = t.map(function (x) { return isNil(x) ? null : (x instanceof Date ? x.getFullYear() : Math.round(x)); });
+      var ys = {}; data.cols._year.forEach(function (y) { if (y !== null) ys[y] = 1; });
+      info.years = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+      info.kind = info.wide ? 'Time series - years as columns (wide table)' : "Time series (" + info.granularity + ", by '" + info.time_col + "')";
+    } else if (categorical.length && numeric.length) info.kind = 'Category data - numbers broken down by groups (e.g. sales by region)';
+    else if (categorical.length) info.kind = 'List / survey data - mostly text categories';
+    else if (numeric.length) info.kind = 'Numeric measurements';
+    else info.kind = 'Text data';
+    return { info: info, data: data };
+  }
+
+  var AVERAGE_WORDS = /score|marks|rate|ratio|percent|%|pct|age|avg|average|mean|price|temp|temperature|hours|rating|growth|margin|index|per /i;
+  function defaultAgg(m) { return m && AVERAGE_WORDS.test(String(m)) ? 'Average' : 'Sum'; }
+
+  /* ---------- analysis helpers ---------- */
+  function rowsInRange(data, yf, yt) {
+    var y = data.cols._year, idx = [];
+    for (var i = 0; i < data.n; i++) if (y[i] !== null && y[i] >= yf && y[i] <= yt) idx.push(i);
+    return idx;
+  }
+  function allRows(data) { var a = []; for (var i = 0; i < data.n; i++) a.push(i); return a; }
+  function keyOf(v) { return isNil(v) ? '(blank)' : String(v); }
+  function groupAgg(data, idx, cat, measure, how) {     // how: sum | mean ; -> ordered Map-like {keys, vals}
+    var m = {}, order = [];
+    var cc = data.cols[cat], mc = data.cols[measure];
+    idx.forEach(function (i) {
+      var k = keyOf(cc[i]);
+      if (!(k in m)) { m[k] = { s: 0, c: 0 }; order.push(k); }
+      if (isNum(mc[i])) { m[k].s += mc[i]; m[k].c++; }
+    });
+    var out = {};
+    order.forEach(function (k) { out[k] = how === 'mean' ? (m[k].c ? m[k].s / m[k].c : NaN) : m[k].s; });
+    return { keys: order, vals: out };
+  }
+  function sortedDesc(g, abs) {
+    var ks = g.keys.slice().filter(function (k) { return !isNaN(g.vals[k]); });
+    ks.sort(function (a, b) { return (abs ? Math.abs(g.vals[b]) - Math.abs(g.vals[a]) : g.vals[b] - g.vals[a]); });
+    return ks;
+  }
+  /* table: {years:[..], cols:[names], v:{name:[val|null per year]}} */
+  function yearlySeries(data, measure, agg, yf, yt, group) {
+    var idx = rowsInRange(data, yf, yt), mc = data.cols[measure], yr = data.cols._year, func = agg === 'Sum' ? 'sum' : 'mean';
+    var cells = {}, yearsSet = {};
+    function add(col, y, x) { var k = col + '\u0001' + y; (cells[k] = cells[k] || { s: 0, c: 0 }); if (isNum(x)) { cells[k].s += x; cells[k].c++; } yearsSet[y] = 1; }
+    var cols;
+    if (group) {
+      var g = groupAgg(data, idx, group, measure, 'sum');
+      var keep = sortedDesc(g, true).slice(0, MAX_GROUPS), keepSet = {}; keep.forEach(function (k) { keepSet[k] = 1; });
+      var gc = data.cols[group], hasOther = false;
+      idx.forEach(function (i) { var k = keyOf(gc[i]); var col = keepSet[k] ? k : 'Other'; if (col === 'Other') hasOther = true; if (isNum(mc[i])) add(col, yr[i], mc[i]); else yearsSet[yr[i]] = 1; });
+      cols = keep.concat(hasOther ? ['Other'] : []);
+    } else {
+      idx.forEach(function (i) { add('Total', yr[i], mc[i]); });
+      cols = ['Total'];
+    }
+    var years = Object.keys(yearsSet).map(Number).sort(function (a, b) { return a - b; });
+    var v = {};
+    cols.forEach(function (c) {
+      v[c] = years.map(function (y) {
+        var cell = cells[c + '\u0001' + y];
+        if (!cell || !cell.c) return (!group && func === 'sum') ? 0 : null;
+        return func === 'sum' ? cell.s : cell.s / cell.c;
+      });
+    });
+    if (group) {                                       // drop all-empty columns/rows like pivot_table
+      cols = cols.filter(function (c) { return v[c].some(function (x) { return x !== null; }); });
+    }
+    return { years: years, cols: cols, v: v };
+  }
+  function seriesOf(tbl, col) {                        // dropna'd [{y, v}]
+    var o = [];
+    tbl.years.forEach(function (y, i) { var x = tbl.v[col][i]; if (x !== null && isFinite(x)) o.push({ y: y, v: x }); });
+    return o;
+  }
+  function cagr(first, last, years) {
+    if (years <= 0 || first == null || last == null || first <= 0 || last <= 0) return null;
+    return (Math.pow(last / first, 1 / years) - 1) * 100;
+  }
+  function timeInsights(s, measure, agg, partial) {
+    var out = [], pp = [];
+    var years = {}; s.forEach(function (p) { years[p.y] = 1; });
+    Object.keys(partial || {}).forEach(function (y) { if (years[y]) pp.push([y, partial[y]]); });
+    if (pp.length && agg === 'Sum')
+      out.push('Careful: ' + pp.map(function (p) { return p[0] + ' only has data for ' + p[1]; }).join(', ') +
+        ', so its total looks lower than a full year. Choose a year range without it, or switch Combine to Average.');
+    if (s.length < 2) return ['Not enough years in this range to show a trend.'];
+    var y0 = s[0].y, y1 = s[s.length - 1].y, first = s[0].v, last = s[s.length - 1].v;
+    var change = first ? (last - first) / Math.abs(first) * 100 : null;
+    var word = agg === 'Sum' ? 'total' : 'average';
+    out.push(measure + ' (' + word + ') went from ' + fmt(first) + ' in ' + y0 + ' to ' + fmt(last) + ' in ' + y1 + (change !== null ? ' (' + pct(change) + ').' : '.'));
+    var g = cagr(first, last, y1 - y0);
+    if (g !== null) out.push('That is an average growth of ' + toFix(g, 1) + '% per year (CAGR).');
+    var hi = s[0], lo = s[0];
+    s.forEach(function (p) { if (p.v > hi.v) hi = p; if (p.v < lo.v) lo = p; });
+    out.push('Highest: ' + fmt(hi.v) + ' in ' + hi.y + '. Lowest: ' + fmt(lo.v) + ' in ' + lo.y + '.');
+    var yoy = [];
+    for (var i = 1; i < s.length; i++) { var r = (s[i].v / s[i - 1].v - 1) * 100; if (isFinite(r)) yoy.push({ y: s[i].y, v: r }); }
+    if (yoy.length) {
+      var ups = yoy.filter(function (p) { return p.v > 0; }).length;
+      var share = ups / yoy.length;
+      var trend = share >= 0.75 ? 'a steady upward trend' : share <= 0.25 ? 'a steady downward trend' : 'an up-and-down pattern';
+      out.push('It rose in ' + ups + ' of ' + yoy.length + ' years - ' + trend + '.');
+      var mx = yoy[0], mn = yoy[0];
+      yoy.forEach(function (p) { if (p.v > mx.v) mx = p; if (p.v < mn.v) mn = p; });
+      if (mx.v > 0) out.push('Biggest rise: ' + pct(mx.v) + ' in ' + mx.y + '.');
+      if (mn.v < 0) out.push('Biggest fall: ' + pct(mn.v) + ' in ' + mn.y + '.');
+    }
+    return out;
+  }
+  function groupInsights(tbl) {
+    var out = [], cols = tbl.cols.filter(function (c) { return c !== 'Other'; });
+    var rowsWith = [];
+    tbl.years.forEach(function (y, i) { if (cols.some(function (c) { return tbl.v[c][i] !== null; })) rowsWith.push(i); });
+    if (!cols.length || !rowsWith.length) return out;
+    var li = rowsWith[rowsWith.length - 1], lastYear = tbl.years[li], best = null;
+    cols.forEach(function (c) { var x = tbl.v[c][li]; if (x !== null && (best === null || x > best.v)) best = { c: c, v: x }; });
+    if (best) out.push("In " + lastYear + ", '" + best.c + "' leads with " + fmt(best.v) + '.');
+    var growth = {}, gk = [];
+    cols.forEach(function (c) {
+      var s = []; rowsWith.forEach(function (i) { var x = tbl.v[c][i]; if (x !== null) s.push(x); });
+      if (s.length >= 2 && s[0] > 0) { growth[c] = (s[s.length - 1] - s[0]) / s[0] * 100; gk.push(c); }
+    });
+    if (gk.length >= 2) {
+      var b = gk[0], w = gk[0];
+      gk.forEach(function (c) { if (growth[c] > growth[b]) b = c; if (growth[c] < growth[w]) w = c; });
+      out.push("Best change over the period: '" + b + "' (" + pct(growth[b]) + "). Weakest: '" + w + "' (" + pct(growth[w]) + ').');
+    }
+    return out;
+  }
+  function categoryInsights(data, idx, cat, measure, agg) {
+    var out = [];
+    if (measure && agg === 'Average') {
+      var g = groupAgg(data, idx, cat, measure, 'mean'), ks = sortedDesc(g, false);
+      if (ks.length >= 2) {
+        var all = nonNil(idx.map(function (i) { return data.cols[measure][i]; }));
+        out.push('By ' + cat + ": highest average " + measure + " is '" + ks[0] + "' (" + fmt(g.vals[ks[0]]) + "); lowest is '" + ks[ks.length - 1] + "' (" + fmt(g.vals[ks[ks.length - 1]]) + '). Overall average ' + fmt(mean(all)) + '.');
+      }
+    } else if (measure) {
+      var g2 = groupAgg(data, idx, cat, measure, 'sum'), k2 = sortedDesc(g2, false);
+      var whole = sum(k2.map(function (k) { return g2.vals[k]; }));
+      if (whole && k2.length) {
+        var share = g2.vals[k2[0]] / whole * 100;
+        out.push('By ' + cat + ": '" + k2[0] + "' has the most " + measure + ' (' + fmt(g2.vals[k2[0]]) + ', ' + toFix(share, 0) + '% of the total).');
+        if (k2.length >= 5) out.push('The top 3 ' + cat + ' values make up ' + toFix(sum(k2.slice(0, 3).map(function (k) { return g2.vals[k]; })) / whole * 100, 0) + '% of ' + measure + '.');
+        if (k2.length >= 2) out.push('Lowest ' + cat + ": '" + k2[k2.length - 1] + "' (" + fmt(g2.vals[k2[k2.length - 1]]) + ').');
+      }
+    } else {
+      var counts = {}, order = [];
+      idx.forEach(function (i) { var k = keyOf(data.cols[cat][i]); if (!(k in counts)) { counts[k] = 0; order.push(k); } counts[k]++; });
+      order.sort(function (a, b) { return counts[b] - counts[a]; });
+      if (order.length) {
+        var tot = sum(order.map(function (k) { return counts[k]; }));
+        out.push('Most common ' + cat + ": '" + order[0] + "' (" + counts[order[0]] + ' rows, ' + toFix(counts[order[0]] / tot * 100, 0) + '%). ' + order.length + ' different values.');
+      }
+    }
+    return out;
+  }
+  function numericInsights(data, idx, cols) {
+    var out = [];
+    cols.slice(0, 5).forEach(function (c) {
+      var s = nonNil(idx.map(function (i) { return data.cols[c][i]; }));
+      if (s.length < 3) return;
+      var mn = Math.min.apply(null, s), mx = Math.max.apply(null, s), mean_ = mean(s), med = median(s);
+      var line = c + ': average ' + fmt(mean_) + ', middle value ' + fmt(med) + ', range ' + fmt(mn) + ' to ' + fmt(mx) + '.';
+      var q1 = quantile(s, 0.25), q3 = quantile(s, 0.75), iqr = q3 - q1;
+      var outl = iqr > 0 ? s.filter(function (x) { return x < q1 - 1.5 * iqr || x > q3 + 1.5 * iqr; }).length : 0;
+      if (outl) line += ' ' + outl + ' unusual value(s) stand out from the rest.';
+      if (mean_ > 0 && mean_ > 1.5 * med) line += ' A few large values pull the average up.';
+      out.push(line);
+    });
+    return out;
+  }
+  function corr(data, idx, a, b) {
+    var x = data.cols[a], y = data.cols[b], xs = [], ys = [];
+    idx.forEach(function (i) { if (isNum(x[i]) && isNum(y[i])) { xs.push(x[i]); ys.push(y[i]); } });
+    var n = xs.length; if (n < 2) return NaN;
+    var mx = mean(xs), my = mean(ys), sxy = 0, sxx = 0, syy = 0;
+    for (var i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) * (xs[i] - mx); syy += (ys[i] - my) * (ys[i] - my); }
+    return sxx && syy ? sxy / Math.sqrt(sxx * syy) : NaN;
+  }
+  function correlationInsights(data, idx, cols) {
+    var out = [], pairs = [];
+    if (cols.length < 2) return out;
+    for (var i = 0; i < cols.length; i++) for (var j = i + 1; j < cols.length; j++) {
+      var r = corr(data, idx, cols[i], cols[j]);
+      if (isFinite(r) && Math.abs(r) >= 0.6) pairs.push([Math.abs(r), cols[i], cols[j], r]);
+    }
+    pairs.sort(function (p, q) { return q[0] - p[0]; });
+    pairs.slice(0, 4).forEach(function (p) {
+      out.push(p[1] + ' and ' + p[2] + ' ' + (Math.abs(p[3]) >= 0.85 ? 'very strongly' : 'strongly') + ' ' + (p[3] > 0 ? 'rise together' : 'move in opposite directions') + ' (r = ' + toFix(p[3], 2) + ').');
+    });
+    return out;
+  }
+  function qualityNotes(df) {
+    var out = [], miss = df.names.map(function (c) { return [c, df.cols[c].filter(isNil).length / Math.max(1, df.n)]; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+    miss.filter(function (m) { return m[1] > 0.05; }).slice(0, 4).forEach(function (m) { out.push("'" + m[0] + "' is " + toFix(m[1] * 100, 0) + '% empty.'); });
+    var seen = {}, dups = 0;
+    for (var i = 0; i < df.n; i++) {
+      var k = JSON.stringify(df.names.map(function (c) { var v = df.cols[c][i]; return v instanceof Date ? v.getTime() : v; }));
+      if (seen[k]) dups++; else seen[k] = 1;
+    }
+    if (dups) out.push(dups + ' row(s) are exact duplicates - check whether they should be counted twice.');
+    var cons = df.names.filter(function (c) { return uniq(nonNil(df.cols[c])) === 1; });
+    if (cons.length) out.push('These columns have the same value in every row: ' + cons.slice(0, 5).join(', ') + '.');
+    return out.length ? out : ['No empty columns or duplicate rows found.'];
+  }
+  function buildInsights(df, info, data, o) {
+    var measure = o.measure, group = o.group, agg = o.agg || 'Sum', sections = [];
+    var overview = ['Type of data: ' + info.kind + '.', df.n.toLocaleString('en-US') + ' rows and ' + df.names.length + ' columns.'];
+    if (info.numeric.length) overview.push('Number columns: ' + info.numeric.slice(0, 8).join(', ') + '.');
+    if (info.categorical.length) overview.push('Category columns: ' + info.categorical.slice(0, 8).join(', ') + '.');
+    if (info.years && info.years.length) overview.push('Covers ' + info.years[0] + ' to ' + info.years[info.years.length - 1] + ' (' + info.years.length + ' years).');
+    sections.push(['Overview', overview]);
+    var idx = allRows(data);
+    if (info.time_col && measure && info.years && info.years.length) {
+      var yf = o.year_from, yt = o.year_to;
+      idx = rowsInRange(data, yf, yt);
+      var tot = yearlySeries(data, measure, agg, yf, yt);
+      sections.push(['Trend ' + yf + '-' + yt, timeInsights(seriesOf(tot, 'Total'), measure, agg, info.partial_years)]);
+      if (group) { var lines = groupInsights(yearlySeries(data, measure, agg, yf, yt, group)); if (lines.length) sections.push(['By ' + group, lines]); }
+    }
+    var cats = group ? [group] : info.categorical.slice(0, 2), catLines = [];
+    cats.forEach(function (c) { if (c && data.cols[c]) catLines = catLines.concat(categoryInsights(data, idx, c, measure, agg)); });
+    if (catLines.length) sections.push(['Categories', catLines]);
+    var nums = measure ? [measure].concat(info.numeric.filter(function (c) { return c !== measure; })) : info.numeric;
+    var numLines = numericInsights(data, idx, nums.filter(Boolean));
+    if (numLines.length) sections.push(['Numbers', numLines]);
+    var cl = correlationInsights(data, idx, info.numeric.slice(0, 10));
+    if (cl.length) sections.push(['Relationships', cl]);
+    sections.push(['Data quality', qualityNotes(df)]);
+    return sections;
+  }
+
+  return {
+    NONE: NONE, SERIES: SERIES, OTHER_GREY: OTHER_GREY, UP: UP, DOWN: DOWN,
+    fmt: fmt, tickFmt: tickFmt, pct: pct, esc: esc, isNum: isNum, isNil: isNil, nonNil: nonNil, median: median, mean: mean, sum: sum, uniq: uniq,
+    frameFromRows: frameFromRows, parseCSV: parseCSV, clean: clean, profile: profile, defaultAgg: defaultAgg,
+    rowsInRange: rowsInRange, allRows: allRows, groupAgg: groupAgg, sortedDesc: sortedDesc, keyOf: keyOf,
+    yearlySeries: yearlySeries, seriesOf: seriesOf, buildInsights: buildInsights, corr: corr
+  };
+})();
+
+/* Excel insights - charts. Each function returns {svg, pts, mode, H}. pts: hover points in pixel coordinates. */
+var EIC = (function () {
+  var C = EI;
+  var FONT = "'Source Sans 3',Arial,sans-serif";
+  var LIGHT = { ink: '#191919', ink2: '#666666', grid: '#e7e7e7', axis: '#c2c2c2', bg: '#ffffff' };
+
+  function theme() {                                     // colours for the current page theme
+    var cs = getComputedStyle(document.documentElement);
+    function v(n, d) { var x = cs.getPropertyValue(n).trim(); return x || d; }
+    return { ink: v('--navy', LIGHT.ink), ink2: v('--sub', LIGHT.ink2), grid: v('--border', LIGHT.grid), axis: v('--label', LIGHT.axis), bg: 'transparent' };
+  }
+  function T(x, y, txt, o) {
+    o = o || {};
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="' + FONT + '" font-size="' + (o.size || 12) + '" fill="' + (o.fill || '#666') + '"' +
+      (o.weight ? ' font-weight="' + o.weight + '"' : '') + ' text-anchor="' + (o.anchor || 'start') + '"' +
+      (o.base ? ' dominant-baseline="' + o.base + '"' : '') +
+      (o.rot ? ' transform="rotate(' + o.rot + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"' : '') + '>' + C.esc(txt) + '</text>';
+  }
+  function open(W, H, th) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img">' +
+      (th.bg !== 'transparent' ? '<rect width="' + W + '" height="' + H + '" fill="' + th.bg + '"/>' : '');
+  }
+  function title(txt, x, W, th) {
+    var max = Math.floor((W - x - 10) / 7.4);
+    if (txt.length > max) txt = txt.slice(0, Math.max(10, max - 1)) + '…';
+    return T(x, 24, txt, { size: 14, weight: 700, fill: th.ink });
+  }
+  function message(text, W, th) {
+    var H = 260, lines = [], words = text.split(' '), cur = '';
+    words.forEach(function (w) { if ((cur + ' ' + w).length > Math.max(20, Math.floor(W / 8))) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+    lines.push(cur);
+    var s = open(W, H, th);
+    lines.forEach(function (l, i) { s += T(W / 2, H / 2 + (i - (lines.length - 1) / 2) * 20, l, { size: 14, fill: th.ink2, anchor: 'middle', base: 'middle' }); });
+    return { svg: s + '</svg>', pts: null, mode: 'xy', H: H };
+  }
+  function niceStep(raw) {
+    var p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function ticks(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; }
+    var step = niceStep((hi - lo) / n), out = [];
+    for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(12));
+    return out;
+  }
+  function yAxisSvg(tk, sy, ML, W, MR, th, fmtFn) {
+    var s = '';
+    tk.forEach(function (t) { var y = sy(t); s += '<line x1="' + ML + '" x2="' + (W - MR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + th.grid + '" stroke-width="0.8"/>' + T(ML - 8, y, fmtFn(t), { anchor: 'end', base: 'middle', fill: th.ink2 }); });
+    return s;
+  }
+  function labelW(tk, f) { var m = 0; tk.forEach(function (t) { m = Math.max(m, f(t).length); }); return m * 6.6 + 16; }
+  function yearTicks(y0, y1) {
+    var range = y1 - y0, step = 1;
+    [1, 2, 5, 10, 20, 25, 50, 100].some(function (s) { step = s; return range / s <= 8; });
+    var out = []; for (var y = Math.ceil(y0 / step) * step; y <= y1; y += step) out.push(y);
+    if (out.length < 2) { out = [y0]; if (y1 !== y0) out.push(y1); }
+    return out;
+  }
+
+  function trend(tbl, measure, agg, period, partial, W, th) {
+    var anyVal = tbl && tbl.cols.some(function (c) { return C.seriesOf(tbl, c).length; });
+    if (!tbl || !anyVal) return message('No time-series data for this selection.', W, th);
+    var multi = tbl.cols.length > 1, all = [], H;
+    tbl.cols.forEach(function (c) { C.seriesOf(tbl, c).forEach(function (p) { all.push(p.v); }); });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.1 || 1;
+    var dl = lo - pad, dh = hi + pad, tk = ticks(dl, dh, 5);
+    var ML = labelW(tk, C.tickFmt), MR = 24, MT = 40;
+    // legend rows
+    var legend = [], lx = ML, ly = 0, rows = 1;
+    if (multi) tbl.cols.forEach(function (c) { var w = String(c).length * 6.8 + 34; if (lx + w > W - MR && lx > ML) { lx = ML; rows++; } legend.push({ c: c, x: lx, r: rows - 1 }); lx += w; });
+    var partialYrs = []; Object.keys(partial || {}).forEach(function (y) { if (tbl.years.indexOf(+y) >= 0) partialYrs.push(y + ' (' + partial[y] + ')'); });
+    var note = (partialYrs.length && agg === 'Sum') ? '* Part-year data: ' + partialYrs.join(', ') : '';
+    var MB = 36 + (multi ? rows * 20 : 0) + (note ? 20 : 0);
+    H = 400 + (multi ? (rows - 1) * 20 : 0);
+    var y0 = tbl.years[0], y1 = tbl.years[tbl.years.length - 1], span = y1 - y0 || 1, xpad = y1 === y0 ? 1 : span * 0.06;
+    var sx = function (v) { return ML + (v - (y0 - xpad)) / (span + 2 * xpad) * (W - ML - MR); };
+    var sy = function (v) { return H - MB - (v - dl) / (dh - dl) * (H - MT - MB); };
+    var s = open(W, H, th) + title(measure + ' by year (' + (agg === 'Sum' ? 'total' : 'average') + ', ' + period + ')', ML, W, th);
+    s += yAxisSvg(tk, sy, ML, W, MR, th, C.tickFmt);
+    yearTicks(y0, y1).forEach(function (y) { s += T(sx(y), H - MB + 18, String(y), { anchor: 'middle', fill: th.ink2 }); });
+    var pts = [];
+    tbl.cols.forEach(function (c, i) {
+      var col = c === 'Other' ? C.OTHER_GREY : C.SERIES[i % C.SERIES.length], sr = C.seriesOf(tbl, c);
+      if (sr.length > 1) s += '<polyline fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" points="' + sr.map(function (p) { return sx(p.y).toFixed(1) + ',' + sy(p.v).toFixed(1); }).join(' ') + '"/>';
+      sr.forEach(function (p) {
+        s += '<circle cx="' + sx(p.y).toFixed(1) + '" cy="' + sy(p.v).toFixed(1) + '" r="5" fill="' + col + '" stroke="' + th.bg.replace('transparent', '#fff') + '" stroke-width="1.5"/>';
+        pts.push({ x: sx(p.y), y: sy(p.v), t: (multi ? c : measure) + '\n' + p.y + ': ' + C.fmt(p.v) });
+      });
+    });
+    legend.forEach(function (l) {
+      var col = l.c === 'Other' ? C.OTHER_GREY : C.SERIES[tbl.cols.indexOf(l.c) % C.SERIES.length], y = H - MB + 38 + l.r * 20;
+      s += '<line x1="' + l.x + '" x2="' + (l.x + 18) + '" y1="' + y + '" y2="' + y + '" stroke="' + col + '" stroke-width="2"/><circle cx="' + (l.x + 9) + '" cy="' + y + '" r="3.5" fill="' + col + '"/>' + T(l.x + 24, y, String(l.c), { base: 'middle', fill: th.ink2, size: 12 });
+    });
+    if (note) s += T(ML, H - 8, note, { size: 12, fill: th.ink2 });
+    return { svg: s + '</svg>', pts: pts, mode: 'xy', H: H };
+  }
+
+  function yoy(tbl, measure, W, th) {
+    var sr = C.seriesOf(tbl, 'Total'), d = [];
+    for (var i = 1; i < sr.length; i++) { var r = (sr[i].v / sr[i - 1].v - 1) * 100; if (isFinite(r)) d.push({ y: sr[i].y, v: r }); }
+    if (!d.length) return message('Need at least two years to show year-on-year change.', W, th);
+    var H = 400, MT = 40, MB = 40, MR = 24, vals = d.map(function (p) { return p.v; });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals)), pad = (hi - lo) * 0.06 || 1;
+    var dl = lo < 0 ? lo - pad : 0, dh = hi > 0 ? hi + pad : 0, tk = ticks(dl, dh, 5), f = function (v) { return (v > 0 ? '+' : '') + Math.round(v * 10) / 10 + '%'; };
+    var ML = labelW(tk, f);
+    var sy = function (v) { return H - MB - (v - dl) / (dh - dl) * (H - MT - MB); };
+    var n = d.length, band = (W - ML - MR) / n, bw = Math.min(70, band * 0.7);
+    var s = open(W, H, th) + title(measure + ': change vs previous year (%)  -  blue = up, red = down', ML, W, th) + yAxisSvg(tk, sy, ML, W, MR, th, f);
+    var pts = [];
+    d.forEach(function (p, i) {
+      var cx = ML + band * (i + 0.5), y0 = sy(0), y1 = sy(p.v);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(y1 - y0)).toFixed(1) + '" fill="' + (p.v >= 0 ? C.UP : C.DOWN) + '" rx="2"/>';
+      if (n <= 14 || i % Math.ceil(n / 14) === 0) s += T(cx, H - MB + 18, String(p.y), { anchor: 'middle', fill: th.ink2 });
+      pts.push({ x: cx, y: Math.min(y0, y1), t: p.y + ': ' + C.pct(p.v) });
+    });
+    s += '<line x1="' + ML + '" x2="' + (W - MR) + '" y1="' + sy(0).toFixed(1) + '" y2="' + sy(0).toFixed(1) + '" stroke="' + th.axis + '"/>';
+    return { svg: s + '</svg>', pts: pts, mode: 'x', H: H };
+  }
+
+  function category(data, idx, cat, measure, agg, W, th) {
+    if (!cat) return message('No category column found in this sheet.', W, th);
+    var rows, label;
+    if (measure && agg === 'Average') { var g = C.groupAgg(data, idx, cat, measure, 'mean'); rows = C.sortedDesc(g, false).map(function (k) { return [k, g.vals[k]]; }); label = 'Average ' + measure + ' by ' + cat; }
+    else if (measure) { var g2 = C.groupAgg(data, idx, cat, measure, 'sum'); rows = C.sortedDesc(g2, false).map(function (k) { return [k, g2.vals[k]]; }); label = 'Total ' + measure + ' by ' + cat; }
+    else {
+      var cnt = {}, ord = []; idx.forEach(function (i) { var k = C.keyOf(data.cols[cat][i]); if (!(k in cnt)) { cnt[k] = 0; ord.push(k); } cnt[k]++; });
+      ord.sort(function (a, b) { return cnt[b] - cnt[a]; }); rows = ord.map(function (k) { return [k, cnt[k]]; }); label = 'Number of rows by ' + cat;
+    }
+    if (!rows.length) return message('No data for this selection.', W, th);
+    var top = rows.slice(0, 10);
+    if (rows.length > 10 && agg !== 'Average') top.push(['All others', C.sum(rows.slice(10).map(function (r) { return r[1]; }))]);
+    var names = top.map(function (r) { return String(r[0]).slice(0, 28); }), vals = top.map(function (r) { return r[1]; });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals)), pad = (hi - lo) * 0.14 || 1;
+    var dl = lo < 0 ? lo - pad * 0.3 : 0, dh = hi + pad, tk = ticks(dl, dh, 5);
+    var ML = Math.min(220, Math.max.apply(null, names.map(function (n) { return n.length; })) * 6.8 + 16), MR = 24, MT = 40, MB = 32, rowH = 30;
+    var H = MT + MB + top.length * rowH, sx = function (v) { return ML + (v - dl) / (dh - dl) * (W - ML - MR); };
+    var s = open(W, H, th) + title(label + (rows.length > 10 ? ' (top 10)' : ''), ML, W, th), pts = [];
+    tk.forEach(function (t) { var x = sx(t); s += '<line y1="' + MT + '" y2="' + (H - MB) + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" stroke="' + th.grid + '" stroke-width="0.8"/>' + T(x, H - MB + 18, C.tickFmt(t), { anchor: 'middle', fill: th.ink2 }); });
+    top.forEach(function (r, i) {
+      var y = MT + i * rowH + rowH / 2, x0 = sx(0), x1 = sx(r[1]), grey = r[0] === 'All others';
+      s += T(ML - 8, y, names[i], { anchor: 'end', base: 'middle', fill: th.ink2 }) +
+        '<rect x="' + Math.min(x0, x1).toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" width="' + Math.max(1, Math.abs(x1 - x0)).toFixed(1) + '" height="20" fill="' + (grey ? C.OTHER_GREY : C.SERIES[0]) + '" rx="2"/>' +
+        T(r[1] >= 0 ? x1 + 5 : x1 - 5, y, C.fmt(r[1]), { anchor: r[1] >= 0 ? 'start' : 'end', base: 'middle', fill: th.ink2, size: 12 });
+      pts.push({ x: x1, y: y, t: names[i] + ': ' + C.fmt(r[1]) });
+    });
+    return { svg: s + '</svg>', pts: pts, mode: 'y', H: H };
+  }
+
+  function distribution(data, idx, measure, W, th) {
+    if (!measure) return message('No number column to show a distribution for.', W, th);
+    var s0 = C.nonNil(idx.map(function (i) { return data.cols[measure][i]; }));
+    if (s0.length < 3) return message('Not enough values for a distribution.', W, th);
+    var mn = Math.min.apply(null, s0), mx = Math.max.apply(null, s0), nb = Math.min(30, Math.max(5, Math.floor(Math.sqrt(s0.length))));
+    var w = (mx - mn) / nb || 1, counts = new Array(nb).fill(0);
+    s0.forEach(function (v) { var b = Math.min(nb - 1, Math.floor((v - mn) / w)); counts[b]++; });
+    var cmax = Math.max.apply(null, counts), tky = ticks(0, cmax * 1.05, 5).filter(function (t) { return Number.isInteger(t); });
+    var H = 400, MT = 40, MB = 40, MR = 24, ML = labelW(tky, String) + 14, top = Math.max(cmax * 1.05, tky[tky.length - 1] || 1);
+    var x0 = mn === mx ? mn - 1 : mn, x1 = mn === mx ? mx + 1 : mx, tkx = ticks(x0, x1, 6);
+    var sx = function (v) { return ML + (v - x0) / (x1 - x0) * (W - ML - MR); }, sy = function (v) { return H - MB - v / top * (H - MT - MB); };
+    var s = open(W, H, th) + title('How ' + measure + ' values are spread (' + s0.length.toLocaleString('en-US') + ' values)', ML, W, th) + yAxisSvg(tky, sy, ML, W, MR, th, String);
+    s += T(14, (MT + H - MB) / 2, 'Number of rows', { anchor: 'middle', fill: th.ink2, rot: -90 });
+    tkx.forEach(function (t) { s += T(sx(t), H - MB + 18, C.tickFmt(t), { anchor: 'middle', fill: th.ink2 }); });
+    var pts = [];
+    counts.forEach(function (c, i) {
+      var a = sx(mn + i * w), b = sx(mn + (i + 1) * w);
+      s += '<rect x="' + (a + 1).toFixed(1) + '" y="' + sy(c).toFixed(1) + '" width="' + Math.max(1, b - a - 2).toFixed(1) + '" height="' + Math.max(0, H - MB - sy(c)).toFixed(1) + '" fill="' + C.SERIES[0] + '"/>';
+      pts.push({ x: (a + b) / 2, y: sy(c), t: C.fmt(mn + i * w) + ' to ' + C.fmt(mn + (i + 1) * w) + ': ' + c + ' rows' });
+    });
+    var md = C.median(s0), mxp = sx(md);
+    s += '<line x1="' + mxp.toFixed(1) + '" x2="' + mxp.toFixed(1) + '" y1="' + MT + '" y2="' + (H - MB) + '" stroke="' + th.ink2 + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+      T(mxp + 6, MT + 12, 'middle value ' + C.fmt(md), { size: 12, fill: th.ink2 });
+    return { svg: s + '</svg>', pts: pts, mode: 'x', H: H };
+  }
+
+  function mix(a, b, t) { return Math.round(a + (b - a) * t); }
+  function divColor(v) {                                  // red - grey - blue
+    var neg = [236, 70, 71], mid = [239, 239, 239], pos = [27, 100, 190], t = Math.abs(v), from = mid, to = v < 0 ? neg : pos;
+    return 'rgb(' + [0, 1, 2].map(function (i) { return mix(from[i], to[i], t); }).join(',') + ')';
+  }
+  function correlation(data, idx, cols, W, th) {
+    cols = cols.slice(0, 10);
+    if (cols.length < 2) return message('Need at least two number columns to compare.', W, th);
+    var H, s, pts = null;
+    if (cols.length === 2) {
+      var a = cols[0], b = cols[1], xs = [], ys = [], i;
+      idx.forEach(function (r) { var x = data.cols[a][r], y = data.cols[b][r]; if (C.isNum(x) && C.isNum(y)) { xs.push(x); ys.push(y); } });
+      if (xs.length > 3000) { var st = xs.length / 3000, xs2 = [], ys2 = []; for (i = 0; i < 3000; i++) { var k = Math.floor(i * st); xs2.push(xs[k]); ys2.push(ys[k]); } xs = xs2; ys = ys2; }
+      if (xs.length < 2) return message('Not enough values to compare.', W, th);
+      var r = C.corr(data, idx, a, b), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs), ylo = Math.min.apply(null, ys), yhi = Math.max.apply(null, ys);
+      var px = (hi - lo) * 0.05 || 1, py = (yhi - ylo) * 0.05 || 1, tkx = ticks(lo - px, hi + px, 6), tky = ticks(ylo - py, yhi + py, 5);
+      H = 440; var MT = 40, MB = 52, MR = 24, ML = labelW(tky, C.tickFmt) + 14;
+      var sx = function (v) { return ML + (v - (lo - px)) / (hi - lo + 2 * px) * (W - ML - MR); }, sy = function (v) { return H - MB - (v - (ylo - py)) / (yhi - ylo + 2 * py) * (H - MT - MB); };
+      s = open(W, H, th) + title(b + ' vs ' + a + '  (r = ' + (isFinite(r) ? r.toFixed(2) : '-') + '; 1 = rise together, -1 = opposite)', ML, W, th) + yAxisSvg(tky, sy, ML, W, MR, th, C.tickFmt);
+      tkx.forEach(function (t) { s += T(sx(t), H - MB + 18, C.tickFmt(t), { anchor: 'middle', fill: th.ink2 }); });
+      s += T((ML + W - MR) / 2, H - 8, String(a), { anchor: 'middle', fill: th.ink2 }) + T(14, (MT + H - MB) / 2, String(b), { anchor: 'middle', fill: th.ink2, rot: -90 });
+      xs.forEach(function (x, j) { s += '<circle cx="' + sx(x).toFixed(1) + '" cy="' + sy(ys[j]).toFixed(1) + '" r="3" fill="' + C.SERIES[0] + '" fill-opacity="0.5"/>'; });
+      return { svg: s + '</svg>', pts: null, mode: 'xy', H: H };
+    }
+    var n = cols.length, names = cols.map(function (c) { return String(c).slice(0, 18); });
+    var ML = Math.max.apply(null, names.map(function (x) { return x.length; })) * 6.6 + 16, MT = 40, cell = Math.max(34, Math.min(60, (W - ML - 90) / n)), MB = Math.max.apply(null, names.map(function (x) { return x.length; })) * 4.6 + 20;
+    H = MT + n * cell + MB;
+    s = open(W, H, th) + title('How columns move together (1 = together, -1 = opposite)', 14, W, th);
+    pts = [];
+    for (var i2 = 0; i2 < n; i2++) {
+      s += T(ML - 8, MT + i2 * cell + cell / 2, names[i2], { anchor: 'end', base: 'middle', fill: th.ink2 }) + T(ML + i2 * cell + cell / 2 + 4, MT + n * cell + 14, names[i2], { anchor: 'end', fill: th.ink2, rot: -35 });
+      for (var j2 = 0; j2 < n; j2++) {
+        var v = i2 === j2 ? 1 : C.corr(data, idx, cols[i2], cols[j2]), x = ML + j2 * cell, y = MT + i2 * cell;
+        s += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="' + (isFinite(v) ? divColor(v) : th.grid) + '"/>';
+        if (isFinite(v)) s += T(x + cell / 2, y + cell / 2, v.toFixed(2), { anchor: 'middle', base: 'middle', size: 12, fill: Math.abs(v) > 0.6 ? '#fff' : '#191919' });
+        pts.push({ x: x + cell / 2, y: y + cell / 2, t: cols[i2] + ' and ' + cols[j2] + ': ' + (isFinite(v) ? v.toFixed(2) : '-') });
+      }
+    }
+    var bx = ML + n * cell + 22, bh = n * cell;
+    s += '<defs><linearGradient id="eig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(27,100,190)"/><stop offset="0.5" stop-color="rgb(239,239,239)"/><stop offset="1" stop-color="rgb(236,70,71)"/></linearGradient></defs>' +
+      '<rect x="' + bx + '" y="' + MT + '" width="14" height="' + bh + '" fill="url(#eig)"/>' + T(bx + 20, MT + 6, '1', { fill: th.ink2, base: 'middle' }) + T(bx + 20, MT + bh / 2, '0', { fill: th.ink2, base: 'middle' }) + T(bx + 20, MT + bh - 6, '-1', { fill: th.ink2, base: 'middle' });
+    return { svg: s + '</svg>', pts: pts, mode: 'xy', H: H };
+  }
+
+  return { theme: theme, LIGHT: LIGHT, trend: trend, yoy: yoy, category: category, distribution: distribution, correlation: correlation, message: message };
+})();
+
+UserPage.start(function (user, root) {
+  var C = EI, NONE = C.NONE;
+  var TABS = [['insights', 'Insights'], ['trend', 'Trend'], ['yoy', 'Year-on-year'], ['cat', 'By category'], ['dist', 'Distribution'], ['corr', 'Correlation'], ['data', 'Data']];
+  var CHARTS = ['trend', 'yoy', 'cat', 'dist', 'corr'];
+  var st = { raw: null, fileName: '', sheet: '', df: null, data: null, info: null, sections: [], opts: null, tab: 'insights', hover: {}, drawn: {}, width: {} };
+
+  root.innerHTML =
+    '<div class="wrap"><div class="hero"><a class="back" href="MyTools.html">&larr; My Tools</a><div class="kicker">My Tools</div>' +
+    '<h1>Excel insights</h1>' +
+    '<p class="lede">Choose an Excel or CSV file. The tool works out what kind of data it is, writes the key findings in plain English, and draws charts you can hover over to see exact values.</p></div>' +
+    '<section class="block">' +
+    '<div class="ei-drop" id="ei-drop"><div class="ei-row"><button type="button" class="btn" id="ei-choose">Choose file&hellip;</button>' +
+    '<input type="file" id="ei-file" accept=".xlsx,.xlsm,.xls,.csv" hidden>' +
+    '<span class="ei-fname" id="ei-fname">No file chosen (or drop a file here)</span>' +
+    '<div class="ei-f" id="ei-sheetf" hidden><label for="ei-sheet">Sheet</label><select id="ei-sheet"></select></div>' +
+    '<button type="button" class="btn-small ei-save" id="ei-save" disabled>Save report&hellip;</button></div>' +
+    '<p class="ei-priv">Your file is read inside your browser. It is not uploaded anywhere and nothing is saved.</p></div>' +
+    '<div class="ei-opts" id="ei-opts" hidden>' +
+    '<div class="ei-f"><label for="ei-measure">Measure</label><select id="ei-measure"></select></div>' +
+    '<div class="ei-f"><label for="ei-group">Group by</label><select id="ei-group"></select></div>' +
+    '<div class="ei-f"><label for="ei-agg">Combine</label><select id="ei-agg"><option>Sum</option><option>Average</option></select></div>' +
+    '<div class="ei-f" id="ei-yf" hidden><label for="ei-from">From year</label><select id="ei-from"></select></div>' +
+    '<div class="ei-f" id="ei-yt" hidden><label for="ei-to">To year</label><select id="ei-to"></select></div>' +
+    '<button type="button" class="btn-small" id="ei-go">Analyze</button></div>' +
+    '<div class="ei-tabs" role="tablist" id="ei-tabs">' + TABS.map(function (t) { return '<button type="button" role="tab" id="eit-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (t[0] === 'insights') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="ei-panels">' +
+    '<div class="ei-panel" data-panel="insights" id="ei-insights"><p class="ei-empty">Choose a file to see its insights.</p></div>' +
+    CHARTS.map(function (k) { return '<div class="ei-panel" data-panel="' + k + '" hidden><div class="ei-chart" id="eic-' + k + '"></div></div>'; }).join('') +
+    '<div class="ei-panel" data-panel="data" hidden><div class="ei-tbl" id="ei-data"></div></div></div>' +
+    '<p class="ei-status" id="ei-status" role="status">Choose an Excel file to begin.</p></section></div>';
+
+  function $(id) { return document.getElementById(id); }
+  var statusEl = $('ei-status');
+  function say(m) { statusEl.textContent = m; }
+
+  /* ---------- reading the file ---------- */
+  function aoaOf(ws) { return XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: true }); }
+  function readFile(file) {
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (['xlsx', 'xlsm', 'xls', 'csv'].indexOf(ext) < 0) { say('Please choose an Excel (.xlsx, .xlsm, .xls) or CSV file.'); return; }
+    if (ext !== 'csv' && typeof XLSX === 'undefined') { say('The Excel reader could not be loaded. Please refresh the page and try again.'); return; }
+    say('Reading ' + file.name + '…');
+    var fr = new FileReader();
+    fr.onerror = function () { say('Could not read that file.'); };
+    fr.onload = function () {
+      try {
+        var sheets = {};
+        if (ext === 'csv') sheets.CSV = C.parseCSV(String(fr.result));
+        else {
+          var wb = XLSX.read(fr.result, { type: 'array', cellDates: true });
+          wb.SheetNames.forEach(function (n) { sheets[n] = aoaOf(wb.Sheets[n]); });
+        }
+        st.raw = sheets; st.fileName = file.name;
+        $('ei-fname').textContent = file.name;
+        var names = Object.keys(sheets), best = names[0], bs = -1;
+        names.forEach(function (n) { var f = C.frameFromRows(sheets[n]), z = f.n * f.names.length; if (z > bs) { bs = z; best = n; } });
+        $('ei-sheet').innerHTML = names.map(function (n) { return '<option>' + C.esc(n) + '</option>'; }).join('');
+        $('ei-sheet').value = best; $('ei-sheetf').hidden = names.length < 2;
+        loadSheet();
+      } catch (e) { say("Couldn't open this file: " + (e && e.message ? e.message : e)); }
+    };
+    if (ext === 'csv') fr.readAsText(file); else fr.readAsArrayBuffer(file);
+  }
+  function fillSelect(sel, vals) { sel.innerHTML = vals.map(function (v) { return '<option>' + C.esc(v) + '</option>'; }).join(''); }
+  function loadSheet() {
+    st.sheet = $('ei-sheet').value;
+    var df = C.clean(C.frameFromRows(st.raw[st.sheet] || []));
+    if (!df.n || !df.names.length) { say('This sheet has no data.'); $('ei-save').disabled = true; return; }
+    var p = C.profile(df); st.df = df; st.info = p.info; st.data = p.data;
+    var info = st.info, m = info.numeric;
+    fillSelect($('ei-measure'), m.length ? m : [NONE]); $('ei-measure').value = m.length ? m[0] : NONE;
+    $('ei-agg').value = C.defaultAgg(m[0]);
+    fillSelect($('ei-group'), [NONE].concat(info.categorical)); $('ei-group').value = NONE;
+    var has = !!(info.years && info.years.length);
+    $('ei-yf').hidden = !has; $('ei-yt').hidden = !has;
+    if (has) { var ys = info.years.map(String); fillSelect($('ei-from'), ys); fillSelect($('ei-to'), ys); $('ei-from').value = ys[0]; $('ei-to').value = ys[ys.length - 1]; }
+    $('ei-opts').hidden = false; $('ei-save').disabled = false;
+    fillTable();
+    analyze();
+  }
+  function cellText(v) {
+    if (v === null || v === undefined) return '';
+    if (v instanceof Date) return v.getFullYear() + '-' + String(v.getMonth() + 1).padStart(2, '0') + '-' + String(v.getDate()).padStart(2, '0');
+    return String(v);
+  }
+  function fillTable() {
+    var df = st.df, h = '<table><thead><tr>' + df.names.map(function (c) { return '<th>' + C.esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var i = 0; i < Math.min(500, df.n); i++) h += '<tr>' + df.names.map(function (c) { return '<td>' + C.esc(cellText(df.cols[c][i])) + '</td>'; }).join('') + '</tr>';
+    $('ei-data').innerHTML = h + '</tbody></table>' + (df.n > 500 ? '<p class="ei-note">Showing the first 500 of ' + df.n.toLocaleString('en-US') + ' rows.</p>' : '');
+  }
+
+  /* ---------- analysis ---------- */
+  function options() {
+    var m = $('ei-measure').value, g = $('ei-group').value, o = { measure: m === NONE || !m ? null : m, group: g === NONE || !g ? null : g, agg: $('ei-agg').value || 'Sum' };
+    if (st.info.years && st.info.years.length) {
+      var a = parseInt($('ei-from').value, 10), b = parseInt($('ei-to').value, 10);
+      if (a > b) { var t = a; a = b; b = t; $('ei-from').value = String(a); $('ei-to').value = String(b); }
+      o.year_from = a; o.year_to = b;
+    }
+    return o;
+  }
+  function analyze() {
+    if (!st.df) return;
+    var o = options(); st.opts = o;
+    try { st.sections = C.buildInsights(st.df, st.info, st.data, o); }
+    catch (e) { st.sections = [['Problem', ["Couldn't analyse this selection: " + e.message]]]; }
+    $('ei-insights').innerHTML = st.sections.map(function (s) { return '<h3>' + C.esc(s[0]) + '</h3><ul>' + s[1].map(function (l) { return '<li>' + C.esc(l) + '</li>'; }).join('') + '</ul>'; }).join('');
+    st.drawn = {};
+    var yrs = o.year_from != null ? ', ' + o.year_from + '-' + o.year_to : '';
+    say(st.fileName + ' · ' + st.sheet + ' · ' + st.df.n.toLocaleString('en-US') + ' rows' + yrs + '. Hover over the charts to see values.');
+    if (CHARTS.indexOf(st.tab) >= 0) drawChart(st.tab);
+  }
+
+  /* ---------- charts ---------- */
+  function chartSpec(key, W, th) {
+    var info = st.info, o = st.opts, m = o.measure, g = o.group, agg = o.agg, data = st.data, E = EIC;
+    var has = !!(info.years && info.years.length && m);
+    var idx = has ? C.rowsInRange(data, o.year_from, o.year_to) : C.allRows(data);
+    if (key === 'trend') return has ? E.trend(C.yearlySeries(data, m, agg, o.year_from, o.year_to, g), m, agg, o.year_from + '-' + o.year_to, info.partial_years, W, th) : E.message('This sheet has no year or date column, so there is no trend over time.', W, th);
+    if (key === 'yoy') return has ? E.yoy(C.yearlySeries(data, m, agg, o.year_from, o.year_to), m, W, th) : E.message('No year or date column in this sheet.', W, th);
+    if (key === 'cat') return E.category(data, idx, g || (info.categorical.length ? info.categorical[0] : null), m, agg, W, th);
+    if (key === 'dist') return E.distribution(data, idx, m, W, th);
+    return E.correlation(data, idx, info.wide ? [] : info.numeric, W, th);
+  }
+  function drawChart(key) {
+    if (!st.df) return;
+    var box = $('eic-' + key), W = Math.max(320, Math.floor(box.parentNode.clientWidth));
+    if (st.drawn[key] === W) return;
+    var res = chartSpec(key, W, EIC.theme());
+    box.style.width = W + 'px';
+    box.innerHTML = res.svg + '<div class="ei-tip" hidden></div><span class="ei-ring" hidden></span>';
+    st.hover[key] = res; st.drawn[key] = W;
+  }
+  function bindHover(key) {
+    var box = $('eic-' + key);
+    box.addEventListener('mousemove', function (e) {
+      var res = st.hover[key]; if (!res || !res.pts) return;
+      var tip = box.querySelector('.ei-tip'), ring = box.querySelector('.ei-ring'), r = box.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, best = null, bd = 1e9;
+      res.pts.forEach(function (p) {
+        var d, lim;
+        if (res.mode === 'x') { d = Math.abs(p.x - mx); lim = 40; }
+        else if (res.mode === 'y') { d = mx <= p.x + 60 ? Math.abs(p.y - my) : 1e9; lim = 16; }
+        else { d = Math.hypot(p.x - mx, p.y - my); lim = 24; }
+        if (d < lim && d < bd) { bd = d; best = p; }
+      });
+      if (!best) { tip.hidden = true; ring.hidden = true; return; }
+      tip.textContent = best.t; tip.hidden = false;
+      var tw = tip.offsetWidth, left = best.x + 14; if (left + tw > r.width - 4) left = best.x - tw - 14;
+      tip.style.left = Math.max(4, left) + 'px'; tip.style.top = Math.max(4, best.y - 44) + 'px';
+      ring.style.left = (best.x - 7) + 'px'; ring.style.top = (best.y - 7) + 'px'; ring.hidden = res.mode !== 'xy';
+    });
+    box.addEventListener('mouseleave', function () { box.querySelectorAll('.ei-tip,.ei-ring').forEach(function (n) { n.hidden = true; }); });
+  }
+  CHARTS.forEach(bindHover);
+
+  /* ---------- tabs ---------- */
+  function showTab(k) {
+    st.tab = k;
+    TABS.forEach(function (t) { $('eit-' + t[0]).setAttribute('aria-selected', t[0] === k ? 'true' : 'false'); });
+    [].forEach.call(root.querySelectorAll('.ei-panel'), function (p) { p.hidden = p.getAttribute('data-panel') !== k; });
+    if (CHARTS.indexOf(k) >= 0) drawChart(k);
+  }
+  $('ei-tabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-tab]'); if (b) showTab(b.getAttribute('data-tab')); });
+  $('ei-tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = TABS.map(function (t) { return t[0]; }).indexOf(st.tab), n = (i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length;
+    showTab(TABS[n][0]); $('eit-' + TABS[n][0]).focus();
+  });
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (CHARTS.indexOf(st.tab) >= 0) drawChart(st.tab); }, 150); });
+
+  /* ---------- controls ---------- */
+  $('ei-choose').addEventListener('click', function () { $('ei-file').click(); });
+  $('ei-file').addEventListener('change', function () { if (this.files[0]) readFile(this.files[0]); this.value = ''; });
+  $('ei-sheet').addEventListener('change', loadSheet);
+  $('ei-measure').addEventListener('change', function () { $('ei-agg').value = C.defaultAgg($('ei-measure').value); analyze(); });
+  ['ei-group', 'ei-agg', 'ei-from', 'ei-to'].forEach(function (id) { $(id).addEventListener('change', analyze); });
+  $('ei-go').addEventListener('click', analyze);
+  var drop = $('ei-drop');
+  ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) readFile(f); });
+
+  /* ---------- save report (a .zip with the insights text and every chart as PNG) ---------- */
+  var CRC = (function () { var t = [], n, k, c; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function makeZip(files) {                                  // files: [{name, data:Uint8Array}] stored without compression
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0, now = new Date();
+    var dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)), dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate());
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+      h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, nm, f.data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true);
+      c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, offset, true);
+      central.push(c.buffer, nm);
+      offset += 30 + nm.length + f.data.length;
+    });
+    var csize = 0; central.forEach(function (b) { csize += b.byteLength || b.length; });
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end.buffer]), { type: 'application/zip' });
+  }
+  function svgToPng(svg, W, H) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      img.onload = function () {
+        var cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2;
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function (b) { b ? b.arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }) : reject(new Error('png')); }, 'image/png');
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('png')); };
+      img.src = url;
+    });
+  }
+  function safe(s) { return String(s).replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'file'; }
+  function reportText() {
+    var lines = ['Insights for ' + st.fileName + " - sheet '" + st.sheet + "'", ''];
+    st.sections.forEach(function (s) { lines.push(s[0].toUpperCase()); s[1].forEach(function (x) { lines.push('  - ' + x); }); lines.push(''); });
+    return lines.join('\n');
+  }
+  $('ei-save').addEventListener('click', async function () {
+    if (!st.df) return;
+    var btn = this; btn.disabled = true; say('Preparing the report…');
+    try {
+      var base = safe(st.fileName.replace(/\.[^.]+$/, '')) + '_' + safe(st.sheet) + '_insights', files = [{ name: base + '.txt', data: new TextEncoder().encode(reportText()) }], names = { trend: 'trend', yoy: 'yoy', cat: 'cat', dist: 'dist', corr: 'corr' };
+      for (var i = 0; i < CHARTS.length; i++) {
+        var res = chartSpec(CHARTS[i], 1000, EIC.LIGHT);
+        files.push({ name: base + '_' + names[CHARTS[i]] + '.png', data: await svgToPng(res.svg, 1000, res.H) });
+      }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(makeZip(files)); a.download = base + '.zip'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      say('Saved ' + base + '.zip (the insights and ' + CHARTS.length + ' charts).');
+    } catch (e) { say('Could not save the report: ' + (e && e.message ? e.message : e)); }
+    btn.disabled = false;
+  });
+  window.__ei = { st: st, showTab: showTab, readFile: readFile };      // used for testing
+});
+</script>
+</body>
+</html>

@@ -233,7 +233,8 @@ UserPage.start(function (user, root) {
   var CODE = {
     daily_phrases: { name: 'Daily phrase translator', file: 'daily_phrases.py' },
     safe_ai_checker: { name: 'Safe AI checker', file: 'safe_ai_checker.py' },
-    password_safety: { name: 'Safe passwords', file: 'password_safety.py' }
+    password_safety: { name: 'Safe passwords', file: 'password_safety.py' },
+    excel_insights: { name: 'Excel insights', file: 'excel_insights.py' }
   };
   var cw = document.createElement('dialog');
   cw.className = 'cw'; cw.setAttribute('aria-labelledby', 'cw-name');
@@ -303,7 +304,10 @@ UserPage.start(function (user, root) {
       icon: '<path d="M28 6l16 6v12c0 12-7 20-16 24C19 44 12 36 12 24V12z"/><path d="M20 27l6 6 11-13"/>' },
     { key: 'password_safety', href: 'SafePasswords.html', tag: 'Safety', tone: 'data', title: 'Safe passwords', cta: 'Open safe passwords',
       desc: 'Build a strong password from random pieces and learn the do’s and don’ts.',
-      icon: '<rect x="12" y="24" width="32" height="22" rx="4"/><path d="M18 24v-6a10 10 0 0 1 20 0v6"/><circle cx="28" cy="35" r="3"/>' }
+      icon: '<rect x="12" y="24" width="32" height="22" rx="4"/><path d="M18 24v-6a10 10 0 0 1 20 0v6"/><circle cx="28" cy="35" r="3"/>' },
+    { key: 'excel_insights', href: 'ExcelInsights.html', tag: 'Data', tone: 'python', title: 'Excel insights', cta: 'Open Excel insights',
+      desc: 'Choose an Excel or CSV file and get key findings in plain English, plus charts you can hover over.',
+      icon: '<path d="M10 46V10M10 46h38"/><path d="M16 36l10-10 8 6 12-16"/><circle cx="26" cy="26" r="2"/><circle cx="34" cy="32" r="2"/><circle cx="46" cy="16" r="2"/>' }
   ];
   function builtinRow(b) {
     return '<li><article class="lcard"><div class="lc-thumb t-' + b.tone + '" aria-hidden="true"><svg viewBox="0 0 56 56">' + b.icon + '</svg></div>' +
