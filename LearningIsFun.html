@@ -144,6 +144,19 @@ table.fz td.mono { font-family:ui-monospace,Menlo,Consolas,monospace; letter-spa
 .tbtn.on { background:var(--navy); color:var(--bg); border-color:var(--navy); }
 .sent { font:700 clamp(18px,3vw,24px)/1.4 'Source Serif 4',Georgia,serif; color:var(--navy); margin:12px 0; }
 .sent .l { color:var(--amber); }
+.z-eco { background:linear-gradient(135deg,rgba(47,150,140,.32),rgba(47,150,140,.06)); }
+.dripbox { display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin:8px 0 4px; }
+.dripsvg { width:110px; height:150px; flex:none; }
+.dripsvg .dp { fill:#4A90B8; animation:dropfall 1s linear infinite; transform-origin:center; }
+@keyframes dropfall { 0% { transform:translateY(0); opacity:1; } 85% { opacity:1; } 100% { transform:translateY(74px); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .dripsvg .dp { animation:none; } }
+.bignum { font:700 clamp(26px,5vw,38px)/1.1 'Source Serif 4',Georgia,serif; color:var(--navy); }
+.bignum small { font:600 14px 'Source Sans 3',Arial,sans-serif; color:var(--sub); }
+.ecochk { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); margin:8px 0; cursor:pointer; }
+.ecochk input { width:20px; height:20px; margin-top:2px; accent-color:var(--moss); flex:none; }
+.ecochk b { color:var(--navy); } .ecochk span { color:var(--sub); font-size:14.5px; display:block; }
+.pledge { border:2px dashed var(--amber); border-radius:14px; padding:18px 20px; background:var(--bg); margin-top:16px; }
+.pledge h3 { margin-bottom:8px; } .pledge ul { margin:8px 0; padding-left:20px; }
 @media (max-width:560px){ .acard { grid-template-columns:minmax(0,1fr); } .stage { padding:16px; } }
 </style>
 </head>
@@ -385,6 +398,31 @@ var TIPS = [
  {t:'Draw it and link it', b:'Turn notes into a quick sketch, a mind map or a story. Connect a new idea to something you already know, such as a place at home or a song.'},
  {t:'Sleep, water and movement', b:'Sleep is when your brain stores what you learned. A short walk and a glass of water also help you think more clearly.'},
  {t:'Don\'t just highlight', b:'Highlighting makes you feel busy, but it does not help much by itself. Turn the highlighted parts into questions and test yourself instead.'}
+];
+
+var ECOQ = [
+ {q:'Closing the tap while you brush your teeth.', a:0, why:'A running tap uses roughly 6 litres a minute, so brushing for 2 minutes with it open can waste about 10 litres.'},
+ {q:'Leaving the fan running in an empty room.', a:1, why:'A fan only cools you, not the room. Switch it off when you leave.'},
+ {q:'Setting the air conditioner to 24°C instead of 18°C.', a:0, why:'The Bureau of Energy Efficiency says each 1°C higher can save up to about 6% of the electricity.'},
+ {q:'Watering the garden at noon in strong sunshine.', a:1, why:'Much of the water evaporates before the plants can use it. Early morning or evening is better.'},
+ {q:'Replacing an old bulb with an LED bulb.', a:0, why:'An LED uses roughly 75 to 85% less electricity for the same light, and lasts much longer.'},
+ {q:'Cleaning a car or the floor with a hose pipe left running.', a:1, why:'A bucket and a cloth use far less water than a running hose.'},
+ {q:'Watering plants with the water you used to rinse vegetables.', a:0, why:'Reusing clean rinse water gives it a second job. (Use it only for plants, never for drinking.)'},
+ {q:'Running the washing machine for just one T-shirt.', a:1, why:'A machine uses nearly the same water and power for a small load. Wait for a full load.'},
+ {q:'Studying near a window in daylight, with the lights off.', a:0, why:'Daylight is free. No electricity is used.'},
+ {q:'Ignoring a tap that drips once every second.', a:1, why:'That drip wastes about 4.3 litres a day, which is more than 1,500 litres a year, from one tap.'},
+ {q:'Unplugging chargers when you are not using them.', a:0, why:'Chargers and many devices keep drawing a little standby power. Switching them off at the socket stops it.'},
+ {q:'Opening the fridge door and standing there deciding what to eat.', a:1, why:'Warm air rushes in, and the fridge has to work harder to cool down again.'}
+];
+var PLEDGE = [
+ {k:'w', t:'Close the tap while brushing my teeth', y:'This can save around 10 litres each time.'},
+ {k:'w', t:'Keep my showers short, or use a bucket and mug', y:'Less running water means less wasted.'},
+ {k:'w', t:'Tell an adult about any leaking tap', y:'One drip a second wastes about 4.3 litres a day.'},
+ {k:'w', t:'Reuse rinse water for plants (never for drinking)', y:'Clean rinse water can have a second job.'},
+ {k:'e', t:'Switch off lights and fans when I leave a room', y:'The cheapest unit of electricity is the one you never use.'},
+ {k:'e', t:'Use daylight for studying when I can', y:'Free light, no electricity.'},
+ {k:'e', t:'Unplug chargers I am not using', y:'This stops standby power.'},
+ {k:'e', t:'Ask my family to set the AC to 24°C or higher', y:'Each degree can save up to about 6%.'}
 ];
 
 /* ---------- activities: each mount(box) may return a cleanup function ---------- */
@@ -633,11 +671,83 @@ function mountTips(box) {
   box.innerHTML = '<p class="note" style="margin-top:0">Eight simple ideas that work. Open one, then try it today.</p>' + TIPS.map(function (t) { return '<details class="det"><summary>' + esc(t.t) + '</summary><div class="inner"><p style="margin:6px 0">' + esc(t.b) + '</p></div></details>'; }).join('');
 }
 
+function mountEcoQuiz(box) { runQuiz(box, { make: function () { return shuffle(ECOQ.slice()).slice(0, 10).map(function (x) { return { q: x.q, o: ['Saves', 'Wastes'], a: x.a, why: x.why }; }); }, keepOrder: true }); }
+
+function mountDrip(box) {
+  var fixed = false, moved = false;
+  box.innerHTML = '<div class="dripbox"><svg class="dripsvg" viewBox="0 0 110 150" aria-hidden="true"><path d="M20 14h54a14 14 0 0 1 14 14v8" fill="none" stroke="#8793A3" stroke-width="7" stroke-linecap="round"/><path d="M82 36h12v10H82z" fill="#8793A3"/><path class="dp" id="dpd" d="M88 54c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z"/><path d="M30 142h60" stroke="#8793A3" stroke-width="5" stroke-linecap="round"/></svg>' +
+    '<div style="flex:1 1 240px"><div class="row" style="margin-top:0"><label class="lb" for="dr">Drips per second</label><input type="range" id="dr" min="1" max="10" value="1"><b id="drv">1</b></div>' +
+    '<div class="row"><label class="lb" for="dn">Leaking taps</label><input type="range" id="dn" min="1" max="30" value="1"><b id="dnv">1</b></div>' +
+    '<div class="row"><button type="button" class="btn small" id="dfix">Fix the leak</button></div></div></div><div id="dro" aria-live="polite"></div>' +
+    '<p class="note">A drop of water is about 0.05 mL, so 20 drops make 1 mL. Real drops vary, so treat these as good estimates. A bucket here holds 20 litres.</p>';
+  function f(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function calc() {
+    var d = +box.querySelector('#dr').value, n = +box.querySelector('#dn').value;
+    box.querySelector('#drv').textContent = d; box.querySelector('#dnv').textContent = n;
+    box.querySelector('#dpd').style.animationDuration = (1 / d) + 's'; box.querySelector('#dpd').style.display = fixed ? 'none' : '';
+    var day = d * n * 4.32, month = day * 30, year = day * 365;
+    box.querySelector('#dro').innerHTML = fixed
+      ? '<div class="fb ok"><b class="ok">Leak fixed!</b> You just saved about <b>' + f(year) + ' litres</b> a year, which is about ' + f(year / 20) + ' buckets. Always tell an adult when you spot a leak.</div>'
+      : '<table class="fz"><tr><th>Time</th><th>Water wasted</th></tr><tr><td>One day</td><td><span class="bignum">' + (day < 100 ? day.toFixed(1) : f(day)) + '</span> <small>litres</small></td></tr><tr><td>One month (30 days)</td><td><b>' + f(month) + '</b> litres</td></tr><tr><td>One year</td><td><b>' + f(year) + '</b> litres = <b>' + f(year / 20) + '</b> buckets</td></tr></table>';
+    box.querySelector('#dfix').textContent = fixed ? 'Leak it again' : 'Fix the leak';
+  }
+  ['#dr', '#dn'].forEach(function (s) { box.querySelector(s).addEventListener('input', function () { fixed = false; if (!moved) { moved = true; addStars(1); } calc(); }); });
+  box.querySelector('#dfix').addEventListener('click', function () { fixed = !fixed; if (fixed) addStars(1); calc(); });
+  calc();
+}
+
+var APPL = [
+  { n: 'LED bulb (9 W)', w: 9, h: 5 }, { n: 'Old bulb (60 W)', w: 60, h: 5, alt: { n: 'a 9 W LED bulb', w: 9 } },
+  { n: 'Ceiling fan (75 W)', w: 75, h: 8, alt: { n: 'a 30 W BLDC fan', w: 30 } }, { n: 'BLDC fan (30 W)', w: 30, h: 8 },
+  { n: 'LED television (80 W)', w: 80, h: 3 }, { n: 'Laptop and charger (50 W)', w: 50, h: 4 },
+  { n: 'Iron (1000 W)', w: 1000, h: 0.5 }, { n: 'Geyser (2000 W)', w: 2000, h: 0.5 }, { n: '1.5 ton AC, cooling (1500 W)', w: 1500, h: 6 }, { n: 'My own appliance', w: 100, h: 1 }
+];
+function mountUnits(box) {
+  var done = false;
+  box.innerHTML = '<div class="row"><label class="lb" for="ua">Appliance</label><select class="inp" id="ua">' + APPL.map(function (a, i) { return '<option value="' + i + '">' + esc(a.n) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="row"><label class="lb" for="uw">Watts</label><input class="inp" id="uw" type="number" min="1" max="5000" step="1" style="width:100px"><label class="lb" for="uh">Hours a day</label><input class="inp" id="uh" type="number" min="0.25" max="24" step="0.25" style="width:90px"><label class="lb" for="ut">₹ per unit</label><input class="inp" id="ut" type="number" min="1" max="30" step="0.5" value="7" style="width:80px"></div>' +
+    '<div id="uo" aria-live="polite"></div><p class="note">Units used = watts × hours ÷ 1,000. The ₹7 a unit rate is only an example: electricity rates differ by state and by how much you use, so type the rate from your own bill. Watts are typical values. Check the label on your own appliance.</p>';
+  function setPreset() { var a = APPL[+box.querySelector('#ua').value]; box.querySelector('#uw').value = a.w; box.querySelector('#uh').value = a.h; calc(); }
+  function money(x) { return '₹' + Math.round(x).toLocaleString('en-IN'); }
+  function calc() {
+    var a = APPL[+box.querySelector('#ua').value], w = +box.querySelector('#uw').value, h = +box.querySelector('#uh').value, t = +box.querySelector('#ut').value, out = box.querySelector('#uo');
+    if (!(w >= 1 && w <= 5000) || !(h > 0 && h <= 24) || !(t > 0 && t <= 30)) { out.innerHTML = '<p class="fb no">Check your numbers: watts 1 to 5000, hours 0.25 to 24, and a rate above 0.</p>'; return; }
+    var u = w * h / 1000, m = u * 30, y = u * 365;
+    var html = '<table class="fz"><tr><th></th><th>Units</th><th>Cost</th></tr><tr><td>Per day</td><td>' + u.toFixed(u < 0.1 ? 3 : 2) + '</td><td>' + (u * t).toFixed(2).replace(/^/, '₹') + '</td></tr><tr><td>Per month (30 days)</td><td>' + m.toFixed(1) + '</td><td>' + money(m * t) + '</td></tr><tr><td>Per year</td><td>' + Math.round(y).toLocaleString('en-IN') + '</td><td>' + money(y * t) + '</td></tr></table>';
+    if (a.alt && w === a.w) {
+      var ay = a.alt.w * h / 1000 * 365, sv = y - ay;
+      html += '<div class="callbox"><b>Swap and save.</b> Switching to ' + esc(a.alt.n) + ' for the same hours would save about <b>' + Math.round(sv).toLocaleString('en-IN') + ' units</b> a year, which is about <b>' + money(sv * t) + '</b>.</div>';
+    } else if (/AC/.test(a.n)) {
+      html += '<div class="callbox"><b>Tip.</b> Each 1°C higher on the AC setting can save up to about 6% of its electricity. 24°C is a comfortable setting for most people.</div>';
+    }
+    out.innerHTML = html;
+    if (!done) { done = true; addStars(1); }
+  }
+  box.querySelector('#ua').addEventListener('change', setPreset);
+  ['#uw', '#uh', '#ut'].forEach(function (s) { box.querySelector(s).addEventListener('input', calc); });
+  setPreset();
+}
+
+function mountPledge(box) {
+  var made = false;
+  box.innerHTML = '<p>Pick the habits you promise to try for the next 7 days. Choose at least one.</p>' +
+    PLEDGE.map(function (p, i) { return '<label class="ecochk"><input type="checkbox" data-i="' + i + '"><div><b>' + esc(p.t) + '</b><span>' + esc(p.y) + '</span></div></label>'; }).join('') +
+    '<div class="row"><button type="button" class="btn small" id="pmk">Make my pledge</button></div><div id="pout" aria-live="polite"></div>';
+  box.querySelector('#pmk').addEventListener('click', function () {
+    var picked = [].slice.call(box.querySelectorAll('input:checked')).map(function (c) { return PLEDGE[+c.getAttribute('data-i')]; }), out = box.querySelector('#pout');
+    if (!picked.length) { out.innerHTML = '<p class="fb no">Tick at least one habit first.</p>'; return; }
+    var d = new Date(), e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6), fm = function (x) { return x.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    out.innerHTML = '<div class="pledge"><h3>My Eco Pledge</h3><p style="margin:0">From ' + esc(fm(d)) + ' to ' + esc(fm(e)) + ', I will:</p><ul>' + picked.map(function (p) { return '<li>' + esc(p.t) + '</li>'; }).join('') + '</ul><p class="note" style="margin-top:6px">Tell your family, write it on paper and tick a habit each day. This pledge is not saved here.</p></div>';
+    if (!made) { made = true; addStars(Math.min(3, picked.length)); }
+  });
+}
+
 var ICON = {
   math: '<path d="M12 28h32M28 12v32"/><path d="M10 50h8M38 50h8"/>',
   sci: '<path d="M22 8h12M25 8v14L12 46a4 4 0 0 0 3.6 6h24.8A4 4 0 0 0 44 46L31 22V8"/><path d="M18 38h20"/>',
   tech: '<rect x="14" y="14" width="28" height="28" rx="4"/><path d="M22 14V8M34 14V8M22 48v-6M34 48v-6M14 22H8M14 34H8M48 22h-6M48 34h-6"/><path d="M22 30l4 4 8-8"/>',
-  study: '<circle cx="28" cy="30" r="17"/><path d="M28 20v10l7 5"/><path d="M20 8h16"/>'
+  study: '<circle cx="28" cy="30" r="17"/><path d="M28 20v10l7 5"/><path d="M20 8h16"/>',
+  eco: '<path d="M20 8C20 8 9 21 9 31a11 11 0 0 0 22 0C31 21 20 8 20 8z"/><path d="M42 16l-9 15h10l-7 15"/>'
 };
 var ACTS = {
   quick:    { title: 'Quick Fire Maths', desc: '10 fast mental-maths questions: tables, percentages, squares, negatives and equations.', chips: ['Maths', '10 questions'], how: ['Pick the right answer for each question.', 'Try it in your head first, then use paper if you need it.'], mount: mountQuick },
@@ -656,13 +766,18 @@ var ACTS = {
   memory:   { title: 'Memory Flash', desc: 'Memorise a string of digits before it vanishes. How high can you go?', chips: ['Study skills', 'Memory'], how: ['Watch the digits.', 'Type them from memory. Each level adds one more digit.'], mount: mountMemory },
   planner:  { title: 'Revision Planner', desc: 'Pick your exam date and get a spaced-out review schedule.', chips: ['Study skills', 'Planning'], how: ['Choose your exam date.', 'Follow the plan and tick the days off in your notebook.'], mount: mountPlanner },
   mnemonic: { title: 'Mnemonic Maker', desc: 'Turn a list of words into a code word and a funny sentence you will never forget.', chips: ['Study skills', 'Memory'], how: ['Type your list, separated by commas.', 'Press Shuffle until the sentence makes you laugh.'], mount: mountMnemonic },
-  tips:     { title: 'Study Hacks', desc: 'Eight proven tricks to learn faster and remember longer.', chips: ['Study skills', 'Read'], how: ['Open each hack.', 'Pick one to try today.'], mount: mountTips }
+  tips:     { title: 'Study Hacks', desc: 'Eight proven tricks to learn faster and remember longer.', chips: ['Study skills', 'Read'], how: ['Open each hack.', 'Pick one to try today.'], mount: mountTips },
+  drip:     { title: 'Drip Lab', desc: 'See how much water one leaking tap wastes in a day, a month and a year. Then fix it!', chips: ['Water', 'Maths'], how: ['Move the sliders to change how fast the tap drips and how many taps leak.', 'Press Fix the leak to see the water you save.'], mount: mountDrip },
+  units:    { title: 'Unit Hunter', desc: 'Work out how many electricity units and how much money an appliance uses. Try a smart swap.', chips: ['Electricity', 'Maths'], how: ['Choose an appliance, or type your own watts.', 'Set the hours and the rate from your electricity bill.'], mount: mountUnits },
+  ecoq:     { title: 'Saves or Wastes?', desc: 'Ten everyday habits. Does each one save water and electricity, or waste it?', chips: ['Quiz', 'Habits'], how: ['Read the habit.', 'Choose Saves or Wastes, then read why.'], mount: mountEcoQuiz },
+  pledge:   { title: 'My Eco Pledge', desc: 'Pick your habits for the week and make a pledge card to share with your family.', chips: ['Challenge', 'Habits'], how: ['Tick the habits you will try for 7 days.', 'Make your pledge and tell your family.'], mount: mountPledge }
 };
 var ZONES = [
   { key: 'math', title: 'Maths & logic', cls: 'z-math', blurb: 'Number tricks, patterns, riddles and speed rounds.', acts: ['quick', 'pattern', 'magic', 'riddles'] },
   { key: 'science', title: 'Science: why and how', cls: 'z-sci', blurb: 'Curious "why?" questions, safe kitchen experiments and myth-busting.', acts: ['why', 'exp', 'myth'] },
   { key: 'tech', title: 'AI & tech', cls: 'z-tech', blurb: 'Binary, secret codes, and how to use AI safely and smartly.', acts: ['binary', 'cipher', 'safe', 'prompt', 'tech'] },
-  { key: 'study', title: 'Study skills', cls: 'z-study', blurb: 'Focus, memory tricks and a revision plan that really works.', acts: ['focus', 'memory', 'planner', 'mnemonic', 'tips'] }
+  { key: 'study', title: 'Study skills', cls: 'z-study', blurb: 'Focus, memory tricks and a revision plan that really works.', acts: ['focus', 'memory', 'planner', 'mnemonic', 'tips'] },
+  { key: 'eco', title: 'Save water & electricity', cls: 'z-eco', blurb: 'Drip maths, bill calculators and eco challenges that show how small habits add up.', acts: ['drip', 'units', 'ecoq', 'pledge'] }
 ];
 ZONES.forEach(function (z) { z.icon = ICON[z.key === 'science' ? 'sci' : z.key]; });
 

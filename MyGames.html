@@ -143,6 +143,20 @@ footer b { color:var(--navy); }
 .wcur { min-height:2.2em; margin:0 0 8px; font:700 22px 'Source Serif 4',Georgia,serif; color:var(--navy); letter-spacing:.08em; text-transform:uppercase; }
 .wfound { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; padding:0; list-style:none; }
 .wfound li { background:var(--rc); color:var(--navy); border-radius:999px; padding:3px 14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+
+/* Flash Cards */
+.fcb { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; width:100%; }
+.fcb .fc { position:relative; min-height:96px; padding:6px; border-radius:12px; border:2px solid var(--border); background:var(--panel); color:var(--navy); font:600 clamp(11.5px,3vw,14px)/1.25 'Source Sans 3',Arial,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; text-align:center; overflow-wrap:anywhere; hyphens:auto; transition:background .15s, border-color .15s; }
+.fcb .fc.down { font-size:26px; color:var(--icon); background:linear-gradient(135deg,rgba(43,74,107,.16),rgba(43,74,107,.04)); }
+.fcb .fc.up.t { background:rgba(122,148,113,.30); border-color:var(--moss); font:700 clamp(12px,3.2vw,15px)/1.2 'Source Serif 4',Georgia,serif; }
+.fcb .fc.up.d { background:rgba(200,155,92,.34); border-color:var(--amber); }
+.fcb .fc.hit { background:rgba(47,107,52,.18); border-color:var(--ok); cursor:default; }
+.fcb .fc.peek { outline:3px dashed var(--navy); outline-offset:2px; }
+.fcb .fc:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+.fckey { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0 0; font-size:13px; color:var(--sub); }
+.fckey i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+@media (max-width:480px) { .fcb.m3 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .fcb .fc { transition:none; } }
 </style>
 </head>
 <body>
@@ -386,6 +400,15 @@ UserPage.start(function (user, root) {
 
   /* ---------- the list of games ---------- */
   var GAMES = {
+    flash: {
+      title: 'Flash Cards', chips: ['Memory', 'Words'], tone: 'genai', kind: 'Card game', meta: 'A new deal every time',
+      desc: 'Flip two cards at a time and match each word with its meaning. Pick a deck: AI, science, maths or saving water and electricity.',
+      icon: '<rect x="6" y="12" width="26" height="34" rx="4"/><rect x="24" y="10" width="26" height="34" rx="4"/><path d="M33 22h8M33 28h8M33 34h5"/>',
+      how: ['Tap a card to flip it, then tap a second card.',
+            'A green word card and an orange meaning card that go together are a match, and they stay face up.',
+            'If they do not match, remember where they are! Stuck? Use Hint to peek at one pair.'],
+      mount: mountFlash
+    },
     sudoku: {
       title: 'Mini Sudoku', chips: ['Numbers', 'Logic'], tone: 'python',
       desc: 'Fill the 6 × 6 grid so every row, column and box has the numbers 1 to 6 exactly once.',
@@ -414,19 +437,19 @@ UserPage.start(function (user, root) {
       mount: mountQueens
     }
   };
-  var ORDER = ['sudoku', 'wend', 'queens'];
+  var ORDER = ['flash', 'sudoku', 'wend', 'queens'];
   var qSize = 6, wSize = 4;
 
-  function route() { var m = /^#game-(sudoku|wend|queens)$/.exec(location.hash || ''); return m ? m[1] : null; }
+  function route() { var m = /^#game-(flash|sudoku|wend|queens)$/.exec(location.hash || ''); return m ? m[1] : null; }
 
   function viewList() {
     return '<div class="hero"><div class="kicker">My Games</div><h1>Puzzle games</h1>' +
-      '<p class="lede">Warm up your brain. Every time you open a game, you get a brand-new puzzle to solve.</p></div>' +
+      '<p class="lede">Warm up your brain. Every time you open a game, you get a brand-new puzzle or deal to play.</p></div>' +
       '<section class="block"><ul class="lgrid">' + ORDER.map(function (k) {
         var g = GAMES[k];
         return '<li><article class="lcard"><div class="lc-thumb t-' + g.tone + '" aria-hidden="true"><svg viewBox="0 0 56 56">' + g.icon + '</svg></div>' +
-          '<div class="lc-main"><div class="lc-chips"><span class="chip brand">Puzzle</span>' + g.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
-          '<h3>' + esc(g.title) + '</h3><div class="lc-meta">A new puzzle every time</div><p class="lc-desc">' + esc(g.desc) + '</p></div>' +
+          '<div class="lc-main"><div class="lc-chips"><span class="chip brand">' + esc(g.kind || 'Puzzle') + '</span>' + g.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
+          '<h3>' + esc(g.title) + '</h3><div class="lc-meta">' + esc(g.meta || 'A new puzzle every time') + '</div><p class="lc-desc">' + esc(g.desc) + '</p></div>' +
           '<div class="lc-actions"><a class="btn small" href="#game-' + k + '" aria-label="Play ' + esc(g.title) + '">Play</a></div></article></li>';
       }).join('') + '</ul></section>';
   }
@@ -474,6 +497,71 @@ UserPage.start(function (user, root) {
       '<div class="won" id="g-won" hidden role="status"></div><div class="gbtns" id="g-btns"></div><p class="gmsg" id="g-msg" role="status" aria-live="polite"></p></div></div>';
     ctx = { board: document.getElementById('g-board'), info: document.getElementById('g-info'), btns: document.getElementById('g-btns') };
     g.mount();
+  }
+
+  /* ================= Flash Cards ================= */
+  var DECKS = {
+    tech: { name: 'AI & tech', p: [['Prompt', 'What you type to ask an AI'], ['Bug', 'A mistake in code'], ['Binary', 'Code made of 0s and 1s'], ['Phishing', 'A fake message that tricks you'], ['Algorithm', 'Step-by-step instructions'], ['Bias', 'An unfair lean in data or answers'], ['Password', 'A secret key to your account'], ['Bit', 'A single 0 or 1'], ['Hallucination', 'When an AI makes up a wrong answer'], ['Firewall', 'A filter that blocks risky traffic']] },
+    science: { name: 'Science', p: [['Photosynthesis', 'How plants make food from sunlight'], ['Evaporation', 'A liquid turning into a gas'], ['Condensation', 'A gas turning into a liquid'], ['Gravity', 'The pull between objects with mass'], ['Atom', 'A tiny building block of matter'], ['Habitat', 'Where an animal naturally lives'], ['Friction', 'A force that slows sliding'], ['Fossil', 'Remains of ancient life in rock'], ['Oxygen', 'The gas we breathe in'], ['Magnet', 'Pulls on iron']] },
+    maths: { name: 'Maths', p: [['Prime number', 'Divisible only by 1 and itself'], ['Perimeter', 'The distance around a shape'], ['Area', 'The space inside a shape'], ['Mean', 'The total divided by the count'], ['Median', 'The middle value'], ['Mode', 'The value that appears most'], ['Integer', 'A whole number, positive or negative'], ['Radius', 'Centre of a circle to its edge'], ['Hypotenuse', 'Longest side of a right triangle'], ['Factor', 'A number that divides exactly']] },
+    eco: { name: 'Water & electricity', p: [['Watt', 'A unit of power'], ['Kilowatt-hour', 'One unit of electricity'], ['Standby power', 'Power used while "off"'], ['LED', 'An efficient light bulb'], ['Groundwater', 'Water stored under the ground'], ['Leak', 'Water escaping from a crack'], ['Rainwater harvesting', 'Collecting rain to use later'], ['Solar panel', 'Turns sunlight into electricity'], ['Mulch', 'A cover that keeps soil moist'], ['Star label', 'Shows how efficient an appliance is']] }
+  };
+  var fcDeck = 'mix', fcPairs = 6, fcTimer = null;
+  function mountFlash() {
+    reset(); clearTimeout(fcTimer);
+    var pool = [];
+    if (fcDeck === 'mix') Object.keys(DECKS).forEach(function (k) { pool = pool.concat(DECKS[k].p); }); else pool = DECKS[fcDeck].p.slice();
+    var P = fcPairs, pairs = pool.slice(); for (var s = pairs.length - 1; s > 0; s--) { var j = Math.floor(Math.random() * (s + 1)), t = pairs[s]; pairs[s] = pairs[j]; pairs[j] = t; }
+    pairs = pairs.slice(0, P);
+    var cards = []; pairs.forEach(function (pr, n) { cards.push({ p: n, t: 't', txt: pr[0] }, { p: n, t: 'd', txt: pr[1] }); });
+    for (var q = cards.length - 1; q > 0; q--) { var r = Math.floor(Math.random() * (q + 1)), x = cards[q]; cards[q] = cards[r]; cards[r] = x; }
+    ctx.info.innerHTML = '<label for="f-deck">Deck</label><select id="f-deck"><option value="mix">Mixed</option>' + Object.keys(DECKS).map(function (k) { return '<option value="' + k + '"' + (k === fcDeck ? ' selected' : '') + '>' + esc(DECKS[k].name) + '</option>'; }).join('') + '</select>' +
+      '<p style="margin:10px 0 0"><label for="f-pairs">Pairs</label><select id="f-pairs">' + [4, 6, 8].map(function (n) { return '<option value="' + n + '"' + (n === P ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></p><p id="f-count" style="margin:10px 0 0"></p>' +
+      '<div class="fckey"><span><i style="background:rgba(122,148,113,.6)"></i>Word</span><span><i style="background:rgba(200,155,92,.7)"></i>Meaning</span></div>';
+    ctx.info.querySelector('#f-deck').value = fcDeck;
+    ctx.info.onchange = function (e) {
+      if (e.target.id === 'f-deck') { fcDeck = e.target.value; mountFlash(); }
+      else if (e.target.id === 'f-pairs') { fcPairs = +e.target.value; mountFlash(); }
+    };
+    ctx.btns.innerHTML = '<button type="button" class="tbtn" data-a="hint">Hint</button><button type="button" class="btn small" data-a="new">New game</button>';
+    var open = [], hit = {}, peek = {}, moves = 0, lock = false, done = false, html = '', i;
+    for (i = 0; i < cards.length; i++) html += '<button type="button" class="fc down" data-i="' + i + '"></button>';
+    ctx.board.innerHTML = '<div class="fcb' + (P === 4 ? '' : ' m3') + '" role="group" aria-label="Flash cards board">' + html + '</div>';
+    var els = ctx.board.querySelectorAll('.fc');
+    function paint() {
+      var found = 0;
+      for (var k = 0; k < cards.length; k++) {
+        var c = cards[k], up = hit[k] || open.indexOf(k) >= 0 || peek[k];
+        if (hit[k]) found++;
+        els[k].className = 'fc ' + (up ? 'up ' + c.t : 'down') + (hit[k] ? ' hit' : '') + (peek[k] ? ' peek' : '');
+        els[k].textContent = up ? c.txt : '?';
+        els[k].setAttribute('aria-label', up ? (c.t === 't' ? 'Word: ' : 'Meaning: ') + c.txt + (hit[k] ? ', matched' : '') : 'Card ' + (k + 1) + ', face down');
+      }
+      document.getElementById('f-count').textContent = 'Moves: ' + moves + '  |  Pairs found: ' + (found / 2) + ' of ' + P;
+      if (!done && found === cards.length) { done = true; won('All pairs matched in ' + moves + ' moves!'); }
+    }
+    ctx.board.onclick = function (e) {
+      touch();
+      var b = e.target.closest('.fc'); if (!b || lock || done) return;
+      var k = +b.dataset.i; if (hit[k] || open.indexOf(k) >= 0) return;
+      open.push(k); say(''); paint();
+      if (open.length === 2) {
+        moves++;
+        if (cards[open[0]].p === cards[open[1]].p) { hit[open[0]] = hit[open[1]] = true; open = []; say('A match!', 'ok'); paint(); }
+        else { lock = true; paint(); fcTimer = setTimeout(function () { open = []; lock = false; paint(); }, 1000); }
+      }
+    };
+    ctx.btns.onclick = function (e) {
+      var b = e.target.closest('[data-a]'); if (!b) return; touch();
+      if (b.dataset.a === 'new') { mountFlash(); return; }
+      if (lock || done) return;
+      var free = []; for (var n = 0; n < P; n++) { var a1 = -1, a2 = -1; cards.forEach(function (c, k) { if (c.p === n) { if (a1 < 0) a1 = k; else a2 = k; } }); if (!hit[a1]) free.push([a1, a2]); }
+      if (!free.length) return;
+      var pr = free[Math.floor(Math.random() * free.length)];
+      open = []; lock = true; peek[pr[0]] = peek[pr[1]] = true; say('Hint: these two cards are a pair.'); paint();
+      fcTimer = setTimeout(function () { peek = {}; lock = false; paint(); }, 1400);
+    };
+    paint();
   }
 
   /* ================= Mini Sudoku ================= */
@@ -719,7 +807,7 @@ UserPage.start(function (user, root) {
 
   /* ---------- routing ---------- */
   function draw() {
-    stopTimer();
+    stopTimer(); clearTimeout(fcTimer);
     var k = route();
     if (k) viewGame(k); else body.innerHTML = viewList();
   }
