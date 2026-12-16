@@ -33,8 +33,8 @@
     { label: 'My Subscriptions', href: 'MySubscriptions.html' },
     { label: 'My Documents', href: 'MyDocuments.html' },
     { label: 'My Tools', href: 'MyTools.html', match: ['dailyphrasetranslator.html', 'safeaichecker.html', 'safepasswords.html'] },
-    { label: 'My Games', href: 'MyGames.html', only: 'student' },      // students only
-    { label: 'Fun Corner', href: 'LearningIsFun.html', only: 'student' }      // students only
+    { label: 'My Games', href: 'MyGames.html', only: 'student' },
+    { label: 'Fun Corner', href: 'LearningIsFun.html', only: 'student' }      // students only      // students only
   ].filter(function (l) { return !l.only || l.only === userType; });
 
   var current = (location.pathname.split('/').pop() || '').toLowerCase();
