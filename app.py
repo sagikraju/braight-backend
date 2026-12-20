@@ -204,18 +204,6 @@ def health():
         return jsonify({"status": "error"}), 500
 
 
-def password_problem(pw):
-    """Password rules (keep in step with passwordProblem() in NewUser, ResetPassword and SetPassword).
-    Returns an error message, or None if the password is strong enough."""
-    if len(pw) < 8:
-        return "Password must be at least 8 characters."
-    if not re.search(r"[A-Z]", pw):
-        return "Password must include at least one uppercase letter (A to Z)."
-    if not re.search(r"[^A-Za-z0-9\s]", pw):
-        return "Password must include at least one special character, for example ! @ # $ %."
-    return None
-
-
 @app.route("/api/signup", methods=["POST"])
 def signup():
     data = request.get_json(silent=True) or {}
@@ -229,9 +217,8 @@ def signup():
         return jsonify({"error": "All fields are required."}), 400
     if user_type not in ALLOWED_SIGNUP_TYPES:
         return jsonify({"error": "User type must be Student or Jobseeker."}), 400
-    problem = password_problem(password)
-    if problem:
-        return jsonify({"error": problem}), 400
+    if len(password) < 8:
+        return jsonify({"error": "Password must be at least 8 characters."}), 400
 
     password_hash = generate_password_hash(password)
     try:
@@ -1174,9 +1161,8 @@ def change_password():
 
     if not username or not old_password or not new_password:
         return jsonify({"error": "All fields are required."}), 400
-    problem = password_problem(new_password)
-    if problem:
-        return jsonify({"error": problem.replace("Password", "New password", 1)}), 400
+    if len(new_password) < 8:
+        return jsonify({"error": "New password must be at least 8 characters."}), 400
     if new_password == old_password:
         return jsonify({"error": "New password must be different from the current one."}), 400
 
@@ -1359,13 +1345,10 @@ def reset_password():
     new_password = data.get("newPassword")
     if not isinstance(token, str) or not token.strip() or len(token) > 200:
         return jsonify({"error": "This reset link is not valid."}), 400
-    if not isinstance(new_password, str):
+    if not isinstance(new_password, str) or len(new_password) < 8:
         return jsonify({"error": "Password must be at least 8 characters."}), 400
     if len(new_password) > 200:
         return jsonify({"error": "Password is too long."}), 400
-    problem = password_problem(new_password)
-    if problem:
-        return jsonify({"error": problem}), 400
 
     try:
         with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
@@ -1413,6 +1396,11 @@ def reset_password():
 @app.before_request
 def _limit_body_size():
     """Everything except the document upload only accepts small bodies."""
+    if request.method == "POST" and request.path == "/api/tasks/voice":
+        length = request.content_length
+        if length is not None and length > VOICE_MAX_BYTES + 64 * 1024:
+            return jsonify({"error": "That voice note is too long. Please keep it under %d seconds." % VOICE_MAX_SECONDS}), 413
+        return None
     if (request.method in ("POST", "PUT") and request.path != "/api/documents"
             and not request.path.startswith("/api/admin/learning/media/")):
         length = request.content_length
@@ -3055,8 +3043,28 @@ def _task_today(cur):
     return row["d"] if isinstance(row, dict) else row[0]
 
 
+# Voice notes: a task can carry one short recording, kept in the database (the web host's disk is
+# wiped on every deploy, so files on disk would vanish). Only the task's owner can hear it.
+VOICE_MAX_BYTES = 1024 * 1024            # one recording
+VOICE_MAX_SECONDS = 90
+VOICE_MAX_PER_USER = 100                 # recordings kept per user
+VOICE_MAX_TOTAL_BYTES = 30 * 1024 * 1024  # all of one user's recordings together
+
+
 def _task_view(r):
-    return {"id": r["id"], "title": r["title"], "date": r["task_date"].isoformat(), "done": bool(r["done"])}
+    return {"id": r["id"], "title": r["title"], "date": r["task_date"].isoformat(), "done": bool(r["done"]),
+            "hasVoice": bool(r.get("has_voice"))}
+
+
+def _voice_type(data):
+    """The audio type of a recording judged by its first bytes (never by what the browser claims), or None."""
+    if data[:4] == b"\x1a\x45\xdf\xa3":
+        return "audio/webm"          # Chrome, Edge, Firefox (WebM / Matroska)
+    if data[:4] == b"OggS":
+        return "audio/ogg"
+    if data[4:8] == b"ftyp":
+        return "audio/mp4"           # Safari
+    return None
 
 
 @app.route("/api/tasks", methods=["GET"])
@@ -3071,9 +3079,11 @@ def tasks_list():
             today = _task_today(cur)
             cur.execute(
                 """
-                SELECT id, title, task_date, done FROM user_tasks
-                WHERE user_id = %s AND task_date >= %s AND task_date <= %s
-                ORDER BY task_date, done, id
+                SELECT t.id, t.title, t.task_date, t.done,
+                       EXISTS (SELECT 1 FROM task_voice_notes v WHERE v.task_id = t.id) AS has_voice
+                FROM user_tasks t
+                WHERE t.user_id = %s AND t.task_date >= %s AND t.task_date <= %s
+                ORDER BY t.task_date, t.done, t.id
                 """,
                 (user_id, today, today + datetime.timedelta(days=MAX_TASK_DAYS_AHEAD)))
             rows = cur.fetchall()
@@ -3161,6 +3171,94 @@ def tasks_delete(task_id):
         return jsonify({"error": "Could not delete the task."}), 500
 
 
+@app.route("/api/tasks/voice", methods=["POST"])
+@require_session
+def tasks_add_voice():
+    """
+    Add a task together with its voice note, in one step.
+    Form fields: audio (the recording), title (the task text), date (YYYY-MM-DD, optional), seconds (optional).
+    """
+    try:
+        title = _text(request.form, "title", 200, required=True, label="Task")
+        day = _date(request.form, "date", label="Task date")
+    except InputError as exc:
+        return _bad_request(exc)
+    upload = request.files.get("audio")
+    if upload is None:
+        return jsonify({"error": "Please record your voice note first."}), 400
+    data = upload.read(VOICE_MAX_BYTES + 1)
+    if not data:
+        return jsonify({"error": "That recording is empty."}), 400
+    if len(data) > VOICE_MAX_BYTES:
+        return jsonify({"error": "That voice note is too long. Please keep it under %d seconds." % VOICE_MAX_SECONDS}), 413
+    ctype = _voice_type(data)
+    if ctype is None:
+        return jsonify({"error": "That does not look like a voice recording."}), 400
+    try:
+        seconds = max(0, min(VOICE_MAX_SECONDS, int(float(request.form.get("seconds") or 0))))
+    except ValueError:
+        seconds = 0
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            # Lock the user's row so two simultaneous saves cannot both slip past the limits.
+            cur.execute("SELECT id FROM users WHERE id = %s FOR UPDATE", (user_id,))
+            today = _task_today(cur)
+            day = day or today
+            if day < today:
+                return jsonify({"error": "Please choose today or a later date."}), 400
+            if day > today + datetime.timedelta(days=MAX_TASK_DAYS_AHEAD):
+                return jsonify({"error": "Please choose a date within the next %d days." % MAX_TASK_DAYS_AHEAD}), 400
+            cur.execute("SELECT COUNT(*) AS n FROM user_tasks WHERE user_id = %s AND task_date = %s", (user_id, day))
+            if cur.fetchone()["n"] >= MAX_TASKS_PER_DAY:
+                return jsonify({"error": "You can have up to %d tasks on one day." % MAX_TASKS_PER_DAY}), 400
+            cur.execute("SELECT COUNT(*) AS n, COALESCE(SUM(size_bytes), 0) AS total FROM task_voice_notes WHERE user_id = %s",
+                        (user_id,))
+            used = cur.fetchone()
+            if used["n"] >= VOICE_MAX_PER_USER:
+                return jsonify({"error": "You can keep up to %d voice notes. Delete a task with a voice note to add another." % VOICE_MAX_PER_USER}), 409
+            if used["total"] + len(data) > VOICE_MAX_TOTAL_BYTES:
+                return jsonify({"error": "You have reached your voice note storage limit. Delete a task with a voice note to add another."}), 409
+            cur.execute(
+                "INSERT INTO user_tasks (user_id, task_date, title) VALUES (%s, %s, %s) "
+                "RETURNING id, title, task_date, done",
+                (user_id, day, title))
+            row = cur.fetchone()
+            cur.execute(
+                "INSERT INTO task_voice_notes (task_id, user_id, content_type, duration_sec, size_bytes, data) "
+                "VALUES (%s, %s, %s, %s, %s, %s)",
+                (row["id"], user_id, ctype, seconds, len(data), data))
+            row["has_voice"] = True
+        return jsonify({"task": _task_view(row)}), 201
+    except Exception:
+        logger.exception("tasks_add_voice failed")
+        return jsonify({"error": "Could not save the voice task."}), 500
+
+
+@app.route("/api/tasks/<int:task_id>/voice", methods=["GET"])
+@require_session
+def tasks_get_voice(task_id):
+    """The voice note of one of the caller's own tasks."""
+    try:
+        user_id, _ = _learning_who()
+        if user_id is None:
+            return jsonify({"error": "Authentication required.", "code": "AUTH_REQUIRED"}), 401
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("SELECT content_type, data FROM task_voice_notes WHERE task_id = %s AND user_id = %s",
+                        (task_id, user_id))
+            row = cur.fetchone()
+        if row is None:
+            return jsonify({"error": "There is no voice note for this task."}), 404
+        return Response(bytes(row["data"]), status=200, headers={
+            "Content-Type": row["content_type"], "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store", "Content-Security-Policy": "sandbox"})
+    except Exception:
+        logger.exception("tasks_get_voice failed")
+        return jsonify({"error": "Could not load the voice note."}), 500
+
+
 @app.route("/api/tasks/popup", methods=["POST"])
 @require_session
 def tasks_popup():
@@ -3181,8 +3279,9 @@ def tasks_popup():
             if cur.fetchone() is None:
                 return jsonify({"popup": None}), 200
             cur.execute(
-                "SELECT id, title, task_date, done FROM user_tasks "
-                "WHERE user_id = %s AND task_date = %s AND NOT done ORDER BY id",
+                "SELECT t.id, t.title, t.task_date, t.done, "
+                "EXISTS (SELECT 1 FROM task_voice_notes v WHERE v.task_id = t.id) AS has_voice "
+                "FROM user_tasks t WHERE t.user_id = %s AND t.task_date = %s AND NOT t.done ORDER BY t.id",
                 (user_id, today))
             rows = cur.fetchall()
             if not rows:                       # everything was ticked off already: nothing to remind

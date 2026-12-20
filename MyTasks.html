@@ -87,6 +87,7 @@ h3 { font-size:17px; line-height:1.3; }
 .bar { height:6px; border-radius:99px; background:var(--border); max-width:820px; overflow:hidden; margin:0 0 14px; }
 .bar i { display:block; height:100%; width:0; background:var(--moss); transition:width .25s; }
 .t-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; max-width:820px; }
+.task .acts { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .task { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 14px; }
 .task label { display:flex; gap:12px; align-items:flex-start; cursor:pointer; min-width:0; }
 .task input[type=checkbox] { width:20px; height:20px; margin:2px 0 0; accent-color:var(--moss); flex:none; cursor:pointer; }
@@ -98,7 +99,29 @@ h3 { font-size:17px; line-height:1.3; }
 .day:first-child { margin-top:0; }
 .empty { color:var(--sub); border:1px dashed var(--border); border-radius:12px; padding:18px 20px; max-width:820px; }
 .well { color:var(--ok); font-weight:600; margin:0 0 12px; }
-@media (max-width:560px) { .task { grid-template-columns:minmax(0,1fr); } .task .btn-small { justify-self:start; } .add-card .btn { width:100%; } }
+@media (max-width:560px) { .task { grid-template-columns:minmax(0,1fr); } .task .acts { justify-self:start; } .add-card .btn { width:100%; } .vt-wrap { width:100%; } }
+[hidden] { display:none !important; }
+.btn-small.play { color:var(--navy); }
+.btn-voice { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--navy); border:2px solid var(--amber); }
+.btn-voice:hover { background:var(--panel); }
+.btn-voice svg { flex:none; }
+.vt-wrap { position:relative; display:inline-block; }
+.vt-tip { position:absolute; left:0; bottom:calc(100% + 10px); z-index:10; width:max-content; max-width:min(340px,80vw); background:var(--navy); color:var(--bg); padding:9px 12px; border-radius:8px; font-size:13.5px; line-height:1.4; opacity:0; visibility:hidden; transition:opacity .12s; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.25); text-align:left; font-weight:600; }
+.vt-tip small { display:block; font-weight:400; opacity:.85; margin-top:4px; }
+.vt-wrap:hover .vt-tip, .vt-wrap:focus-within .vt-tip { opacity:1; visibility:visible; }
+.vt-panel { max-width:820px; margin-top:14px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+.vt-panel p { margin:0 0 12px; }
+.vt-say { color:var(--sub); }
+.vt-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.vt-live { display:flex; gap:10px; align-items:center; color:var(--navy); font-weight:600; }
+.vt-dot { width:12px; height:12px; border-radius:50%; background:var(--danger); animation:vtp 1s ease-in-out infinite; }
+@keyframes vtp { 50% { opacity:.25; } }
+@media (prefers-reduced-motion: reduce) { .vt-dot { animation:none; } }
+.vt-heard { color:var(--sub); font-size:14px; font-style:italic; overflow-wrap:anywhere; min-height:1.4em; }
+.vt-note { color:var(--danger); font-size:14px; }
+.vt-panel audio { width:100%; max-width:420px; margin:0 0 12px; display:block; }
+.vt-fields { display:flex; gap:14px; flex-wrap:wrap; margin:0 0 14px; }
+
 
 footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
 footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
@@ -146,6 +169,7 @@ function esc(v) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
+var MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 UserPage.start(function (user, root) {
   var state = { today: '', max: 90, tasks: [] };
   var flashTimer = null;
@@ -160,7 +184,30 @@ UserPage.start(function (user, root) {
       '<input id="t-title" type="text" maxlength="200" autocomplete="off" placeholder="For example: finish lesson 2 of Python for Starters"></div>' +
       '<div class="field"><label for="t-date">Day</label><input id="t-date" type="date"></div>' +
       '<button type="submit" class="btn" id="t-add">Add task</button>' +
-    '</form><p class="hint">Pick today, or a later day to plan ahead.</p></section>' +
+      '<span class="vt-wrap"><button type="button" class="btn btn-voice" id="vt-open" aria-describedby="vt-tip">' + MIC + 'Voice task</button>' +
+      '<span class="vt-tip" id="vt-tip" role="tooltip">New Task for &lt;Date in MM/YY or MON/YY&gt; Task details' +
+      '<small>Include the day, for example: \u201CNew task for 25 Dec, finish lesson 2\u201D</small></span></span>' +
+    '</form>' +
+    '<div id="vt-panel" class="vt-panel" hidden>' +
+      '<div id="vt-ready" hidden>' +
+        '<p class="vt-say">Press <b>Record</b> and say: <b>\u201CNew task for 25 Dec, finish lesson 2 of Python\u201D</b>. You can record up to 90 seconds.</p>' +
+        '<div class="vt-row"><button type="button" class="btn" id="vt-start">Record</button><button type="button" class="btn-small" id="vt-cancel1">Cancel</button></div>' +
+      '</div>' +
+      '<div id="vt-rec" hidden>' +
+        '<p class="vt-live" role="status"><span class="vt-dot" aria-hidden="true"></span>Recording <span id="vt-time">0:00</span> / 1:30</p>' +
+        '<p class="vt-heard" id="vt-live-text" aria-live="off"></p>' +
+        '<div class="vt-row"><button type="button" class="btn" id="vt-stop">Stop</button></div>' +
+      '</div>' +
+      '<div id="vt-review" hidden>' +
+        '<audio id="vt-audio" controls preload="auto"></audio>' +
+        '<p class="vt-heard" id="vt-heard"></p>' +
+        '<p class="vt-note" id="vt-note" role="status"></p>' +
+        '<div class="vt-fields"><div class="field"><label for="vt-date">Day</label><input id="vt-date" type="date"></div>' +
+        '<div class="field grow"><label for="vt-title">Task</label><input id="vt-title" type="text" maxlength="200" autocomplete="off"></div></div>' +
+        '<div class="vt-row"><button type="button" class="btn" id="vt-save">Save voice task</button><button type="button" class="btn-small" id="vt-again">Record again</button><button type="button" class="btn-small" id="vt-cancel2">Cancel</button></div>' +
+      '</div>' +
+    '</div>' +
+    '<p class="hint">Pick today, or a later day to plan ahead.</p></section>' +
     '<section class="block" aria-labelledby="t-today-h"><div class="sec-head"><h2 id="t-today-h">Today</h2><span class="count" id="t-count"></span></div>' +
       '<div id="t-today"></div></section>' +
     '<section class="block" aria-labelledby="t-up-h"><div class="sec-head"><h2 id="t-up-h">Coming up</h2></div>' +
@@ -203,12 +250,18 @@ UserPage.start(function (user, root) {
     if (today) {
       return '<li class="task' + (t.done ? ' done' : '') + '"><label><input type="checkbox" data-done="' + t.id + '"' + (t.done ? ' checked' : '') + '>' +
         '<span class="t-title">' + esc(t.title) + '</span></label>' +
-        '<button type="button" class="btn-small danger" data-del="' + t.id + '" aria-label="Delete task: ' + esc(t.title) + '">Delete</button></li>';
+        acts(t) + '</li>';
     }
     return '<li class="task plain"><label style="cursor:default"><span class="dot" aria-hidden="true"></span><span class="t-title">' + esc(t.title) + '</span></label>' +
-      '<button type="button" class="btn-small danger" data-del="' + t.id + '" aria-label="Delete task: ' + esc(t.title) + '">Delete</button></li>';
+      acts(t) + '</li>';
+  }
+  function acts(t) {
+    return '<span class="acts">' +
+      (t.hasVoice ? '<button type="button" class="btn-small play" data-play="' + t.id + '" aria-label="Play voice note: ' + esc(t.title) + '">\u25B6 Voice note</button>' : '') +
+      '<button type="button" class="btn-small danger" data-del="' + t.id + '" aria-label="Delete task: ' + esc(t.title) + '">Delete</button></span>';
   }
   function draw() {
+    stopPlay();
     sortTasks();
     var todays = state.tasks.filter(function (t) { return t.date === state.today; });
     var later = state.tasks.filter(function (t) { return t.date !== state.today; });
@@ -311,6 +364,237 @@ UserPage.start(function (user, root) {
     }
   }
 
+  /* ---------- playing a voice note ---------- */
+  var playing = { id: 0, audio: null, url: '', btn: null };
+  function playLabel(btn, on) { if (btn && btn.isConnected) btn.textContent = on ? '\u25A0 Stop' : '\u25B6 Voice note'; }
+  function stopPlay() {
+    if (playing.audio) { try { playing.audio.pause(); } catch (e) {} }
+    if (playing.url) URL.revokeObjectURL(playing.url);
+    playLabel(playing.btn, false);
+    playing = { id: 0, audio: null, url: '', btn: null };
+  }
+  async function playNote(id, btn) {
+    if (playing.id === id) { stopPlay(); return; }
+    stopPlay();
+    btn.disabled = true; btn.textContent = 'Loading\u2026';
+    try {
+      var res = await api('/api/tasks/' + id + '/voice');
+      if (AppSession.isEnded()) return;
+      if (!res.ok) { playLabel(btn, false); say(await errorOf(res, 'We could not load the voice note.')); return; }
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob), a = new Audio(url);
+      playing = { id: id, audio: a, url: url, btn: btn };
+      a.addEventListener('ended', stopPlay);
+      playLabel(btn, true);
+      await a.play();
+    } catch (e) {
+      stopPlay();
+      if (!AppSession.isEnded()) say('We could not play the voice note. Please try again.');
+    } finally { btn.disabled = false; }
+  }
+
+  /* ---------- voice task: record, check, save ---------- */
+  var VT_MAX = 90;
+  var vt = { stream: null, rec: null, chunks: [], blob: null, url: '', timer: null, t0: 0, secs: 0, sr: null, srOn: false, srDone: null, final: '', text: '', busy: false };
+  var MONTHS = { jan:1, january:1, feb:2, february:2, mar:3, march:3, apr:4, april:4, may:5, jun:6, june:6, jul:7, july:7,
+                 aug:8, august:8, sep:9, sept:9, september:9, oct:10, october:10, nov:11, november:11, dec:12, december:12 };
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function mk(y, m, d) {                       // a real calendar date or null
+    var t = new Date(Date.UTC(y, m - 1, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? y + '-' + pad(m) + '-' + pad(d) : null;
+  }
+  function fullYear(v) { v = Number(v); return v < 100 ? 2000 + v : v; }
+  function nextOccurrence(m, d) {              // this year, or next year if that day has already passed
+    var y = Number(state.today.slice(0, 4)), s = mk(y, m, d);
+    if (s && s < state.today) s = mk(y + 1, m, d);
+    return s;
+  }
+  /* Understands: "New task for <date> <task details>". Dates: today, tomorrow, 25 Dec, 25th December, Dec 25,
+     25/12, 25/12/26, and month with year only (Dec 2026, 12/26, Dec/26), where no day is given. */
+  function parseVoice(text) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    var rest = t.replace(/^(?:a\s+)?new\s+tasks?\s*(?:for|on)?\s*[,:\-]?\s*/i, '');
+    var out = { date: null, dayKnown: true, title: rest, understood: false }, m, used = 0;
+    function take(match) { used = match[0].length; out.understood = true; }
+    var td = state.today;
+    if ((m = /^(day after tomorrow|tomorrow|today)\b/i.exec(rest))) {
+      take(m); var w = m[1].toLowerCase();
+      out.date = w === 'today' ? td : addDays(td, w === 'tomorrow' ? 1 : 2);
+    } else if ((m = /^(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?([A-Za-z]{3,9})\b(?:\s*[\/\-]\s*(\d{2})\b|\s*,?\s*(\d{4})\b)?/.exec(rest)) && MONTHS[m[2].toLowerCase()]) {
+      take(m); var mo = MONTHS[m[2].toLowerCase()], y = m[4] || m[3];
+      out.date = y ? mk(fullYear(y), mo, Number(m[1])) : nextOccurrence(mo, Number(m[1]));
+    } else if ((m = /^([A-Za-z]{3,9})\.?\s*[\/\-]?\s*(\d{4})\b/.exec(rest)) && MONTHS[m[1].toLowerCase()]) {
+      take(m); out.dayKnown = false;           // "Dec 2026": a month but no day
+      out.date = monthStart(MONTHS[m[1].toLowerCase()], Number(m[2]));
+    } else if ((m = /^([A-Za-z]{3,9})\.?\s*[\/\-]?\s*(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*[\/\-,]\s*(\d{4}|\d{2})\b)?/.exec(rest)) && MONTHS[m[1].toLowerCase()]) {
+      take(m); var mo2 = MONTHS[m[1].toLowerCase()], n = Number(m[2]);
+      if (n > 31) { out.dayKnown = false; out.date = monthStart(mo2, fullYear(n)); }          // "Dec 26" can only be a year here
+      else out.date = m[3] ? mk(fullYear(m[3]), mo2, n) : nextOccurrence(mo2, n);
+    } else if ((m = /^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[\/.\-]\s*(\d{4}|\d{2}))?\b/.exec(rest))) {
+      take(m); var a = Number(m[1]), b = Number(m[2]);
+      if (a <= 31 && b >= 1 && b <= 12) out.date = m[3] ? mk(fullYear(m[3]), b, a) : nextOccurrence(b, a);   // day/month
+      else if (a >= 1 && a <= 12 && !m[3]) { out.dayKnown = false; out.date = monthStart(a, fullYear(b)); }   // month/year
+    }
+    if (out.understood) {
+      rest = rest.slice(used);
+      out.title = rest;
+    }
+    out.title = out.title.replace(/^[\s,.:;\-]*(?:(?:the\s+)?task\s+details?|details?)\b[\s,.:;\-]*/i, '').replace(/^[\s,.:;\-]+/, '').trim();
+    if (out.title) out.title = (out.title.charAt(0).toUpperCase() + out.title.slice(1)).slice(0, 200);
+    return out;
+  }
+  function monthStart(mo, y) {                 // the 1st of that month, or today if this is the current month
+    var s = mk(y, mo, 1);
+    if (s && s.slice(0, 7) === state.today.slice(0, 7)) return state.today;
+    return s;
+  }
+
+  function vtPanel(which) {
+    ['vt-ready', 'vt-rec', 'vt-review'].forEach(function (id) { $(id).hidden = id !== which; });
+    $('vt-panel').hidden = !which;
+  }
+  function vtStopHardware() {
+    clearInterval(vt.timer); vt.timer = null;
+    vt.srOn = false;
+    if (vt.sr) { try { vt.sr.stop(); } catch (e) {} }
+    if (vt.rec && vt.rec.state !== 'inactive') { try { vt.rec.stop(); } catch (e) {} }
+    if (vt.stream) { vt.stream.getTracks().forEach(function (tr) { tr.stop(); }); vt.stream = null; }
+  }
+  function vtDrop() {                          // forget the recording
+    if (vt.url) { URL.revokeObjectURL(vt.url); vt.url = ''; }
+    var au = $('vt-audio'); if (au) { au.pause(); au.removeAttribute('src'); }
+    vt.blob = null; vt.chunks = []; vt.final = ''; vt.text = ''; vt.secs = 0;
+  }
+  function vtClose() {
+    if (vt.rec) { vt.rec.onstop = null; }
+    vt.srDone = null;
+    vtStopHardware(); vtDrop(); vt.rec = null; vt.sr = null;
+    vtPanel(null);
+    $('vt-open').focus();
+  }
+  function vtOpen() {
+    if (!state.today) { say('Please wait a moment while your tasks load.'); return; }
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      say('Voice recording is not available in this browser. Please use a recent Chrome, Edge, Firefox or Safari.'); return;
+    }
+    stopPlay(); vtDrop(); vtPanel('vt-ready'); $('vt-start').focus();
+  }
+  function recorderType() {
+    var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    for (var i = 0; i < c.length; i++) { if (MediaRecorder.isTypeSupported(c[i])) return c[i]; }
+    return '';
+  }
+  function srStart() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      var r = new SR(); r.lang = 'en-IN'; r.continuous = true; r.interimResults = true;
+      r.onresult = function (e) {
+        var interim = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var tr = e.results[i][0].transcript;
+          if (e.results[i].isFinal) vt.final += tr + ' '; else interim += tr;
+        }
+        vt.text = (vt.final + interim).trim();
+        $('vt-live-text').textContent = vt.text;
+      };
+      r.onerror = function (e) { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) vt.srOn = false; };
+      r.onend = function () {
+        if (vt.srOn) { try { r.start(); } catch (e) {} return; }      // the browser stops after a pause: keep listening
+        vt.srEnded = true;
+        if (vt.srDone) { var f = vt.srDone; vt.srDone = null; f(); }
+      };
+      vt.sr = r; vt.srOn = true; r.start();
+    } catch (e) { vt.sr = null; vt.srOn = false; }
+  }
+  async function vtStart() {
+    if (vt.busy) return; vt.busy = true;
+    var b = $('vt-start'); b.disabled = true;
+    try {
+      vt.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      say(e && e.name === 'NotFoundError' ? 'We could not find a microphone on this device.' : 'Please allow microphone access to record a voice task.');
+      b.disabled = false; vt.busy = false; return;
+    }
+    vtDrop();
+    var type = recorderType(), opts = { audioBitsPerSecond: 32000 };
+    if (type) opts.mimeType = type;
+    try { vt.rec = new MediaRecorder(vt.stream, opts); }
+    catch (e) { vtStopHardware(); say('We could not start recording on this device.'); b.disabled = false; vt.busy = false; return; }
+    var rec = vt.rec;
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) vt.chunks.push(ev.data); };
+    rec.onstop = function () {
+      var secs = Math.round((Date.now() - vt.t0) / 1000);
+      var finish = function () { vtReview(rec.mimeType || type, secs); };
+      if (vt.sr && vt.srDone === null && !vt.srEnded) {            // let the last words arrive
+        var done = false, go = function () { if (!done) { done = true; finish(); } };
+        vt.srDone = go; setTimeout(go, 1500);
+      } else finish();
+    };
+    vt.chunks = []; vt.final = ''; vt.text = ''; vt.srEnded = false; vt.srDone = null;
+    $('vt-live-text').textContent = ''; $('vt-time').textContent = '0:00';
+    vt.t0 = Date.now(); rec.start(1000); srStart();
+    vtPanel('vt-rec'); $('vt-stop').focus();
+    var ticks = 0;
+    vt.timer = setInterval(function () {
+      var s = Math.floor((Date.now() - vt.t0) / 1000);
+      $('vt-time').textContent = Math.floor(s / 60) + ':' + pad(s % 60);
+      if (++ticks % 20 === 0 && AppSession.touch) AppSession.touch();   // recording is activity, not idleness
+      if (s >= VT_MAX) vtStopHardware();
+    }, 250);
+    b.disabled = false; vt.busy = false;
+  }
+  function vtReview(mime, secs) {
+    vt.secs = Math.min(VT_MAX, Math.max(0, secs));
+    var blob = new Blob(vt.chunks, { type: (mime || 'audio/webm').split(';')[0] });
+    if (blob.size < 1500 || vt.secs < 1) { say('We did not hear anything. Please try again and speak close to the microphone.'); vtDrop(); vtPanel('vt-ready'); $('vt-start').focus(); return; }
+    vt.blob = blob; vt.url = URL.createObjectURL(blob); $('vt-audio').src = vt.url;
+    var p = parseVoice(vt.text), notes = [];
+    $('vt-heard').textContent = vt.text ? 'We heard: \u201C' + vt.text + '\u201D' : 'We could not turn your speech into text on this device, so please type the task below.';
+    var day = p.date;
+    if (!p.understood || !day) { notes.push('We could not tell the day, so it is set to today. Please check it.'); day = state.today; }
+    else {
+      if (!p.dayKnown) notes.push('You gave a month but no day, so we picked the first. Please check the day.');
+      if (day < state.today || day > addDays(state.today, state.max)) { notes.push('That day is outside the next ' + state.max + ' days, so it is set to today. Please check it.'); day = state.today; }
+    }
+    if (vt.text && !p.title) notes.push('We did not hear the task itself. Please type it below.');
+    $('vt-note').textContent = notes.join(' ');
+    var d = $('vt-date'); d.min = state.today; d.max = addDays(state.today, state.max); d.value = day;
+    $('vt-title').value = p.title || '';
+    vtPanel('vt-review'); $('vt-title').focus();
+  }
+  async function vtSave() {
+    var title = $('vt-title').value.trim(), day = $('vt-date').value;
+    if (!title) { say('Please type your task first.'); $('vt-title').focus(); return; }
+    if (!day || day < state.today || day > addDays(state.today, state.max)) { say('Please choose today or a day in the next ' + state.max + ' days.'); return; }
+    if (!vt.blob) return;
+    if (vt.blob.size > 1024 * 1024) { say('That voice note is too long. Please record a shorter one.'); return; }
+    var ext = /mp4/.test(vt.blob.type) ? 'm4a' : /ogg/.test(vt.blob.type) ? 'ogg' : 'webm';
+    var fd = new FormData();
+    fd.append('audio', vt.blob, 'voice.' + ext); fd.append('title', title); fd.append('date', day); fd.append('seconds', String(vt.secs));
+    var btn = $('vt-save'); btn.disabled = true; btn.textContent = 'Saving\u2026';
+    try {
+      var res = await AppSession.apiFetch('/api/tasks/voice', { method: 'POST', body: fd });
+      if (AppSession.isEnded()) return;
+      if (!res.ok) { say(await errorOf(res, 'We could not save your voice task. Please try again.')); return; }
+      var d = await res.json();
+      state.tasks.push(d.task);
+      vtDrop(); vtPanel(null); draw();
+      say('Voice task added: ' + dayLabel(d.task.date) + '.', true);
+      $('vt-open').focus();
+    } catch (e) {
+      if (!AppSession.isEnded()) say('We could not save your voice task. Please check your connection and try again.');
+    } finally { btn.disabled = false; btn.textContent = 'Save voice task'; }
+  }
+  $('vt-open').addEventListener('click', vtOpen);
+  $('vt-start').addEventListener('click', vtStart);
+  $('vt-stop').addEventListener('click', vtStopHardware);
+  $('vt-save').addEventListener('click', vtSave);
+  $('vt-again').addEventListener('click', function () { vtDrop(); vtPanel('vt-ready'); $('vt-start').focus(); });
+  $('vt-cancel1').addEventListener('click', vtClose);
+  $('vt-cancel2').addEventListener('click', vtClose);
+  window.addEventListener('pagehide', function () { if (vt.rec) vt.rec.onstop = null; vtStopHardware(); });
+
   $('t-form').addEventListener('submit', addTask);
   root.addEventListener('change', function (e) {
     var c = e.target.closest && e.target.closest('input[data-done]');
@@ -318,7 +602,9 @@ UserPage.start(function (user, root) {
   });
   root.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button[data-del]');
-    if (b) remove(Number(b.getAttribute('data-del')));
+    if (b) { remove(Number(b.getAttribute('data-del'))); return; }
+    var p = e.target.closest && e.target.closest('button[data-play]');
+    if (p) playNote(Number(p.getAttribute('data-play')), p);
   });
   load();
 });
