@@ -2370,6 +2370,43 @@ def _refresh_trending():
     return topics
 
 
+# ---- Public course list for the AIssist helper (no login needed, nothing private in it) ----
+# It only says what is on offer: titles, level, duration and price. Never the course links or any user data.
+_CATALOG_CACHE = {"at": 0.0, "data": None}
+CATALOG_CACHE_SECONDS = 60
+
+
+@app.route("/api/public/catalog", methods=["GET"])
+def public_catalog():
+    now = time.time()
+    cached = _CATALOG_CACHE["data"]
+    if cached is not None and now - _CATALOG_CACHE["at"] < CATALOG_CACHE_SECONDS:
+        return jsonify({"items": cached})
+    try:
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("""
+                SELECT i.kind, i.item_type, i.title, i.provider, i.topic, i.level, i.duration_text, i.price,
+                       i.description, i.audience,
+                       (SELECT COUNT(*) FROM learning_lessons l WHERE l.item_id = i.id AND l.active) AS lesson_count
+                FROM learning_items i
+                WHERE i.active
+                ORDER BY (i.kind = 'braight') DESC, i.featured DESC, i.sort_order, i.id
+                LIMIT 100""")
+            rows = cur.fetchall()
+    except Exception:
+        logger.exception("public_catalog failed")
+        return jsonify({"error": "Could not load the course list."}), 500
+    items = [{
+        "type": r["item_type"], "kind": r["kind"], "title": r["title"], "provider": r["provider"] or "",
+        "topic": r["topic"], "level": r["level"], "duration": r["duration_text"] or "",
+        "price": r["price"] or "", "free": _price_amount(r["price"]) == 0,
+        "audience": r["audience"], "lessons": int(r["lesson_count"] or 0),
+        "description": (r["description"] or "")[:300],
+    } for r in rows]
+    _CATALOG_CACHE["at"], _CATALOG_CACHE["data"] = now, items
+    return jsonify({"items": items})
+
+
 @app.route("/api/learning/trending", methods=["GET"])
 @require_session
 def learning_trending():
