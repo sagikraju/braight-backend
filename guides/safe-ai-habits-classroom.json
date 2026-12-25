@@ -1,0 +1,901 @@
+{
+  "slug": "safe-ai-habits-classroom",
+  "title": "Safe AI Habits in the Classroom",
+  "subtitle": "Six habits for using AI well: know how it works, ask clearly, check the facts, spot bias, protect your privacy, and learn instead of copying.",
+  "level": "Class 7-8",
+  "readMinutes": 20,
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "Welcome",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You are growing up with AI. Chatbots answer questions, apps write summaries, and tools make pictures from a sentence. You will meet these tools at home, with friends and soon in class, whether or not anyone teaches you how to use them."
+        },
+        {
+          "type": "p",
+          "text": "This course gives you **six habits** that make AI a help instead of a risk. They are simple, they work with any AI tool, and they stay useful even when the tools change."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Who it is for:** school students in Grades 7 to 8 and anyone starting out with AI. Teachers and parents are welcome to read along.",
+            "**What you will learn:** how AI works, how to ask clearly, how to check what it says, how to spot bias, how to protect your privacy, and how to learn with AI instead of copying from it.",
+            "**How long:** about 25 minutes to read, then one small activity per habit. No coding needed."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "The big idea",
+          "text": "AI is a very fast, very confident helper that sometimes gets things wrong. You stay in charge: you decide what to ask, what to trust and what to hand in."
+        }
+      ]
+    },
+    {
+      "id": "six-habits",
+      "title": "The six habits at a glance",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Here are all six habits on one page. Each one has its own section with an example, a quick activity and a checklist."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Habit",
+            "In one line",
+            "Ask yourself"
+          ],
+          "rows": [
+            [
+              "1. How AI works",
+              "AI predicts likely words. It does not know things the way a person does.",
+              "Why might this answer sound right and still be wrong?"
+            ],
+            [
+              "2. Clear prompts",
+              "A clear question gets a better answer.",
+              "Did I say the goal, the context, the format and the limits?"
+            ],
+            [
+              "3. Checking facts",
+              "Confident does not mean correct. Verify what matters.",
+              "Where can I confirm this in a reliable source?"
+            ],
+            [
+              "4. Bias and fairness",
+              "AI learns from people's data, so it can copy unfair patterns.",
+              "Whose voices or faces might be missing here?"
+            ],
+            [
+              "5. Privacy",
+              "What you type may be stored. Keep personal details out.",
+              "Would I be fine if a stranger read this?"
+            ],
+            [
+              "6. Learning, not copying",
+              "Use AI to understand and practise. Do the final work yourself.",
+              "Did I learn something, or only copy something?"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "A way to remember them",
+          "text": "Understand it. Ask well. Check it. Question it. Protect yourself. Learn from it."
+        }
+      ]
+    },
+    {
+      "id": "habit-1",
+      "title": "Habit 1: Know how AI works",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A chatbot like ChatGPT, Claude or Gemini is built on a **large language model**. It has read an enormous amount of text and learned patterns about how words and ideas go together."
+        },
+        {
+          "type": "p",
+          "text": "When you type a question, the model breaks it into small pieces called **tokens**, then predicts the most likely next piece, and the next, until the answer is complete."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Training.** The model learns patterns from a very large amount of text.",
+            "**Prompt.** You type a question or an instruction.",
+            "**Prediction.** It builds the answer one small piece at a time, choosing pieces that fit the pattern.",
+            "**Answer.** You get fluent text. Nobody has checked it for truth at that moment."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Think of it as super autocomplete",
+          "text": "Your phone suggests the next word while you type. A chatbot does the same thing on a much bigger scale. It generates text that is likely to fit. It does not look facts up like a library, unless the tool is built to search and show its sources."
+        },
+        {
+          "type": "h3",
+          "text": "Why AI sometimes gets things wrong"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**It predicts, it does not know.** A smooth sentence can be false.",
+            "**Its learning has a limit.** It may not know recent events or your school's own rules.",
+            "**Your question may be unclear.** A vague prompt invites a guess.",
+            "**Hallucination.** Sometimes it invents names, numbers or sources and states them confidently."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Ask a chatbot: ‘Who won the most Olympic medals for India?’ Then ask it again in different words.",
+            "Compare the two answers. Are they the same? Where do they differ?",
+            "Write one sentence in your journal: ‘What this tells me about how AI works.’"
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 1 checklist",
+          "text": "I remember that AI predicts likely words. I do not treat it as a person, a teacher or an expert. I treat its answer as a draft to check."
+        }
+      ]
+    },
+    {
+      "id": "habit-2",
+      "title": "Habit 2: Ask clear prompts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A **prompt** is what you type to the AI. The clearer your prompt, the more useful the answer. Think of giving instructions to a new classmate who knows nothing about your situation."
+        },
+        {
+          "type": "h3",
+          "text": "Four parts of a good prompt"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Part",
+            "What it means",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Goal",
+              "What do you want?",
+              "Explain how rainbows form."
+            ],
+            [
+              "Context",
+              "Who are you and what do you know?",
+              "I am in Class 8 and have studied reflection."
+            ],
+            [
+              "Format",
+              "How should the answer look?",
+              "Five short bullet points, then a one-line summary."
+            ],
+            [
+              "Limits",
+              "Any rules or boundaries?",
+              "Use simple words and no more than 100 words."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Weak prompt and strong prompt"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Weak prompt",
+            "Strong prompt"
+          ],
+          "rows": [
+            [
+              "Tell me about photosynthesis.",
+              "I am in Class 8. Explain photosynthesis in five short bullet points using simple words. End with one question I can use to test myself."
+            ],
+            [
+              "Help with my project.",
+              "I am making a Class 7 science project on saving water at home. Suggest five simple experiments I can do with household items, and say what I need for each."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Improve the answer, not only the question"
+        },
+        {
+          "type": "p",
+          "text": "You can reply to the AI like a conversation. Try follow-ups such as ‘Make it simpler’, ‘Give me an example from India’, ‘Which part are you least sure about?’ or ‘Show how you got that’."
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Pick a topic from your textbook.",
+            "Write a weak prompt and a strong prompt using Goal, Context, Format and Limits.",
+            "Compare the answers. Which one helped you more, and why?"
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 2 checklist",
+          "text": "I state my goal, my class or level, the format I want and any limits. I improve with follow-up questions. I never include personal details in a prompt."
+        }
+      ]
+    },
+    {
+      "id": "habit-3",
+      "title": "Habit 3: Check the facts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AI can sound sure and be wrong. Checking is not an insult to the tool. It is a normal part of using it, just like checking a calculator's answer when the result looks strange."
+        },
+        {
+          "type": "h3",
+          "text": "What to check most carefully"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Numbers, dates, names and places.",
+            "Quotes and book titles. These are often invented.",
+            "Anything about health, law, money or safety.",
+            "Anything you plan to hand in or share."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "A simple four-step check"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Spot the claims.** Underline the facts in the answer.",
+            "**Find a reliable source.** Use your textbook, NCERT, an official website, a library book or a teacher.",
+            "**Compare.** Does the source agree? If not, trust the source and tell the AI it was wrong.",
+            "**Record it.** Write what you checked in your fact-check log."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Your fact-check log"
+        },
+        {
+          "type": "p",
+          "text": "A fact-check log is a small table you keep for each AI session. It trains your mind to question before you trust."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Claim from AI",
+            "Source I checked",
+            "Right, partly right or wrong?",
+            "What I learned"
+          ],
+          "rows": [
+            [
+              "The Great Wall of China is visible from the Moon.",
+              "A science website and my teacher",
+              "Wrong",
+              "It is a common myth. It is hard to see even from low orbit."
+            ],
+            [
+              "(your claim)",
+              "(your source)",
+              "(your verdict)",
+              "(your note)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warn",
+          "title": "Ask for sources, then check them",
+          "text": "If the AI gives a link or a book name, open it. Some sources do not exist. A real source is one you can find yourself."
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Ask an AI for three facts about your city.",
+            "Check each one with a reliable source.",
+            "Fill in a fact-check log row for each fact."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 3 checklist",
+          "text": "I check numbers, names, quotes and anything important. I use a source I can find myself. I keep a fact-check log."
+        }
+      ]
+    },
+    {
+      "id": "habit-4",
+      "title": "Habit 4: Spot bias and think about fairness",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Bias** means an unfair lean in one direction. AI learns from data created by people, so it can pick up the unfair patterns that are in that data."
+        },
+        {
+          "type": "h3",
+          "text": "How bias gets in"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Missing voices.** If most of the text or pictures come from one group, others are under-represented.",
+            "**Old patterns.** If past decisions were unfair, the AI may copy them.",
+            "**Narrow testing.** A tool tested on only a few kinds of people may fail for others."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Everyday examples"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A picture tool that shows only one kind of person when you ask for ‘a doctor’ or ‘a scientist’.",
+            "A voice tool that understands some accents better than others.",
+            "A story generator that always gives the same roles to boys and girls."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Garbage in, garbage out",
+          "text": "If the information that goes into an AI is one-sided or poor, what comes out will be too. That is why people need to check."
+        },
+        {
+          "type": "h3",
+          "text": "How to respond"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Notice.** Ask yourself whose voices or faces are missing.",
+            "**Test.** Ask the same question in a few different ways and compare.",
+            "**Ask for variety.** Ask the AI to include different people, places and views.",
+            "**Keep humans in charge.** Never let AI alone decide something that affects people, such as marks, selection or punishment.",
+            "**Speak up.** Tell your teacher if a tool treats someone unfairly."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Ask an AI to write a short story about a doctor, an engineer and a chef.",
+            "Look at who it chose for each role.",
+            "Ask it to rewrite the story with different choices. What changed?"
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 4 checklist",
+          "text": "I ask whose voices might be missing. I test more than once. I do not let AI alone make decisions about people."
+        }
+      ]
+    },
+    {
+      "id": "habit-5",
+      "title": "Habit 5: Protect your privacy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you type into an AI tool, your words may be stored, reviewed or used to improve the service. You cannot take them back. The safest habit is to keep personal details out in the first place."
+        },
+        {
+          "type": "h3",
+          "text": "Never type these into an AI tool"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Do not share",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Full name together with school, class or address",
+              "It tells strangers who and where you are."
+            ],
+            [
+              "Phone number, email, photos of yourself or friends",
+              "They can be misused or copied."
+            ],
+            [
+              "Passwords, OTPs, PINs, card or bank details",
+              "Anyone who has them can take control. No real bank, school or company asks for your OTP or PIN."
+            ],
+            [
+              "Private things about friends or family",
+              "It is not your information to share."
+            ],
+            [
+              "Your exact location or daily routine",
+              "It can be used to find you."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Safer ways to ask"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Instead of this",
+            "Try this"
+          ],
+          "rows": [
+            [
+              "My name is Riya Sharma from ABC School, Banjara Hills. Help me write to my teacher.",
+              "Help me write a polite note to my teacher asking for extra time."
+            ],
+            [
+              "My friend Arjun is failing maths and cries a lot. What do I tell him?",
+              "A friend is finding maths hard and feels upset. How can I support him?"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Check before you send",
+          "text": "The Safe AI checker in **My Tools** reads a sentence and tells you if it is safe, needs rewording or should not be sent at all. It works inside your browser, so nothing you type there is sent anywhere."
+        },
+        {
+          "type": "callout",
+          "kind": "warn",
+          "title": "If you already shared something",
+          "text": "Tell a parent or teacher at once. Change the password or PIN straight away. If someone is threatening or tricking you online, do not reply, save the evidence and report it. In India you can use the National Cyber Crime Reporting Portal (cybercrime.gov.in) or the helpline 1930. Children can call CHILDLINE 1098."
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Write three sentences you might send to an AI.",
+            "Underline any personal detail in each one.",
+            "Rewrite them with the details removed, then run both versions through the Safe AI checker."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 5 checklist",
+          "text": "I keep names, numbers, photos, places and secrets out of prompts. I ask: would I be fine if a stranger read this? I tell an adult if something goes wrong."
+        }
+      ]
+    },
+    {
+      "id": "habit-6",
+      "title": "Habit 6: Learn with AI, do not copy from it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The point of school is to build your own mind. If AI does your thinking, you finish the homework but lose the learning. Used well, AI is a patient tutor. Used badly, it is a shortcut that hurts you."
+        },
+        {
+          "type": "h3",
+          "text": "Tutor use and copy use"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Good use (learning)",
+            "Poor use (copying)"
+          ],
+          "rows": [
+            [
+              "Explain this topic in a simpler way.",
+              "Write my essay."
+            ],
+            [
+              "Quiz me on Chapter 4, then tell me what I got wrong.",
+              "Give me the answers to tomorrow's test."
+            ],
+            [
+              "Here is my paragraph. What could make it clearer?",
+              "Rewrite my whole assignment so it looks like I wrote it."
+            ],
+            [
+              "Give me a hint for this maths step, not the answer.",
+              "Solve all these sums."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why copying does not work"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**You do not learn.** The test and the real world still need your own understanding.",
+            "**It is dishonest.** Handing in AI work as your own breaks school rules.",
+            "**It can be caught.** Teachers know your voice, and tools that check for AI writing exist.",
+            "**It may be wrong.** You would be handing in mistakes with your name on them."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "A fair way to use AI for schoolwork"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Follow your teacher's rules.** If you are not sure, ask first.",
+            "**Do the thinking first.** Try the task yourself, then ask AI for help where you are stuck.",
+            "**Write the final work yourself,** in your own words.",
+            "**Say when you used AI.** A short note such as ‘I used AI to quiz myself and to check my spelling’ is honest and often welcome.",
+            "**Keep your journal.** Write what you learned, not only what the AI said."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Try it"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Pick a chapter you are studying.",
+            "Ask the AI to quiz you with five questions, one at a time.",
+            "Answer each question yourself before it replies, and note your score.",
+            "Ask it to explain the ones you missed in simpler words."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Habit 6 checklist",
+          "text": "I try first, then ask. I use AI to understand and practise. I write my own final work and I say when AI helped."
+        }
+      ]
+    },
+    {
+      "id": "classroom",
+      "title": "Using AI in the classroom, together",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In a classroom, AI works best when everyone follows the same simple rules. These are the ideas behind the brAIght classroom programme, which is co-led with your own teacher."
+        },
+        {
+          "type": "h3",
+          "text": "A traffic-light guide"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Colour",
+            "What it means",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Green: go",
+              "Safe and helpful",
+              "Quizzing yourself, getting a topic explained, checking spelling, brainstorming ideas."
+            ],
+            [
+              "Amber: slow down",
+              "Allowed with your teacher's permission, and with checking",
+              "Summaries of long text, ideas for a project, help with a draft you wrote yourself."
+            ],
+            [
+              "Red: stop",
+              "Not allowed",
+              "Handing in AI work as your own, sharing personal details, making fake pictures or messages about a real person, using AI in an exam."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Class agreements to try"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Only age-appropriate tools that the school approves.",
+            "No personal information is typed into any AI tool.",
+            "Everyone keeps a fact-check log and a short journal.",
+            "If a tool says something strange or unkind, tell the teacher.",
+            "Sessions work without internet too, with printed activities and discussion."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Parents and school",
+          "text": "Good programmes send a short note to parents, take consent before any photos or student work are shared, and keep the teacher in charge of the class at all times."
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "Your journal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A journal helps you notice what you are learning. After each session, write a few lines. Short is fine."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What did I ask the AI today, and why?",
+            "What did it get right? What did it get wrong?",
+            "Which habit did I use best? Which one do I need to practise?",
+            "What is one thing I understood myself, without AI?",
+            "What will I do differently next time?"
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Make it a habit",
+          "text": "Two minutes at the end of each session is enough. Over eight weeks you will see how much your questions improve."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "An eight-week plan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The brAIght classroom programme runs for eight weekly sessions of about 60 minutes. You can also follow this plan on your own, one step a week."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Week",
+            "Focus",
+            "What you do"
+          ],
+          "rows": [
+            [
+              "1",
+              "How AI works",
+              "Play the predict-the-next-word game. Ask one question twice and compare the answers."
+            ],
+            [
+              "2",
+              "Clear prompts",
+              "Turn three weak prompts into strong ones using Goal, Context, Format and Limits."
+            ],
+            [
+              "3",
+              "Checking facts",
+              "Check five AI claims with reliable sources. Start your fact-check log."
+            ],
+            [
+              "4",
+              "Bias and fairness",
+              "Test an AI with the same question in different ways. Discuss who is missing."
+            ],
+            [
+              "5",
+              "Privacy",
+              "Sort sentences into safe and unsafe. Rewrite the unsafe ones. Try the Safe AI checker."
+            ],
+            [
+              "6",
+              "Learning, not copying",
+              "Use AI as a quiz partner. Practise saying how you used AI."
+            ],
+            [
+              "7",
+              "Project work",
+              "Teams plan and build a small project that uses all six habits."
+            ],
+            [
+              "8",
+              "Showcase",
+              "Present your project and your fact-check log to the class, teacher and guests."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Project ideas",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Myth buster poster:** collect five common myths, ask AI about each, check them with sources, and show what you found.",
+            "**Fair or not?** test an AI picture or story tool with different prompts, record what you notice and present a fair-use guide.",
+            "**Safe prompt cards:** make a deck of cards with unsafe and safe versions of prompts for younger students.",
+            "**Class AI charter:** write a one-page set of rules for using AI in your class, based on the traffic-light guide.",
+            "**Study buddy plan:** design a week of tutor-style prompts for one subject, and track how your scores change."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Show your process",
+          "text": "Marks and applause go to the thinking, not the polish. Show your prompts, your checks and your changes, not only the final result."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Word",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Artificial intelligence (AI)",
+              "Computer systems that do tasks that normally need human thinking, such as understanding language or recognising pictures."
+            ],
+            [
+              "Generative AI",
+              "AI that creates new content, such as text, pictures, audio or code."
+            ],
+            [
+              "Large language model (LLM)",
+              "The kind of AI behind chatbots. It learns patterns in text and predicts what comes next."
+            ],
+            [
+              "Prompt",
+              "The question or instruction you give to an AI."
+            ],
+            [
+              "Token",
+              "A small piece of text, often part of a word, that an AI reads and writes."
+            ],
+            [
+              "Hallucination",
+              "A confident answer that is invented or wrong."
+            ],
+            [
+              "Bias",
+              "An unfair lean, often caused by missing or one-sided data."
+            ],
+            [
+              "Privacy",
+              "Your right to keep personal information to yourself."
+            ],
+            [
+              "Fact-check log",
+              "A table where you record what you checked, where, and what you found."
+            ],
+            [
+              "Plagiarism",
+              "Presenting someone else's work, or an AI's work, as your own."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "blocks": [
+        {
+          "type": "qa",
+          "items": [
+            {
+              "q": "Is it wrong to use AI for homework?",
+              "a": "Not if you follow your teacher's rules and use it to learn: explaining, quizzing and giving feedback. It is wrong to hand in AI work as your own."
+            },
+            {
+              "q": "Can I hide it if AI wrote part of my work?",
+              "a": "Do not try. Write your own work and say how AI helped. Honesty is the simplest rule."
+            },
+            {
+              "q": "Why did the AI give me a different answer to the same question?",
+              "a": "It builds answers by choosing likely words, so it can vary each time. That is another reason to check facts."
+            },
+            {
+              "q": "Is it safe to tell an AI about my feelings?",
+              "a": "It can feel easy, but an AI is not a person and cannot truly help in a crisis. Talk to a parent, teacher, counsellor or friend too. If you or someone else is in danger, get help right away. In India you can call Tele-MANAS on 14416 (free, 24x7)."
+            },
+            {
+              "q": "What if a friend shares a fake picture or message made with AI?",
+              "a": "Do not forward it. Tell a trusted adult. Fake pictures and messages about real people can hurt them and can be reported."
+            },
+            {
+              "q": "Which AI tool should I use?",
+              "a": "Use only the tools that your school or parents have approved for your age. The habits in this course work with any tool."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Check yourself and what next",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Answer these without looking, then open each one to check."
+        },
+        {
+          "type": "qa",
+          "items": [
+            {
+              "q": "Name the six safe AI habits.",
+              "a": "Know how AI works, ask clear prompts, check the facts, spot bias, protect your privacy, and learn with AI instead of copying."
+            },
+            {
+              "q": "What are the four parts of a good prompt?",
+              "a": "Goal, Context, Format and Limits."
+            },
+            {
+              "q": "What is a hallucination?",
+              "a": "A confident answer that is invented or wrong."
+            },
+            {
+              "q": "Name three things you should never type into an AI tool.",
+              "a": "Any three of: passwords, OTPs, PINs, bank or card details, your address, phone number, photos, or private things about other people."
+            },
+            {
+              "q": "What is one fair way to use AI for homework?",
+              "a": "Try the task yourself first, use AI to explain or quiz you, write your own final work, follow your teacher's rules, and say that you used AI."
+            },
+            {
+              "q": "Why can AI be biased?",
+              "a": "It learns from data made by people, and that data can be one-sided, old or missing some groups."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Keep going",
+          "text": "Practise one habit a week. Then try the brAIght Gen AI for Starters and CBSE AI courses when you are ready for the next step, and use the Safe AI checker in My Tools whenever you are unsure."
+        },
+        {
+          "type": "h3",
+          "text": "Where to read more"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "CBSE Academic circulars and curriculum pages: cbseacademic.nic.in",
+            "NCERT textbooks: ncert.nic.in",
+            "IndiaAI portal: indiaai.gov.in",
+            "Report online crime: cybercrime.gov.in, or call 1930. CHILDLINE: 1098."
+          ]
+        }
+      ]
+    }
+  ]
+}
