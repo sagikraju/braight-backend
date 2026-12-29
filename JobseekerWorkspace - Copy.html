@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jobseeker Workspace — brAIght</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z' stroke='%237A9471' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 20.5L18 25.5L27.5 14' stroke='%23C89B5C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D; --mk1:#7A9471; --mk2:#C89B5C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --mk1:#9CB79A; --mk2:#D9B77C;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA; --mk1:#9CB79A; --mk2:#D9B77C;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand { display:inline-flex; align-items:center; gap:9px; }
+.brand .ai { color:var(--moss); }
+.auth-head .mark { display:block; margin:0 auto 14px; }
+header nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; align-items:center; }
+header nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+header nav a:hover { color:var(--navy); }
+.logout-btn { background:transparent; border:1px solid var(--border); color:var(--text); padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-family:inherit; font-size:14px; }
+.logout-btn:hover { background:var(--border); }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(30px,4.8vw,44px); line-height:1.12; }
+h2 { font-size:clamp(22px,3vw,28px); line-height:1.2; }
+h3 { font-size:17px; line-height:1.3; }
+.lede { font-size:clamp(16px,2vw,18px); color:var(--sub); max-width:64ch; margin:14px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+
+main { min-height:60vh; }
+.hero { padding:56px 0 36px; }
+.block { padding:34px 0; border-top:1px solid var(--border); }
+.block-head { margin-bottom:20px; }
+.block-head p { color:var(--sub); margin:6px 0 0; max-width:70ch; }
+
+/* program at a glance */
+.facts { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin-top:28px; }
+.fact { display:flex; flex-direction:column; gap:2px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 18px; }
+.fact-label { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); }
+.fact-value { font-size:15px; color:var(--text); }
+
+/* project themes */
+.themes { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.theme { display:flex; flex-direction:column; gap:6px; background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--accent,var(--amber)); border-radius:12px; padding:18px 20px; }
+.theme:nth-child(1) { --accent:var(--amber); }
+.theme:nth-child(2) { --accent:var(--navy-soft); }
+.theme:nth-child(3) { --accent:var(--moss); }
+.theme:nth-child(4) { --accent:var(--amber); }
+.theme:nth-child(5) { --accent:var(--navy-soft); }
+.theme:nth-child(6) { --accent:var(--moss); }
+.theme p { margin:0; color:var(--sub); }
+
+.steps, .grid { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.card { display:flex; flex-direction:column; gap:6px; height:100%; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 18px 16px; text-decoration:none; color:inherit; }
+a.card:hover { border-color:var(--amber); }
+a.card:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.card p { margin:0; color:var(--sub); font-size:14.5px; flex:1; }
+.card.soon { background:transparent; border-style:dashed; }
+.tag { align-self:flex-start; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+.num { align-self:flex-start; width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--bg); display:inline-flex; align-items:center; justify-content:center; font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:15px; }
+.status { font-size:13px; font-weight:600; color:var(--label); margin-top:8px; }
+.status.link { color:var(--navy); border-bottom:2px solid var(--amber); align-self:flex-start; }
+
+.progress-card, .help-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px 24px; }
+.bar { height:8px; background:var(--border); border-radius:999px; overflow:hidden; margin:0 0 6px; }
+.bar > span { display:block; height:100%; width:0; background:var(--moss); transition:width .25s ease; }
+.progress-label { font-size:14px; color:var(--sub); margin:0 0 4px; }
+.group-title { font-size:12.5px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--label); margin:18px 0 6px; }
+.check { display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer; font-size:15.5px; }
+.check input, .chip input { accent-color:var(--moss); flex-shrink:0; }
+.check input { margin-top:5px; width:16px; height:16px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; padding:6px 14px; cursor:pointer; font-size:14.5px; background:var(--bg); }
+.chip:has(input:checked) { background:var(--navy); color:var(--bg); border-color:var(--navy); }
+.note { font-size:13px; color:var(--sub); margin:14px 0 0; }
+.help-card p { margin:0; color:var(--sub); }
+.help-card a { color:var(--navy); font-weight:600; border-bottom:2px solid var(--amber); text-decoration:none; }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; margin-top:20px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+@media (max-width:560px) {
+  .hero { padding:36px 0 24px; }
+  .steps, .grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+  <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="20.5" r="1.6" style="fill:var(--mk2)"/><circle cx="27.5" cy="14" r="1.6" style="fill:var(--mk2)"/>
+  <path d="M18 25.5V30" style="stroke:var(--mk1)" stroke-width="1.6" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" style="fill:var(--mk1)"/>
+</svg><span>br<span class="ai">AI</span>ght</span></a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="insights.html">Data Insights</a>
+      <button type="button" class="logout-btn" id="logout-btn">Log Out</button>
+    </nav>
+  </div>
+</header>
+
+<div class="user-layout">
+  <aside id="user-nav"></aside>
+  <main id="app">
+    <div class="wrap"><p class="lede">Loading your workspace…</p></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Safe, smart AI for teens</div>
+    <div>sagikraju@braight.in<br>+91 99084 20198 &middot; Hyderabad, India</div>
+  </div>
+</footer>
+
+<script src="user-nav.js?v=4"></script>
+<script src="admin-session.js?v=3"></script>
+<script src="task-popup.js?v=2"></script>
+<script>
+/* ------------------------------------------------------------------
+   Page content: edit the text, links and items here.
+   - An item with a "url" becomes a link (http(s) links open in a new tab).
+   - An item without a "url" shows as "Coming soon".
+------------------------------------------------------------------- */
+const PAGE = {
+  "slug": "jobseeker",
+  "label": "Jobseeker",
+  "intro": "Build one complete, portfolio-ready project by applying Python, visualization, modeling and generative AI to real datasets.",
+  "glance": [
+    {
+      "label": "For",
+      "value": "Freshers and job seekers · no prior AI experience needed"
+    },
+    {
+      "label": "Duration",
+      "value": "8 weekly sessions · 60–90 minutes each"
+    },
+    {
+      "label": "Format",
+      "value": "Hands-on and project-based · build a real portfolio"
+    },
+    {
+      "label": "Mentorship",
+      "value": "Led by an industry practitioner with 22+ years in data and AI"
+    },
+    {
+      "label": "Next cohort",
+      "value": "This month"
+    }
+  ],
+  "path": {
+    "heading": "How it works",
+    "intro": "Built on real industry tools. Four steps from raw data to insights, then your portfolio project.",
+    "steps": [
+      {
+        "title": "Analyze with Python",
+        "desc": "Work with real datasets using Python, the same language used in professional data science."
+      },
+      {
+        "title": "Visualize",
+        "desc": "Turn raw data into clear visualizations that reveal patterns and trends."
+      },
+      {
+        "title": "Model",
+        "desc": "Build simple predictive models to forecast trends and simulate scenarios."
+      },
+      {
+        "title": "Generate insights with Claude and generative AI",
+        "desc": "Use AI tools to summarize findings, generate recommendations and communicate insights clearly, and check what they tell you."
+      },
+      {
+        "title": "Finish your portfolio project",
+        "desc": "Complete one real, demonstrable data and AI project for your resume and interviews."
+      }
+    ]
+  },
+  "groups": [
+    {
+      "heading": "Program materials",
+      "intro": "Your resources will appear here as the program runs.",
+      "items": [
+        {
+          "title": "Notebooks and datasets",
+          "desc": "Practice notebooks and the data used in each session.",
+          "tag": "Practice"
+        },
+        {
+          "title": "Session slides and recordings",
+          "desc": "Revisit anything you missed or want to review.",
+          "tag": "Slides"
+        },
+        {
+          "title": "Portfolio project brief",
+          "desc": "What to build, and how your project will be reviewed.",
+          "tag": "Guide"
+        },
+        {
+          "title": "Portfolio guide",
+          "desc": "How to present your project on your resume and in interviews.",
+          "tag": "Career"
+        }
+      ]
+    },
+    {
+      "heading": "Learn more, free",
+      "intro": "Well-known free tutorials to practice between sessions.",
+      "items": [
+        {
+          "title": "Kaggle Learn",
+          "desc": "Short, hands-on courses in Python, pandas, visualization and machine learning.",
+          "tag": "Courses",
+          "url": "https://www.kaggle.com/learn"
+        },
+        {
+          "title": "pandas: getting started",
+          "desc": "The official introduction to working with tables of data in Python.",
+          "tag": "Python",
+          "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+        },
+        {
+          "title": "Matplotlib tutorials",
+          "desc": "Official guides for building charts step by step.",
+          "tag": "Visualize",
+          "url": "https://matplotlib.org/stable/tutorials/index.html"
+        },
+        {
+          "title": "scikit-learn tutorials",
+          "desc": "Official walkthroughs for building simple predictive models.",
+          "tag": "Model",
+          "url": "https://scikit-learn.org/stable/tutorial/index.html"
+        }
+      ]
+    },
+    {
+      "heading": "Data and AI tools",
+      "intro": "Sources and guides for your project and your day-to-day work with AI.",
+      "items": [
+        {
+          "title": "Our World in Data",
+          "desc": "Free charts and datasets on many topics.",
+          "tag": "Data",
+          "url": "https://ourworldindata.org"
+        },
+        {
+          "title": "Prompting guide for Claude",
+          "desc": "How to write clear, effective prompts for better answers.",
+          "tag": "AI",
+          "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+        }
+      ]
+    }
+  ],
+  "progress": {
+    "heading": "My progress",
+    "intro": "Tick each item as you finish it.",
+    "groups": [
+      {
+        "title": "Milestones",
+        "prefix": "milestone",
+        "items": [
+          "I analyzed a real dataset with Python",
+          "I built clear visualizations",
+          "I built a simple predictive model",
+          "I used AI tools to generate insights and recommendations",
+          "I chose my project topic",
+          "I finished my portfolio project",
+          "I added it to my resume and portfolio"
+        ]
+      },
+      {
+        "title": "Sessions I have completed",
+        "prefix": "session",
+        "chips": true,
+        "items": [
+          "Session 1",
+          "Session 2",
+          "Session 3",
+          "Session 4",
+          "Session 5",
+          "Session 6",
+          "Session 7",
+          "Session 8"
+        ]
+      }
+    ]
+  },
+  "help": "Questions? Reach your mentor or write to us at"
+};
+
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+function norm(t) { return String(t || '').toLowerCase().replace(/\s+/g, ''); }
+function isExternal(url) { return /^https?:/i.test(url || ''); }
+
+function linkAttrs(item) {
+  if (!item.url) return '';
+  return ' href="' + esc(item.url) + '"' + (isExternal(item.url) ? ' target="_blank" rel="noopener noreferrer"' : '');
+}
+function statusHtml(item) {
+  if (!item.url) return '<span class="status">Coming soon</span>';
+  return '<span class="status link">' + (isExternal(item.url) ? 'Open site ↗' : 'Open →') + '</span>';
+}
+
+function factsHtml(items) {
+  return '<div class="facts">' + items.map(function (f) {
+    return '<div class="fact"><span class="fact-label">' + esc(f.label) + '</span><span class="fact-value">' + esc(f.value) + '</span></div>';
+  }).join('') + '</div>';
+}
+function themeCard(t) {
+  return '<li class="theme"><span class="tag">' + esc(t.tag) + '</span><h3>' + esc(t.title) + '</h3><p>' + esc(t.desc) + '</p></li>';
+}
+function stepItem(s, i) {
+  const el = s.url ? 'a' : 'div';
+  return '<li><' + el + ' class="card' + (s.url ? '' : ' soon') + '"' + linkAttrs(s) + '>' +
+    '<span class="num">' + (i + 1) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
+    statusHtml(s) + '</' + el + '></li>';
+}
+function resourceCard(r) {
+  const el = r.url ? 'a' : 'div';
+  return '<li><' + el + ' class="card' + (r.url ? '' : ' soon') + '"' + linkAttrs(r) + '>' +
+    (r.tag ? '<span class="tag">' + esc(r.tag) + '</span>' : '') +
+    '<h3>' + esc(r.title) + '</h3><p>' + esc(r.desc) + '</p>' + statusHtml(r) + '</' + el + '></li>';
+}
+function blockHead(heading, intro) {
+  return '<div class="block-head"><h2>' + esc(heading) + '</h2>' + (intro ? '<p>' + esc(intro) + '</p>' : '') + '</div>';
+}
+
+function render(user) {
+  const name = String(user.firstName || user.username || '').trim();
+  let html = '<div class="wrap">' +
+    '<div class="hero"><div class="kicker">' + esc(PAGE.label) + ' Workspace</div>' +
+    '<h1>Welcome, ' + esc(name) + '</h1><p class="lede">' + esc(PAGE.intro) + '</p>' +
+    factsHtml(PAGE.glance) + '</div>';
+
+  if (PAGE.themes) {
+    html += '<section class="block">' + blockHead(PAGE.themes.heading, PAGE.themes.intro) +
+      '<ul class="themes">' + PAGE.themes.items.map(themeCard).join('') + '</ul></section>';
+  }
+
+  html += '<section class="block">' + blockHead(PAGE.path.heading, PAGE.path.intro) +
+    '<ol class="steps">' + PAGE.path.steps.map(stepItem).join('') + '</ol></section>';
+
+  PAGE.groups.forEach(function (g) {
+    html += '<section class="block">' + blockHead(g.heading, g.intro) +
+      '<ul class="grid">' + g.items.map(resourceCard).join('') + '</ul></section>';
+  });
+
+  html += '<section class="block">' + blockHead(PAGE.progress.heading, PAGE.progress.intro) +
+    '<div class="progress-card">' +
+    '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress"><span id="progress-bar"></span></div>' +
+    '<p class="progress-label" id="progress-label"></p>' +
+    '<div id="progress-list"></div>' +
+    '<p class="note" id="progress-note"></p></div></section>';
+
+  html += '<section class="block"><div class="help-card"><p>' + esc(PAGE.help) +
+    ' <a href="mailto:sagikraju@braight.in">sagikraju@braight.in</a>.</p></div></section></div>';
+
+  document.getElementById('app').innerHTML = html;
+  setupProgress(user);
+}
+
+function setupProgress(user) {
+  const list = document.getElementById('progress-list');
+  const bar = document.getElementById('progress-bar');
+  const label = document.getElementById('progress-label');
+  const note = document.getElementById('progress-note');
+  const groups = PAGE.progress.groups;
+  const SAVED_NOTE = 'Your progress is saved to your account.';
+  let total = 0;
+  groups.forEach(function (g) { total += g.items.length; });
+
+  list.innerHTML = groups.map(function (g) {
+    const rows = g.items.map(function (t, i) {
+      const input = '<input type="checkbox" disabled data-key="' + esc(g.prefix + ':' + (i + 1)) + '">';
+      return g.chips
+        ? '<label class="chip">' + input + '<span>' + esc(t) + '</span></label>'
+        : '<label class="check">' + input + '<span>' + esc(t) + '</span></label>';
+    }).join('');
+    return '<div class="group-title">' + esc(g.title) + '</div>' + (g.chips ? '<div class="chips">' + rows + '</div>' : rows);
+  }).join('');
+
+  function boxes() { return list.querySelectorAll('input[type="checkbox"]'); }
+  function say(msg) { note.textContent = msg; }
+  function update() {
+    const n = list.querySelectorAll('input:checked').length;
+    const pct = Math.round(n / total * 100);
+    bar.style.width = pct + '%';
+    bar.parentElement.setAttribute('aria-valuenow', pct);
+    label.textContent = n + ' of ' + total + ' done (' + pct + '%)';
+  }
+
+  // Save each tick to the database as it happens; put the box back if saving fails.
+  list.addEventListener('change', async function (e) {
+    const box = e.target;
+    if (!box || !box.matches('input[type="checkbox"]')) return;
+    const wanted = box.checked;
+    update();
+    try {
+      const res = await AppSession.apiFetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item_key: box.dataset.key, done: wanted })
+      });
+      if (AppSession.isEnded()) return;
+      if (!res.ok) throw new Error('save failed');
+      say(SAVED_NOTE);
+    } catch (err) {
+      if (AppSession.isEnded()) return;
+      box.checked = !wanted;
+      update();
+      say('We could not save that change. Please check your connection and try again.');
+    }
+  });
+
+  update();
+  // Load what was saved earlier. The boxes stay disabled until then so a tick can't be overwritten.
+  (async function loadSaved() {
+    try {
+      const res = await AppSession.apiFetch('/api/progress');
+      if (AppSession.isEnded()) return;
+      if (!res.ok) throw new Error('load failed');
+      const data = await res.json();
+      const saved = {};
+      (data.items || []).forEach(function (k) { saved[k] = true; });
+      boxes().forEach(function (b) { b.checked = !!saved[b.dataset.key]; });
+      update();
+      say(SAVED_NOTE);
+      if (data.cohort && data.cohort.name) {
+        const facts = document.querySelector('.facts');
+        if (facts) facts.insertAdjacentHTML('beforeend',
+          '<div class="fact"><span class="fact-label">Your cohort</span><span class="fact-value">' + esc(data.cohort.name) + '</span></div>');
+      }
+    } catch (err) {
+      if (AppSession.isEnded()) return;
+      say('We could not load your saved progress, so changes may not be saved right now.');
+    }
+    boxes().forEach(function (b) { b.disabled = false; });
+  })();
+}
+
+(function () {
+  const app = document.getElementById('app');
+  // Fail closed: never show the workspace without the session script.
+  if (typeof AppSession === 'undefined') {
+    app.innerHTML = '<div class="wrap"><p class="lede">The session script (admin-session.js) did not load or is out of date. Please refresh the page (Ctrl+F5) or contact the administrator.</p></div>';
+    return;
+  }
+  const user = AppSession.init({
+    requireAdmin: false,
+    // Called when the session times out or is rejected by the server: wipe what's on screen.
+    onSessionEnd: function () {
+      app.innerHTML = '<div class="wrap"><p class="lede">Session ended.</p></div>';
+    }
+  });
+  if (!user) return;   // not logged in: already redirected to Login.html
+
+  // This page is for one user type; Workspace.html sends everyone to the right page.
+  if (norm(user.userType) !== PAGE.slug) { window.location.replace('Workspace.html'); return; }
+
+  document.getElementById('logout-btn').addEventListener('click', function () { AppSession.logout(); });
+  render(user);
+})();
+</script>
+<script src="assistant.js?v=1" defer></script>
+</body>
+</html>

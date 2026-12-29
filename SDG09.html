@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SDG 9: Industry, Innovation and Infrastructure — brAIght</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#17324F; --navy-soft:#2B4A6B; --label:#8793A3; --border:#DCE3EC;
+  --bg:#FFFFFF; --panel:#FBFCFD; --icon:#A9B9C9; --moss:#7A9471; --amber:#C89B5C;
+  --text:#2B3A4A; --sub:#5B6B7D;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+    --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#EAF0F7; --navy-soft:#C9D8E6; --label:#92A0B2; --border:#2C3C4E;
+  --bg:#101823; --panel:#141E2B; --icon:#5E7187; --text:#E4EAF1; --sub:#AEBBCA;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Source Sans 3',Arial,sans-serif; line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; }
+.brand { font-family:'Source Serif 4',Georgia,serif; font-weight:700; font-size:22px; text-decoration:none; color:var(--navy); }
+.brand .ai { color:var(--moss); }
+nav { display:flex; gap:22px; flex-wrap:wrap; font-size:14px; }
+nav a { text-decoration:none; color:var(--sub); padding:4px 0; border-bottom:2px solid transparent; }
+nav a.on { color:var(--navy); border-bottom-color:var(--amber); }
+
+.page { display:none; }
+.page.active { display:block; }
+
+h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); margin:0; letter-spacing:-0.01em; }
+h1 { font-size:clamp(32px,5.2vw,50px); line-height:1.1; }
+h2 { font-size:clamp(22px,3vw,30px); line-height:1.18; margin-bottom:6px; }
+h3 { font-size:17px; line-height:1.3; margin:0; }
+.lede { font-size:clamp(16px,2vw,19px); color:var(--sub); max-width:60ch; margin:16px 0 0; }
+.kicker { color:var(--label); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+
+.hero { padding:56px 0 40px; }
+.tag { font-family:'Source Serif 4',Georgia,serif; font-style:italic; color:var(--navy-soft); font-size:clamp(16px,2.1vw,20px); margin-top:12px; }
+
+section.block { padding:40px 0; border-top:1px solid var(--border); }
+
+.grid { display:grid; gap:18px; }
+.cols-2 { grid-template-columns:1fr 1fr; }
+.cols-3 { grid-template-columns:repeat(3,1fr); }
+.cols-4 { grid-template-columns:repeat(4,1fr); }
+.cols-5 { grid-template-columns:repeat(5,1fr); }
+.cols-6 { grid-template-columns:repeat(6,1fr); }
+
+.card {
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:22px 18px; text-align:center; text-decoration:none; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  min-height:150px;
+}
+.card:hover { border-color:var(--moss); }
+.card .icon { width:34px; height:34px; color:var(--icon); }
+.card .icon svg { width:100%; height:100%; display:block; }
+.card .glabel { font-size:11.5px; letter-spacing:0.06em; color:var(--label); font-weight:600; text-transform:uppercase; }
+.card .gtitle { font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--navy); font-size:16.5px; line-height:1.28; }
+
+.path-card { text-align:left; align-items:flex-start; gap:8px; padding:26px 22px; }
+.path-card .dot { width:12px; height:12px; border-radius:50%; background:var(--moss); margin-bottom:6px; }
+.path-card:nth-child(2) .dot { background:var(--amber); }
+.path-card:nth-child(3) .dot { background:var(--navy-soft); }
+.path-card p { margin:4px 0 10px; color:var(--sub); font-size:15px; }
+.go { font-weight:600; color:var(--navy); border-bottom:2px solid var(--amber); font-size:14px; }
+
+.field { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+.field .lab { color:var(--label); font-size:12px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; margin-bottom:4px; }
+.field p { margin:0; color:var(--text); font-size:15px; }
+
+ul.points { list-style:none; padding:0; margin:0; max-width:64ch; }
+ul.points li { position:relative; padding-left:22px; margin-bottom:12px; color:var(--text); }
+ul.points li::before { content:""; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:var(--amber); }
+
+.cta { background:var(--navy); color:#F3F6FA; border-radius:14px; padding:38px 32px; margin:8px 0 56px; }
+.cta h2 { color:#F3F6FA; }
+.cta p { color:#C7D4E3; max-width:56ch; margin:0 0 20px; }
+.btn { display:inline-block; background:var(--amber); color:#17324F; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:8px; }
+
+footer { border-top:1px solid var(--border); padding:30px 0 40px; color:var(--sub); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+footer b { color:var(--navy); }
+
+@media (max-width:860px) {
+  .cols-6, .cols-5, .cols-4, .cols-3, .cols-2 { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:520px) {
+  .cols-6, .cols-5, .cols-4, .cols-3, .cols-2 { grid-template-columns:1fr; }
+}
+
+.detail { padding:56px 0 60px; }
+.detail .goal-number { color:var(--label); font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.detail .goal-title { margin-bottom:16px; }
+.detail .goal-copy { max-width:72ch; }
+.detail .goal-copy p { color:var(--sub); font-size:17px; margin:0 0 18px; }
+.back { display:inline-block; margin-top:10px; color:var(--navy); font-weight:600; text-decoration:none; border-bottom:2px solid var(--amber); }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">br<span class="ai">AI</span>ght</a>
+    <nav>
+      <a href="index.html#/schools">Schools &amp; Students</a>
+      <a href="index.html#/freshers">Freshers &amp; Job Seekers</a>
+      <a href="SDG.html" class="on">SDG Goals</a>
+      <a href="insights.html">Data Insights</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <div class="wrap">
+    <div class="detail">
+      <div class="goal-number">SDG 9</div>
+      <h1 class="goal-title">Industry, Innovation and Infrastructure</h1>
+      <div class="goal-copy">
+        <p>Build resilient infrastructure, promote inclusive and sustainable industrialization, and foster innovation. Reliable infrastructure and technological capability are important foundations for economic activity and social development.</p>
+        <p>The goal encourages sustainable infrastructure, access to finance and technology, stronger research and innovation, and broader participation of smaller enterprises and developing economies in modern production systems.</p>
+      </div>
+            <section class="block" style="padding-top:28px;border-top:1px solid var(--border);">
+        <div class="kicker">Data Insights</div>
+        <h2>Latest on this Goal</h2>
+        <div class="grid cols-2" style="margin-top:16px;">
+          <div class="field"><p>Global seaborne trade hit a record 24.1 billion metric tons in 2024, even as key shipping routes face growing geopolitical disruption.</p></div>
+          <div class="field"><p>5G networks now reach 55% of the world&#x27;s population, but just 4% of people in low-income countries have any access to it.</p></div>
+          <div class="field"><p>Global R&amp;D spending rose to 1.92% of GDP by 2023, while many developing regions still invest less than 1%.</p></div>
+        </div>
+        <p style="margin-top:14px;font-size:13px;color:var(--label);">Source: <a href="https://unstats.un.org/sdgs/report/2026/Goal-09/" target="_blank" rel="noopener" style="color:var(--navy);border-bottom:1px solid var(--amber);text-decoration:none;">The Sustainable Development Goals Report 2026</a>, UN Department of Economic and Social Affairs.</p>
+      </section>
+      <a class="back" href="SDG.html">← Back to all SDG Goals</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>br<span class="ai" style="color:var(--moss)">AI</span>ght</b><br>Harnessing AI for Sustainable Development</div>
+    <div>sagikraju@braight.in<br>+91 99084 20198 &middot; Hyderabad, India</div>
+  </div>
+</footer>
+
+</body>
+</html>
