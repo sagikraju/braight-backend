@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap for https://braight.in
+  List ONLY public pages here. Do not add Login, NewUser, ResetPassword,
+  Cart, MyPayments, workspace or admin pages.
+  File names are case-sensitive on Netlify: make each <loc> match your actual file name.
+  Update <lastmod> whenever you change a page.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://braight.in/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://braight.in/Students.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://braight.in/Jobseekers.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!--
+    Add these when the pages exist and have real content:
+  <url>
+    <loc>https://braight.in/ForSchools.html</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://braight.in/DataInsights.html</loc>
+    <lastmod>2027-01-15</lastmod>
+    <priority>0.6</priority>
+  </url>
+  -->
+</urlset>

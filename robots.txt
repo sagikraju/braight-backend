@@ -1,0 +1,12 @@
+# robots.txt for https://braight.in
+# Public pages are open to search engines.
+# Admin pages are blocked from crawling. Login, cart, payment and workspace
+# pages carry a <meta name="robots" content="noindex"> tag instead (see head-tags.html),
+# so Google can read that tag and keep them out of results.
+
+User-agent: *
+Allow: /
+Disallow: /AdminHome.html
+Disallow: /admin
+
+Sitemap: https://braight.in/sitemap.xml

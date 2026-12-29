@@ -1,0 +1,164 @@
+<!--
+==========================================================================
+ brAIght – SEO, Open Graph and Twitter tags for each page
+==========================================================================
+ HOW TO USE
+ 1. Open each page and find its <head> ... </head> section.
+ 2. DELETE the page's existing <title> and any existing
+    <meta name="description"> (there must be only one of each).
+ 3. Paste the matching block below inside <head>, right after
+    <meta charset="UTF-8"> and <meta name="viewport" ...>.
+ 4. File names are case-sensitive on Netlify: if your file is
+    students.html rather than Students.html, fix the URLs in that block.
+
+ SOCIAL SHARING IMAGE (needed once for the whole site)
+ - Create one image: 1200 x 630 px, PNG or JPG, under 1 MB.
+   Contents: shield logo + "brAIght" + "Safe, smart AI for teens".
+ - Save it as  og-image.png  in the site's root folder (next to index.html).
+ - Optional: a separate image per page (og-students.png, etc.).
+==========================================================================
+-->
+
+
+<!-- ===================== index.html (Home) ===================== -->
+<title>brAIght | Safe, Smart AI for Teens – AI Courses in Hyderabad</title>
+<meta name="description" content="brAIght teaches teens to use AI safely and smartly. Hands-on Safe AI programs for schools and students in Hyderabad, plus AI and data skills for freshers.">
+<link rel="canonical" href="https://braight.in/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="brAIght">
+<meta name="theme-color" content="#0B2A5B">
+<link rel="icon" href="/favicon.png" type="image/png">
+
+<!-- Open Graph (WhatsApp, LinkedIn, Facebook previews) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brAIght">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://braight.in/">
+<meta property="og:title" content="brAIght – Safe, smart AI for teens">
+<meta property="og:description" content="Hands-on Safe AI programs for schools and teens in Hyderabad. Learn to use AI responsibly, creatively and safely.">
+<meta property="og:image" content="https://braight.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brAIght logo – Safe, smart AI for teens">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="brAIght – Safe, smart AI for teens">
+<meta name="twitter:description" content="Hands-on Safe AI programs for schools and teens in Hyderabad.">
+<meta name="twitter:image" content="https://braight.in/og-image.png">
+
+<!-- Structured data: tells Google brAIght is an educational organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "brAIght",
+  "url": "https://braight.in/",
+  "logo": "https://braight.in/logo.png",
+  "slogan": "Safe, smart AI for teens",
+  "description": "Safe AI education for teens and schools, and AI and data skills training for freshers.",
+  "email": "info@braight.in",
+  "areaServed": { "@type": "City", "name": "Hyderabad" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "ADD-LINKEDIN-PAGE-URL-HERE",
+    "ADD-INSTAGRAM-URL-HERE"
+  ]
+}
+</script>
+<!-- Until you have the LinkedIn/Instagram pages, delete the whole "sameAs" entry
+     (and the comma before it) so the JSON stays valid. -->
+
+
+<!-- ===================== Students.html (Safe AI for teens / schools) ===================== -->
+<title>Safe AI Course for Teens & Schools in Hyderabad | brAIght</title>
+<meta name="description" content="A hands-on Safe AI program for Grade 6–10 students: using generative AI responsibly, spotting deepfakes, protecting privacy and creating with AI.">
+<link rel="canonical" href="https://braight.in/Students.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brAIght">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://braight.in/Students.html">
+<meta property="og:title" content="Safe AI for Teens – brAIght school program">
+<meta property="og:description" content="Teach your students to use AI safely and smartly. Weekly hands-on sessions for schools in Hyderabad.">
+<meta property="og:image" content="https://braight.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brAIght Safe AI program for teens">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safe AI for Teens – brAIght school program">
+<meta name="twitter:description" content="Hands-on weekly sessions teaching teens to use AI safely and smartly.">
+<meta name="twitter:image" content="https://braight.in/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Safe AI for Teens",
+  "description": "A hands-on program teaching school students to use generative AI safely, responsibly and creatively.",
+  "provider": { "@type": "EducationalOrganization", "name": "brAIght", "url": "https://braight.in/" },
+  "educationalLevel": "Middle and high school",
+  "inLanguage": "en"
+}
+</script>
+
+
+<!-- ===================== Jobseekers.html (Freshers / job seekers) ===================== -->
+<title>AI & Data Analysis Course for Freshers in Hyderabad | brAIght</title>
+<meta name="description" content="Job-ready skills for freshers: Python data analysis, visualization, modeling and turning data into insights with Claude and generative AI tools.">
+<link rel="canonical" href="https://braight.in/Jobseekers.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brAIght">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://braight.in/Jobseekers.html">
+<meta property="og:title" content="AI & Data Skills for Freshers – brAIght">
+<meta property="og:description" content="Learn Python data analysis, visualization and modeling with generative AI. Practical, job-ready training in Hyderabad.">
+<meta property="og:image" content="https://braight.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brAIght AI and data program for freshers">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI & Data Skills for Freshers – brAIght">
+<meta name="twitter:description" content="Python data analysis, visualization and modeling with generative AI.">
+<meta name="twitter:image" content="https://braight.in/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "AI & Data Analysis for Freshers",
+  "description": "Practical training in Python data analysis, visualization, modeling and generating insights with Claude and generative AI.",
+  "provider": { "@type": "EducationalOrganization", "name": "brAIght", "url": "https://braight.in/" },
+  "inLanguage": "en"
+}
+</script>
+
+
+<!-- ===================== DataInsights.html (while it is still blank) ===================== -->
+<!-- Keep it out of Google until it has content. When it is ready, change
+     "noindex" to "index, follow", write a real description, and add it to sitemap.xml. -->
+<title>Data Insights | brAIght</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.png" type="image/png">
+
+
+<!-- ===================== PRIVATE PAGES ===================== -->
+<!-- Paste this into the <head> of EVERY page users only see after signing in
+     or while buying: Login, NewUser, ResetPassword, Cart, MyPayments,
+     the Students/Jobseekers workspace pages, AdminHome and all other admin pages.
+     Change only the title text for each page. -->
+<title>Sign in | brAIght</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png" type="image/png">
