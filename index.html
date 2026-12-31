@@ -189,6 +189,70 @@ body.tour-open { overflow:hidden; }
   .tour-slide.s-assist .t-art { width:92px; height:92px; right:16px; }
   .tour-slide.s-assist.s-assist p.t-body, .tour-slide.s-assist.s-assist > :not(.t-art) { max-width:calc(100% - 108px); font-size:16.5px; }
 }
+
+/* home hero: text on the left, story slides on the right */
+.hero-home { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
+@media (max-width:860px) { .hero-home { grid-template-columns:1fr; gap:32px; } }
+
+/* brAIght story: auto-running slides (3 s each, loops) */
+.story { --dot:rgba(23,50,79,.25); --dot-on:#C89B5C; --ctl:#2B4A6B;
+  position:relative; width:100%; aspect-ratio:4/3; container-type:inline-size; overflow:hidden;
+  border:1px solid var(--border); border-radius:16px; background:var(--panel); box-shadow:0 10px 30px rgba(23,50,79,.10); }
+.story.on-dark { --dot:rgba(255,255,255,.35); --dot-on:#D9B77C; --ctl:#C7D4E3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .story:not(.on-dark) { --dot:rgba(255,255,255,.3); --ctl:#C9D8E6; } }
+:root[data-theme="dark"] .story:not(.on-dark) { --dot:rgba(255,255,255,.3); --ctl:#C9D8E6; }
+.st-slide { position:absolute; inset:0; padding:6cqw 6.5cqw 10cqw; display:flex; flex-direction:column; justify-content:center; gap:2.4cqw;
+  opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s linear .5s; }
+.st-slide.on { opacity:1; visibility:visible; transition:opacity .5s ease; }
+.st-slide.dark { background:#17324F; color:#F3F6FA; }
+.st-k { margin:0; font-size:clamp(11px,2.6cqw,14px); font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--sub); }
+.dark .st-k { color:#D9B77C; }
+.st-t { margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:700; letter-spacing:-.01em; line-height:1.14; font-size:clamp(22px,5.4cqw,32px); color:var(--navy); }
+.dark .st-t { color:#fff; }
+.st-p { margin:0; font-size:clamp(14px,3.3cqw,19px); line-height:1.4; color:var(--sub); }
+.dark .st-p { color:#C7D4E3; }
+.st-rows { display:grid; gap:2.2cqw; margin-top:.8cqw; }
+.st-row { display:flex; align-items:center; gap:2.4cqw; font-size:clamp(14px,3.3cqw,19px); font-weight:600; line-height:1.25; color:var(--text); }
+.dark .st-row { color:#F3F6FA; }
+.st-chip { flex:none; width:clamp(30px,7.4cqw,42px); height:clamp(30px,7.4cqw,42px); border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--moss); color:#fff; }
+.st-chip.amber { background:var(--amber); color:#17324F; }
+.st-chip.mint { background:#9CB79A; color:#17324F; }
+.st-chip .si { width:56%; height:56%; }
+.si { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; display:block; }
+.st-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.2cqw 2.6cqw; margin-top:.8cqw; }
+.st-grid.three { grid-template-columns:1fr 1fr; }
+.st-pill { display:flex; align-items:center; gap:2cqw; min-width:0; padding:1.8cqw 2.2cqw; border:1px solid var(--border); border-radius:12px; background:var(--bg); font-size:clamp(13px,3cqw,17px); font-weight:600; line-height:1.2; color:var(--navy); }
+.st-num { flex:none; width:clamp(24px,5.6cqw,32px); height:clamp(24px,5.6cqw,32px); border-radius:50%; background:var(--moss); color:#fff; font-size:clamp(13px,3cqw,17px); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.st-num.amber { background:var(--amber); color:#17324F; }
+.st-art { position:absolute; right:6cqw; top:50%; transform:translateY(-50%); width:24cqw; pointer-events:none; }
+.st-art svg { display:block; width:100%; height:auto; }
+.st-body-narrow > :not(.st-art) { max-width:66%; }
+.st-center { align-items:center; text-align:center; }
+.st-wm { font-family:'Source Serif 4',Georgia,serif; font-weight:700; line-height:1; font-size:clamp(40px,12cqw,70px); color:#fff; }
+.st-wm span { color:#9CB79A; }
+.st-tag { font-family:'Source Serif 4',Georgia,serif; font-style:italic; color:#D9B77C; font-size:clamp(15px,3.6cqw,21px); }
+.st-quote { margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:700; line-height:1.25; letter-spacing:-.01em; font-size:clamp(20px,5cqw,29px); color:#fff; }
+.st-quote.light { color:var(--navy); font-size:clamp(19px,4.6cqw,27px); font-weight:600; }
+.st-sign { margin:0; font-size:clamp(13px,2.9cqw,16px); color:var(--sub); }
+.st-sign b { color:var(--navy); }
+.st-chips { display:flex; flex-wrap:wrap; gap:2cqw 3.4cqw; margin-top:.8cqw; }
+.st-ctl { position:absolute; left:0; right:0; bottom:0; height:9cqw; min-height:36px; display:flex; align-items:center; justify-content:center; z-index:2; }
+.st-dots { display:flex; gap:7px; align-items:center; }
+.st-dots button { width:10px; height:10px; padding:0; border:0; border-radius:50%; background:var(--dot); cursor:pointer; transition:background .2s, transform .2s; }
+.st-dots button[aria-current="true"] { background:var(--dot-on); transform:scale(1.25); }
+.st-dots button:focus-visible, .st-pause:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+.st-pause { position:absolute; right:2.4cqw; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; border-radius:50%; background:transparent; color:var(--ctl); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.st-pause:hover { background:rgba(128,128,128,.18); }
+.st-pause svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.st-bar { position:absolute; left:0; right:0; bottom:0; height:3px; background:transparent; z-index:3; }
+.st-bar i { display:block; height:100%; width:0; background:var(--amber); }
+@media (max-width:520px) {
+  .story { aspect-ratio:auto; min-height:0; height:clamp(380px,118vw,470px); }
+  .st-slide { padding:22px 20px 44px; gap:10px; }
+  .st-art { width:92px; right:14px; }
+  .st-body-narrow > :not(.st-art) { max-width:calc(100% - 100px); }
+}
+@media (prefers-reduced-motion: reduce) { .st-slide, .st-slide.on { transition:none; } }
 </style>
 
 <style id="dynamic-active-tab">
@@ -223,7 +287,8 @@ nav a.active, .nav a.active, header a.active {
 <!-- HOME -->
 <div class="page active" id="home">
   <div class="wrap">
-    <div class="hero">
+    <div class="hero hero-home">
+      <div class="hero-text">
       <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:48px;height:48px">
   <path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" style="stroke:var(--mk1)" stroke-width="1.9" stroke-linejoin="round"/>
   <path d="M13 20.5L18 25.5L27.5 14" style="stroke:var(--mk2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -234,6 +299,125 @@ nav a.active, .nav a.active, header a.active {
       <div class="tag">Safe, smart AI for teens</div>
       <p class="lede">We help teens learn to use generative AI the right way: check what it says, spot bias, protect their privacy, and learn with it instead of copying from it.</p>
       <button type="button" class="tour-btn" id="tour-open" aria-haspopup="dialog"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="4.5" r="2"/><path d="M13 8.5L11 14.5L15.5 17L14.5 21.5"/><path d="M11 14.5L7.5 18L3.5 18.5"/><path d="M13 8.5L8.5 10L7 13"/><path d="M13 8.5L17.5 10.5L20 9.5"/></svg></span>Take a quick tour</button>
+      </div>
+      <div class="story" id="story" role="region" aria-roledescription="carousel" aria-label="The brAIght story">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+          <symbol id="si-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+          <symbol id="si-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.5c2.4 0 4 1.7 4 4.2"/></symbol>
+          <symbol id="si-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V5.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+          <symbol id="si-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+          <symbol id="si-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+          <symbol id="si-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+          <symbol id="si-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></symbol>
+          <symbol id="si-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+          <symbol id="si-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-.8 8 1 2-1.8 5-2 8-1v13c-3-1-6-.8-8 1-2-1.8-5-2-8-1z"/><path d="M12 6v13"/></symbol>
+          <symbol id="si-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+          <symbol id="si-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+          <symbol id="si-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+          <symbol id="si-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+          <symbol id="si-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+        </defs></svg>
+
+        <!-- 1 Intro -->
+        <div class="st-slide dark st-center" role="group" aria-roledescription="slide" aria-label="1 of 8: The brAIght story">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" style="width:clamp(56px,17cqw,96px);height:auto"><path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" stroke="#9CB79A" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 20.5L18 25.5L27.5 14" stroke="#D9B77C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="20.5" r="1.6" fill="#D9B77C"/><circle cx="27.5" cy="14" r="1.6" fill="#D9B77C"/><path d="M18 25.5V30" stroke="#9CB79A" stroke-width="1.4" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" fill="#9CB79A"/></svg>
+          <div class="st-wm">br<span>AI</span>ght</div>
+          <p class="st-t" style="font-weight:600;font-size:clamp(18px,4.6cqw,26px)">The brAIght story</p>
+          <div class="st-tag">Safe, smart AI for teens</div>
+        </div>
+
+        <!-- 2 Hero -->
+        <div class="st-slide st-body-narrow" role="group" aria-roledescription="slide" aria-label="2 of 8: The hero">
+          <p class="st-k">The hero</p>
+          <h3 class="st-t">The teen is the hero of this story</h3>
+          <div class="st-rows">
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-star"/></svg></span>The teen is the hero</div>
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-users"/></svg></span>Parents and schools are the supporting cast</div>
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-shield"/></svg></span>brAIght is the guide</div>
+          </div>
+          <div class="st-art" aria-hidden="true"><svg viewBox="0 0 380 460"><path d="M135 170Q30 260 62 436L190 372L318 436Q350 260 245 170Z" fill="#C89B5C"/><path d="M150 170H230L252 330H128Z" fill="#7A9471"/><rect x="140" y="326" width="48" height="96" rx="20" fill="#2B4A6B"/><rect x="192" y="326" width="48" height="96" rx="20" fill="#2B4A6B"/><path d="M148 192L96 262" stroke="#7A9471" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M232 192L294 112" stroke="#7A9471" stroke-width="30" stroke-linecap="round" fill="none"/><circle cx="96" cy="266" r="17" fill="#F0C98F"/><circle cx="298" cy="106" r="17" fill="#F0C98F"/><circle cx="190" cy="108" r="48" fill="#F0C98F"/><path d="M142 100Q150 56 196 58Q238 60 238 104Q214 80 142 100Z" fill="#2B4A6B"/><path d="M190 196L228 207V246Q228 282 190 300Q152 282 152 246V207Z" fill="#17324F" stroke="#9CB79A" stroke-width="8" stroke-linejoin="round"/><path d="M172 246L186 260L210 228" stroke="#D9B77C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        </div>
+
+        <!-- 3 Problem -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="3 of 8: The problem">
+          <p class="st-k">The problem</p>
+          <h3 class="st-t">Teens are using AI with nobody teaching them how</h3>
+          <div class="st-rows">
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-warn"/></svg></span>Parents are worried</div>
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-cap"/></svg></span>Schools want a plan to guide teens in the right direction</div>
+          </div>
+        </div>
+
+        <!-- 4 Enemy -->
+        <div class="st-slide dark st-body-narrow" role="group" aria-roledescription="slide" aria-label="4 of 8: The enemy">
+          <p class="st-k">The enemy</p>
+          <h3 class="st-t">Unexamined AI use, not AI itself</h3>
+          <p class="st-p">The story inspires teens to be smart as well as careful.</p>
+          <div class="st-rows">
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-bulb"/></svg></span>Smart</div>
+            <div class="st-row"><span class="st-chip mint"><svg class="si"><use href="#si-shield"/></svg></span>Careful</div>
+          </div>
+          <div class="st-art" aria-hidden="true"><svg viewBox="0 0 360 440"><path d="M180 20Q300 30 312 170L346 424H14L48 170Q60 30 180 20Z" fill="#0E2236" stroke="#2B4A6B" stroke-width="6" stroke-linejoin="round"/><ellipse cx="180" cy="168" rx="68" ry="80" fill="#07131F"/><path d="M150 142Q150 112 180 112Q210 112 210 140Q210 160 180 172L180 192" stroke="#D9B77C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="180" cy="222" r="9" fill="#D9B77C"/><path d="M70 424Q180 330 290 424" fill="none" stroke="#2B4A6B" stroke-width="6"/></svg></div>
+        </div>
+
+        <!-- 5 Plan -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="5 of 8: The plan">
+          <p class="st-k">The plan</p>
+          <h3 class="st-t">Six habits, taught over 8 weeks</h3>
+          <p class="st-p">Led with a teacher in the classroom.</p>
+          <div class="st-grid">
+            <div class="st-pill"><span class="st-num">1</span>How AI works</div>
+            <div class="st-pill"><span class="st-num amber">2</span>Clear prompts</div>
+            <div class="st-pill"><span class="st-num">3</span>Checking facts</div>
+            <div class="st-pill"><span class="st-num amber">4</span>Bias and fairness</div>
+            <div class="st-pill"><span class="st-num">5</span>Privacy</div>
+            <div class="st-pill"><span class="st-num amber">6</span>Learning, not copying</div>
+          </div>
+        </div>
+
+        <!-- 6 Stakes -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="6 of 8: The stakes">
+          <p class="st-k">The stakes</p>
+          <h3 class="st-t">Four things worth guarding against</h3>
+          <div class="st-grid">
+            <div class="st-pill"><span class="st-chip amber"><svg class="si"><use href="#si-warn"/></svg></span>Wrong answers</div>
+            <div class="st-pill"><span class="st-chip"><svg class="si"><use href="#si-lock"/></svg></span>Lost privacy</div>
+            <div class="st-pill"><span class="st-chip amber"><svg class="si"><use href="#si-book"/></svg></span>Copied homework</div>
+            <div class="st-pill"><span class="st-chip"><svg class="si"><use href="#si-search"/></svg></span>Deepfakes</div>
+          </div>
+        </div>
+
+        <!-- 7 Ending -->
+        <div class="st-slide dark" role="group" aria-roledescription="slide" aria-label="7 of 8: The ending">
+          <p class="st-k">The ending</p>
+          <h3 class="st-quote">A teen who checks, questions, protects their privacy and learns, instead of copying.</h3>
+          <div class="st-chips">
+            <div class="st-row"><span class="st-chip mint"><svg class="si"><use href="#si-check"/></svg></span>Checks</div>
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-search"/></svg></span>Questions</div>
+            <div class="st-row"><span class="st-chip mint"><svg class="si"><use href="#si-lock"/></svg></span>Protects</div>
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-book"/></svg></span>Learns</div>
+          </div>
+        </div>
+
+        <!-- 8 Guide -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Why brAIght is the right guide">
+          <p class="st-k">The guide</p>
+          <h3 class="st-t">Why brAIght is the right guide</h3>
+          <p class="st-quote light">I have spent my career in data, BI and AI, and know how these systems work.</p>
+          <div class="st-chips">
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-db"/></svg></span>Data</div>
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-chart"/></svg></span>BI</div>
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-bolt"/></svg></span>AI</div>
+          </div>
+          <p class="st-sign"><b>Krishna Raju</b> · Founder, brAIght</p>
+        </div>
+
+        <div class="st-ctl">
+          <div class="st-dots" id="st-dots"></div>
+          <button type="button" class="st-pause" id="st-pause" aria-label="Pause the story"><svg viewBox="0 0 24 24" id="st-pause-ic"><path d="M8 5v14M16 5v14"/></svg></button>
+        </div>
+        <div class="st-bar" aria-hidden="true"><i id="st-fill"></i></div>
+      </div>
     </div>
 
     <div class="grid cols-2">
@@ -582,6 +766,56 @@ nav a.active, .nav a.active, header a.active {
       else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
     }
   });
+})();
+</script>
+<script>
+(function () {
+  // How long each story slide stays on screen, in milliseconds. Change this one number to speed up or slow down.
+  var STORY_MS = 3000;
+  var root = document.getElementById('story');
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.st-slide'));
+  var dotsBox = document.getElementById('st-dots');
+  var pauseBtn = document.getElementById('st-pause');
+  var pauseIc = document.getElementById('st-pause-ic');
+  var fill = document.getElementById('st-fill');
+  var N = slides.length, cur = 0, elapsed = 0, last = 0, inView = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = reduce;   // people who ask for less motion start paused and can press play
+
+  dotsBox.innerHTML = slides.map(function (s, i) {
+    return '<button type="button" aria-label="Show slide ' + (i + 1) + ' of ' + N + '"></button>';
+  }).join('');
+  var dots = dotsBox.querySelectorAll('button');
+  Array.prototype.forEach.call(dots, function (b, i) { b.addEventListener('click', function () { show(i); }); });
+
+  function setPauseIcon() {
+    pauseIc.innerHTML = paused ? '<path d="M7 5l12 7-12 7z"/>' : '<path d="M8 5v14M16 5v14"/>';
+    pauseBtn.setAttribute('aria-label', paused ? 'Play the story' : 'Pause the story');
+  }
+  function show(i) {
+    cur = (i + N) % N; elapsed = 0;
+    slides.forEach(function (el, k) { el.classList.toggle('on', k === cur); });
+    root.classList.toggle('on-dark', slides[cur].classList.contains('dark'));
+    Array.prototype.forEach.call(dots, function (d, k) { d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    fill.style.width = '0%';
+  }
+  function tick(now) {
+    var dt = now - last; last = now;
+    var hidden = document.hidden || document.body.classList.contains('tour-open') || !inView;
+    if (!paused && !hidden && dt < 500) {
+      elapsed += dt;
+      if (elapsed >= STORY_MS) show(cur + 1);
+      fill.style.width = Math.min(100, elapsed / STORY_MS * 100) + '%';
+    }
+    requestAnimationFrame(tick);
+  }
+  pauseBtn.addEventListener('click', function () { paused = !paused; setPauseIcon(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
+  }
+  setPauseIcon(); show(0);
+  last = performance.now(); requestAnimationFrame(tick);
 })();
 </script>
 <script src="assistant.js?v=1" defer></script>
