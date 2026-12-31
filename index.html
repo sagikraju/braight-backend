@@ -191,12 +191,20 @@ body.tour-open { overflow:hidden; }
 }
 
 /* home hero: text on the left, story slides on the right */
-.hero-home { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
-@media (max-width:860px) { .hero-home { grid-template-columns:1fr; gap:32px; } }
+.hero-home { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center;
+  --cx:max(24px, calc((100vw - 1120px) / 2 + 24px));            /* page content's left/right offset */
+  --sx-s:clamp(0px, calc(var(--cx) - 16px), 40px);               /* intro text moves left by this much */
+  --sx-l:clamp(0px, calc((100vw - 960px) * .45), 140px);         /* story box grows to the left by this much */
+  --sx-rmin:calc((min(100vw, 1120px) - 96px) / 2 * -.26);
+  --sx-r:clamp(var(--sx-rmin), calc(var(--cx) - 122px), 200px);  /* grows to the right, or pulls in if needed, so it stays 14px clear of the AIssist button */
+}
+.hero-home .hero-text { margin-left:calc(var(--sx-s) * -1); width:calc(100% + var(--sx-s) - var(--sx-l) + 16px); }
+@media (max-width:960px) { .hero-home { grid-template-columns:1fr; gap:32px; --sx-s:0px; --sx-l:0px; --sx-r:0px; } .hero-home .hero-text { margin-left:0; width:auto; } }
 
 /* brAIght story: auto-running slides (3 s each, loops) */
+.story-col { position:relative; width:100%; aspect-ratio:4/3; container-type:inline-size; }
 .story { --dot:rgba(23,50,79,.25); --dot-on:#C89B5C; --ctl:#2B4A6B;
-  position:relative; width:100%; aspect-ratio:4/3; container-type:inline-size; overflow:hidden;
+  position:absolute; top:0; bottom:0; left:calc(var(--sx-l, 0px) * -1); right:calc(var(--sx-r, 0px) * -1); overflow:hidden;
   border:1px solid var(--border); border-radius:16px; background:var(--panel); box-shadow:0 10px 30px rgba(23,50,79,.10); }
 .story.on-dark { --dot:rgba(255,255,255,.35); --dot-on:#D9B77C; --ctl:#C7D4E3; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .story:not(.on-dark) { --dot:rgba(255,255,255,.3); --ctl:#C9D8E6; } }
@@ -247,7 +255,7 @@ body.tour-open { overflow:hidden; }
 .st-bar { position:absolute; left:0; right:0; bottom:0; height:3px; background:transparent; z-index:3; }
 .st-bar i { display:block; height:100%; width:0; background:var(--amber); }
 @media (max-width:520px) {
-  .story { aspect-ratio:auto; min-height:0; height:clamp(380px,118vw,470px); }
+  .story-col { aspect-ratio:auto; height:clamp(380px,118vw,470px); }
   .st-slide { padding:22px 20px 44px; gap:10px; }
   .st-art { width:92px; right:14px; }
   .st-body-narrow > :not(.st-art) { max-width:calc(100% - 100px); }
@@ -300,6 +308,7 @@ nav a.active, .nav a.active, header a.active {
       <p class="lede">We help teens learn to use generative AI the right way: check what it says, spot bias, protect their privacy, and learn with it instead of copying from it.</p>
       <button type="button" class="tour-btn" id="tour-open" aria-haspopup="dialog"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="4.5" r="2"/><path d="M13 8.5L11 14.5L15.5 17L14.5 21.5"/><path d="M11 14.5L7.5 18L3.5 18.5"/><path d="M13 8.5L8.5 10L7 13"/><path d="M13 8.5L17.5 10.5L20 9.5"/></svg></span>Take a quick tour</button>
       </div>
+      <div class="story-col">
       <div class="story" id="story" role="region" aria-roledescription="carousel" aria-label="The brAIght story">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
           <symbol id="si-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
@@ -417,6 +426,7 @@ nav a.active, .nav a.active, header a.active {
           <button type="button" class="st-pause" id="st-pause" aria-label="Pause the story"><svg viewBox="0 0 24 24" id="st-pause-ic"><path d="M8 5v14M16 5v14"/></svg></button>
         </div>
         <div class="st-bar" aria-hidden="true"><i id="st-fill"></i></div>
+      </div>
       </div>
     </div>
 
