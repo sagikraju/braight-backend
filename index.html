@@ -260,6 +260,14 @@ body.tour-open { overflow:hidden; }
   .st-art { width:92px; right:14px; }
   .st-body-narrow > :not(.st-art) { max-width:calc(100% - 100px); }
 }
+.st-wide.st-body-narrow > :not(.st-art) { max-width:58%; }
+.st-art.wide { width:36cqw; right:4cqw; }
+.st-art.wide svg { border-radius:14px; }
+@media (min-width:961px) and (max-width:1150px) { .st-art.wide { display:none; } .st-wide.st-body-narrow > :not(.st-art) { max-width:100%; } }
+@media (max-width:520px) {
+  .st-art.wide { width:128px; right:12px; }
+  .st-wide.st-body-narrow > :not(.st-art) { max-width:calc(100% - 140px); }
+}
 @media (prefers-reduced-motion: reduce) { .st-slide, .st-slide.on { transition:none; } }
 </style>
 
@@ -328,15 +336,70 @@ nav a.active, .nav a.active, header a.active {
         </defs></svg>
 
         <!-- 1 Intro -->
-        <div class="st-slide dark st-center" role="group" aria-roledescription="slide" aria-label="1 of 8: The brAIght story">
+        <div class="st-slide dark st-center" role="group" aria-roledescription="slide" aria-label="1 of 9: The brAIght story">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" style="width:clamp(56px,17cqw,96px);height:auto"><path d="M20 4L33 9V19C33 27.5 27.5 33.5 20 36.5C12.5 33.5 7 27.5 7 19V9Z" stroke="#9CB79A" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 20.5L18 25.5L27.5 14" stroke="#D9B77C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="20.5" r="1.6" fill="#D9B77C"/><circle cx="27.5" cy="14" r="1.6" fill="#D9B77C"/><path d="M18 25.5V30" stroke="#9CB79A" stroke-width="1.4" stroke-linecap="round"/><circle cx="18" cy="30.5" r="1.2" fill="#9CB79A"/></svg>
           <div class="st-wm">br<span>AI</span>ght</div>
           <p class="st-t" style="font-weight:600;font-size:clamp(18px,4.6cqw,26px)">The brAIght story</p>
           <div class="st-tag">Safe, smart AI for teens</div>
         </div>
 
-        <!-- 2 Hero -->
-        <div class="st-slide st-body-narrow" role="group" aria-roledescription="slide" aria-label="2 of 8: The hero">
+        <!-- 2 The story -->
+        <div class="st-slide st-body-narrow st-wide" role="group" aria-roledescription="slide" aria-label="2 of 9: The story">
+          <p class="st-k">The story</p>
+          <h3 class="st-t">Embracing the new while holding on to the old</h3>
+          <div class="st-rows">
+            <div class="st-row"><span class="st-chip amber"><svg class="si"><use href="#si-bolt"/></svg></span>Embracing the new: AI, used well</div>
+            <div class="st-row"><span class="st-chip"><svg class="si"><use href="#si-book"/></svg></span>Holding on to the old: reading, handwriting, asking questions</div>
+          </div>
+          <div class="st-art wide" aria-hidden="true"><svg viewBox="0 0 480 440">
+  <circle cx="240" cy="190" r="158" fill="#E3EEF2"/>
+  <!-- water under the bridge -->
+  <rect x="150" y="318" width="180" height="122" fill="#CFE0E7"/>
+  <path d="M168 352Q186 344 204 352T240 352T276 352T312 352" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+  <path d="M176 384Q194 376 212 384T248 384T284 384T320 384" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- banks -->
+  <path d="M0 300H148Q160 300 160 314V440H0Z" fill="#0B4F6C"/>
+  <path d="M0 300H148Q160 300 160 314V318H0Z" fill="#1B7F86"/>
+  <path d="M480 300H332Q320 300 320 314V440H480Z" fill="#0B4F6C"/>
+  <path d="M480 300H332Q320 300 320 314V318H480Z" fill="#1B7F86"/>
+  <!-- bridge -->
+  <path d="M112 302Q240 226 368 302V318Q240 242 112 318Z" fill="#C8913E"/>
+  <path d="M150 318Q240 276 330 318" stroke="#C8913E" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M176 292V312M208 276V298M240 268V290M272 276V298M304 292V312" stroke="#E9B86A" stroke-width="5" stroke-linecap="round"/>
+  <!-- old side: books and an oil lamp -->
+  <rect x="24" y="278" width="100" height="22" rx="4" fill="#C8913E"/>
+  <rect x="32" y="258" width="84" height="20" rx="4" fill="#1B7F86"/>
+  <rect x="42" y="240" width="66" height="18" rx="4" fill="#073449"/>
+  <path d="M34 284H114M44 264H106" stroke="#F2F7F9" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M56 232Q75 250 94 232Z" fill="#E9B86A"/>
+  <path d="M75 204Q65 218 75 230Q85 218 75 204Z" fill="#C8913E"/>
+  <path d="M75 214Q71 221 75 227Q79 221 75 214Z" fill="#F2F7F9"/>
+  <!-- new side: laptop with the brAIght shield and circuit nodes -->
+  <rect x="362" y="284" width="104" height="12" rx="5" fill="#073449"/>
+  <rect x="372" y="222" width="84" height="64" rx="7" fill="#073449"/>
+  <path d="M414 232L436 239V254C436 265 427 272 414 277C401 272 392 265 392 254V239Z" fill="none" stroke="#7FD6CB" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M404 254L411 261L425 246" fill="none" stroke="#E9B86A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 206L430 190L452 206" stroke="#1B7F86" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="206" r="6" fill="#C8913E"/><circle cx="430" cy="190" r="6" fill="#1B7F86"/><circle cx="452" cy="206" r="6" fill="#C8913E"/>
+  <!-- the teen on the bridge -->
+  <g transform="translate(240 268)">
+    <rect x="-23" y="-62" width="20" height="62" rx="9" fill="#073449"/>
+    <rect x="3" y="-62" width="20" height="62" rx="9" fill="#073449"/>
+    <path d="M-28 -120H28L33 -58H-33Z" fill="#1B7F86"/>
+    <path d="M-24 -112L-48 -80" stroke="#1B7F86" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M24 -112L54 -134" stroke="#1B7F86" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="57" cy="-137" r="9" fill="#F0C98F"/>
+    <rect x="-78" y="-98" width="34" height="26" rx="3" fill="#C8913E"/>
+    <path d="M-72 -90H-50M-72 -82H-54" stroke="#F2F7F9" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-47" cy="-78" r="9" fill="#F0C98F"/>
+    <circle cx="0" cy="-144" r="25" fill="#F0C98F"/>
+    <path d="M-25 -148Q-22 -172 2 -172Q26 -172 25 -146Q12 -158 -25 -148Z" fill="#073449"/>
+  </g>
+</svg></div>
+        </div>
+
+        <!-- 3 Hero -->
+        <div class="st-slide st-body-narrow" role="group" aria-roledescription="slide" aria-label="3 of 9: The hero">
           <p class="st-k">The hero</p>
           <h3 class="st-t">The teen is the hero of this story</h3>
           <div class="st-rows">
@@ -347,8 +410,8 @@ nav a.active, .nav a.active, header a.active {
           <div class="st-art" aria-hidden="true"><svg viewBox="0 0 380 460"><path d="M135 170Q30 260 62 436L190 372L318 436Q350 260 245 170Z" fill="#C89B5C"/><path d="M150 170H230L252 330H128Z" fill="#7A9471"/><rect x="140" y="326" width="48" height="96" rx="20" fill="#2B4A6B"/><rect x="192" y="326" width="48" height="96" rx="20" fill="#2B4A6B"/><path d="M148 192L96 262" stroke="#7A9471" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M232 192L294 112" stroke="#7A9471" stroke-width="30" stroke-linecap="round" fill="none"/><circle cx="96" cy="266" r="17" fill="#F0C98F"/><circle cx="298" cy="106" r="17" fill="#F0C98F"/><circle cx="190" cy="108" r="48" fill="#F0C98F"/><path d="M142 100Q150 56 196 58Q238 60 238 104Q214 80 142 100Z" fill="#2B4A6B"/><path d="M190 196L228 207V246Q228 282 190 300Q152 282 152 246V207Z" fill="#17324F" stroke="#9CB79A" stroke-width="8" stroke-linejoin="round"/><path d="M172 246L186 260L210 228" stroke="#D9B77C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
         </div>
 
-        <!-- 3 Problem -->
-        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="3 of 8: The problem">
+        <!-- 4 Problem -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="4 of 9: The problem">
           <p class="st-k">The problem</p>
           <h3 class="st-t">Teens are using AI with nobody teaching them how</h3>
           <div class="st-rows">
@@ -357,8 +420,8 @@ nav a.active, .nav a.active, header a.active {
           </div>
         </div>
 
-        <!-- 4 Enemy -->
-        <div class="st-slide dark st-body-narrow" role="group" aria-roledescription="slide" aria-label="4 of 8: The enemy">
+        <!-- 5 Enemy -->
+        <div class="st-slide dark st-body-narrow" role="group" aria-roledescription="slide" aria-label="5 of 9: The enemy">
           <p class="st-k">The enemy</p>
           <h3 class="st-t">Unexamined AI use, not AI itself</h3>
           <p class="st-p">The story inspires teens to be smart as well as careful.</p>
@@ -369,8 +432,8 @@ nav a.active, .nav a.active, header a.active {
           <div class="st-art" aria-hidden="true"><svg viewBox="0 0 360 440"><path d="M180 20Q300 30 312 170L346 424H14L48 170Q60 30 180 20Z" fill="#0E2236" stroke="#2B4A6B" stroke-width="6" stroke-linejoin="round"/><ellipse cx="180" cy="168" rx="68" ry="80" fill="#07131F"/><path d="M150 142Q150 112 180 112Q210 112 210 140Q210 160 180 172L180 192" stroke="#D9B77C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="180" cy="222" r="9" fill="#D9B77C"/><path d="M70 424Q180 330 290 424" fill="none" stroke="#2B4A6B" stroke-width="6"/></svg></div>
         </div>
 
-        <!-- 5 Plan -->
-        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="5 of 8: The plan">
+        <!-- 6 Plan -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="6 of 9: The plan">
           <p class="st-k">The plan</p>
           <h3 class="st-t">Six habits, taught over 8 weeks</h3>
           <p class="st-p">Led with a teacher in the classroom.</p>
@@ -384,8 +447,8 @@ nav a.active, .nav a.active, header a.active {
           </div>
         </div>
 
-        <!-- 6 Stakes -->
-        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="6 of 8: The stakes">
+        <!-- 7 Stakes -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="7 of 9: The stakes">
           <p class="st-k">The stakes</p>
           <h3 class="st-t">Four things worth guarding against</h3>
           <div class="st-grid">
@@ -396,8 +459,8 @@ nav a.active, .nav a.active, header a.active {
           </div>
         </div>
 
-        <!-- 7 Ending -->
-        <div class="st-slide dark" role="group" aria-roledescription="slide" aria-label="7 of 8: The ending">
+        <!-- 8 Ending -->
+        <div class="st-slide dark" role="group" aria-roledescription="slide" aria-label="8 of 9: The ending">
           <p class="st-k">The ending</p>
           <h3 class="st-quote">A teen who checks, questions, protects their privacy and learns, instead of copying.</h3>
           <div class="st-chips">
@@ -408,8 +471,8 @@ nav a.active, .nav a.active, header a.active {
           </div>
         </div>
 
-        <!-- 8 Guide -->
-        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Why brAIght is the right guide">
+        <!-- 9 Guide -->
+        <div class="st-slide" role="group" aria-roledescription="slide" aria-label="9 of 9: Why brAIght is the right guide">
           <p class="st-k">The guide</p>
           <h3 class="st-t">Why brAIght is the right guide</h3>
           <p class="st-quote light">I have spent my career in data, BI and AI, and know how these systems work.</p>
